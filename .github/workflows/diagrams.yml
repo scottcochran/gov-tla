@@ -71,4 +71,4 @@ jobs:
           curl -fsSL -o "$f" "https://raw.githubusercontent.com/scottcochran/riemann-diagrams/$CHECK_LINKS_COMMIT/plugins/proof-posters/skills/linking-posters/scripts/check-links.py"
           echo "$CHECK_LINKS_SHA256  $f" | sha256sum --strict -c
           /usr/bin/python3 -c 'import sys; assert sys.version_info >= (3, 11), sys.version'
-          /usr/bin/python3 "$f" --config diagrams/proof-posters.toml
+          /usr/bin/python3 "$f" --config proof-posters.toml
