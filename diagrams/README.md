@@ -189,9 +189,9 @@ A renderer that runs no CSS shows the diagram exactly as before: the light and d
 the unlinked diagrams.
 
 ```bash
-# Every link lands: parse every output, no duplicate id, every target exists and is framed, every link out pinned
-uv run --no-project --python 3.12 python <riemann-diagrams>/plugins/proof-posters/skills/linking-posters/scripts/check-links.py \
-  --config diagrams/proof-posters.toml
+# Every link lands: parse every output, no duplicate id, every target exists and is framed, every link out pinned.
+# It reads proof-posters.toml at the root of the repository.
+uv run --no-project --python 3.12 python <riemann-diagrams>/plugins/proof-posters/skills/linking-posters/scripts/check-links.py
 ```
 
 The generator makes the same checks and prints a `WARNING` for any failure, so the regression check fails on a
@@ -248,6 +248,18 @@ To release, tag `main` and push the tag. The message says what changed and which
 git tag -s v0.1.0 -m "v0.1.0: …" && git push origin v0.1.0
 ```
 
+Two scripts of the proof-posters plugin's `cutting-releases` skill read the same `proof-posters.toml`. Before a
+tag, `release-facts.py` prints what moved since the last one (the pins, the manifest's link counts, the names
+`[build].expected_names` lists, the commits) and suggests MINOR or PATCH. After the release, `verify-release.py`
+checks each SVG named in the release's `SHA256SUMS` against the tree at the tag, and that `pins.json`, in the
+release and on the site, names the tag. It does not check the authority poster.
+
+```bash
+CR=<riemann-diagrams>/plugins/proof-posters/skills/cutting-releases/scripts
+uv run --no-project --python 3.12 python $CR/release-facts.py            # from the last tag to HEAD
+uv run --no-project --python 3.12 python $CR/verify-release.py v0.1.4
+```
+
 The site holds one release at a time; every release stays on its release page. Diagrams opened from the site
 are served as `image/svg+xml`, so their links and target frames work there.
 
@@ -264,7 +276,7 @@ are served as `image/svg+xml`, so their links and target frames work there.
 | `gov-tla/src/d_a1_evidence_chain.py` | A1, and the checks that make it the gate |
 | `gov-tla/src/d_b1_constitution.py` … `gov-tla/src/d_b6_senate_rules.py` | B1 to B6: one module per diagram, holding its reads, its checks and its layout |
 | [`gov-tla/src/AUTHORING.md`](gov-tla/src/AUTHORING.md) | the family's binding rules: the records, the vocabulary of claims, the visual language, the library's calls |
-| `proof-posters.toml` | where `check-links.py` finds this family's outputs, manifest and pins |
+| [`../proof-posters.toml`](../proof-posters.toml) | at the root of the repository: where the proof-posters plugin's `check-links.py`, `release-facts.py` and `verify-release.py` find this family's outputs, manifest, pins and releases |
 | [`PAGE.md`](PAGE.md), `measure-page.py` | how the light page's grey was chosen, and the script that measures it |
 | [`FINDINGS-2026.11.25.md`](FINDINGS-2026.11.25.md) | what drawing the family found in the records |
 
