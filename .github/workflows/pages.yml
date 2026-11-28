@@ -2,8 +2,12 @@
 # with its links and its style, rather than in GitHub's file viewer. The site holds the tag's diagrams/gov-tla/*.svg
 # at the paths they have in the tree, the release's pins.json, and an index: diagrams/README.md at the tag,
 # rendered, above the list of the release's diagrams from the manifest. Before it deploys, the job checks the files
-# against the release's SHA256SUMS, so the site is the release and nothing else. Pages holds one release at a time;
+# against the release's SHA256SUMS, so the diagrams on the site are the release's. Pages holds one release at a time;
 # the others stay on their release pages. Adapted from riemann-diagrams' pages.yml.
+#
+# One file on the site is not the release's: visuals/Government_authority_poster_2026.svg, the authority poster the
+# README links as an additional visualization. It is the file at the tag, served at the path it has in the tree; no
+# release holds it and SHA256SUMS does not sum it.
 #
 # release.yml calls this with each new tag. Run it by hand (Actions, pages, Run workflow, from main) with an
 # existing tag to publish that release again, or an older one. Only the custodian may.
@@ -79,22 +83,26 @@ jobs:
           (cd check && sha256sum --strict -c SHA256SUMS)
           [ "$(ls check/*.svg | wc -l)" = "$(grep -c '\.svg$' release/SHA256SUMS)" ] || { echo "pages: the tag has SVGs the release does not"; exit 1; }
           cp release/pins.json site/
+          # the additional visualization: not the release's, so staged after the check, from the tree at the tag
+          mkdir -p site/visuals
+          cp visuals/Government_authority_poster_2026.svg site/visuals/
           python3 - "$tag" > site/index.html <<'PY'
-          import html, json, re, subprocess, sys
+          import html, json, os, re, subprocess, sys
           tag = sys.argv[1]
           repo = "https://github.com/scottcochran/gov-tla"
           # The page is diagrams/README.md at the tag, rendered by GitHub's Markdown API, above the list of the
-          # release's diagrams from the manifest. The README's links are relative to diagrams/: a diagram's
-          # resolves on the site under diagrams/; anything else (a Markdown file, a source, a directory) goes to
-          # GitHub at the tag, so that nothing on the page lands on a 404.
+          # release's diagrams from the manifest. The README's links are relative to diagrams/: one to a file
+          # the site holds (a diagram, the poster under visuals/) resolves on the site, at the path the file has
+          # in the tree; anything else (a Markdown file, a source, a directory) goes to GitHub at the tag, so
+          # that nothing on the page lands on a 404.
           md = open("diagrams/README.md", encoding="utf-8").read()
           def target(m):
               t = m.group(1)
               if re.match(r"(https?:|/|#|mailto:)", t):
                   return m.group(0)
-              if t.split("#")[0].endswith(".svg"):
-                  return f"](diagrams/{t})"
               path = re.sub(r"^(\.\./)+", "", t) if t.startswith("../") else f"diagrams/{t}"
+              if os.path.isfile(os.path.join("site", path.split("#")[0])):
+                  return f"]({path})"
               kind = "tree" if path.endswith("/") else "blob"
               return f"]({repo}/{kind}/{tag}/{path.rstrip('/')})"
           md = re.sub(r"\]\(([^)\s]+)\)", target, md)

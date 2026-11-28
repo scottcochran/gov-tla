@@ -48,6 +48,24 @@ from, so a diagram can be cited by release and fetched after the tree has moved 
 <https://scottcochran.github.io/gov-tla/>, where a diagram opens as an SVG with its links and its style.
 **GitHub's file viewer shows an SVG as an image, without its links or its style**, and so does the embed above.
 
+## An additional visualization
+
+[Who answers to whom: the authority graph of 2026](../visuals/Government_authority_poster_2026.svg) is a
+24 × 36 in print poster of the authority graph of `Government.tla`, as amended through 2026: 40 edges of authority
+among the People, the States, the text and the government. It draws the graph's two layers apart. The grant layer
+(18 edges, where authority comes from) is a chain read top to bottom, from the Constitution to the courts. The
+control layer (22 edges, how the branches check each other) is one arrow per direction between branches, its width
+the number of checks, with the checks listed beside it. Below them are the two amendments in the model that move
+text edges (XVII and XXV), and the edges that statutes add and courts strike.
+
+It is not one of the seven diagrams, and nothing under "What is checked", below, covers it.
+[`visuals/authority_poster.py`](../visuals/authority_poster.py) writes it, not this generator: the edges come from
+TLC, the layout and the plain names of the edges from the script, which stops if the model has an edge the layout
+does not place. It has no links, and it adapts to light and dark as the diagrams do. It is not a release asset: the
+Pages site serves it from the tree at the release's tag, at `visuals/…`. B4 draws the same module from its edge
+sets, with its rows and theorems. The root README says
+[how the poster is made](../README.md#visualsauthority_posterpy).
+
 ## Where the content comes from
 
 The corpus is the tracked tree of this repository at one commit, the state of record: the diagrams are drawn
@@ -217,9 +235,11 @@ Three workflows, adapted from riemann-diagrams':
   records the tag, the state-of-record commit, the generator's commit and the run. It also holds `SHA256SUMS`
   over all of them, and notes that open with the tag's message. Then it calls `pages.yml`.
 - **`pages.yml`** publishes one release to GitHub Pages. It checks the tag's SVGs against the release's
-  `SHA256SUMS` before it deploys, so the site is the release and nothing else. It serves the SVGs at
+  `SHA256SUMS` before it deploys, so the diagrams on the site are the release's. It serves the SVGs at
   `diagrams/gov-tla/…`, the paths they have in the tree, and an index: this README, rendered, above the list of
-  diagrams. It ends by reading `pins.json` back from the site, and fails unless the site names the tag. Run it by
+  diagrams. It also serves the one additional visualization, the authority poster, at
+  `visuals/Government_authority_poster_2026.svg`: the file at the tag, which no release holds and `SHA256SUMS` does
+  not sum. It ends by reading `pins.json` back from the site, and fails unless the site names the tag. Run it by
   hand from `main` with an existing tag to republish a release.
 
 To release, tag `main` and push the tag. The message says what changed and which diagrams a reader must re-read:
