@@ -621,7 +621,8 @@ count was revised.
 
 ### `Government.tla` — the authority graph
 
-The other three modules model what each branch does. This one models how
+`Constitution.tla`, `Judiciary.tla` and `Executive.tla` model what each
+branch does. This one models how
 authority runs *between* them: a directed, labelled multigraph over the
 People, the States, the Constitution, the three branches, the Vice
 President, and the agencies and inferior courts Congress creates. Edges
