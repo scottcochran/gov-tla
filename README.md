@@ -72,7 +72,7 @@ practice.
 | `Government.tla` | 565 | 14 | 15 | 1,563 |
 | `Elections.tla` | 579 | 24 | 24 | 1,145 |
 | `SenateRules.tla` | 51 | 4 | 8 | 201 |
-| `NPVIC.tla` | 117 | 9 | 13 | 791 |
+| `NPVIC.tla` | 117 | 9 | 14 | 791 |
 
 Every flip test fails as required: with one mutation hypothesis flipped
 to `Mut = "M_X"`, each proof breaks in the lemma of the property that
@@ -576,6 +576,11 @@ not extend `Elections.tla`. Sections are cited as Delaware enacted them
 The rows use three States of four, two and one electoral votes, with two
 voters, one and one: the largest alone is a majority of the votes, and
 the two smaller are a majority of the States and not of the votes.
+
+The summary table's 14 witnesses are the unmutated rows on a `Never…`
+property: thirteen are violated, as a witness must be, and one is a
+control, `np-leftout-all`, on which `NeverLeftOutOfTotal` holds because
+every State in the rows' constants holds a popular election.
 
 What it shows:
 
