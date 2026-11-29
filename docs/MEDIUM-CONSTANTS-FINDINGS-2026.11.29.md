@@ -184,6 +184,19 @@ what `Elections` spends its 71 minutes on
 Adding them means new rows in three row lists, a regenerated results
 file for each, and the README's row counts. None of that is done here.
 
+**Added later on 2026.11.29.** The first four are now rows, under these
+names, and each holds with the state count of section 3:
+
+| Row list | Row |
+|---|---|
+| `rows/Executive-rows.txt` | `l-live-acting-2agencies` |
+| `rows/SenateRules-rows.txt` | `l-fair-reconciliation-2bills` |
+| `rows/SenateRules-rows.txt` | `l-nuclear-majority-2bills` |
+| `rows/Government-rows.txt` | `afp-none-safety` |
+
+The results files of 2026.11.29 for the three modules carry them, and
+their proof results files were regenerated to cite those files.
+
 ## 6. What was not checked
 
 - **No mutation and no witness** was run at medium constants. Every row

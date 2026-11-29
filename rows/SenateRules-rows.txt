@@ -11,6 +11,8 @@
 # expected: MajorityPrevails is COUNTEREXAMPLE under FairSpec (the filibuster) and HOLDS under FairSpec with M_PREVIOUS_QUESTION,
 # expected: with M_TIME_LIMIT, and under NuclearSpec; ReconciliationPrevails HOLDS under FairSpec and is COUNTEREXAMPLE under
 # expected: SpecNoClock; NoBehaviour is COUNTEREXAMPLE under FairSpec and NuclearSpec.
+# expected: With two bills (Legislation = {law, law2}) MajorityPrevails HOLDS under NuclearSpec, and with two reconciliation
+# expected: bills (Reconciliations = {rec, rec2}) ReconciliationPrevails HOLDS under FairSpec.
 #
 # Constants: seven Senators, the fewest odd number at which a majority (four) is short of three-fifths (five); one
 # bill, one nomination and one reconciliation bill.
@@ -77,3 +79,6 @@ l-fair-reconciliation        none                     FairSpec     PROPERTY  Rec
 l-noclock-reconciliation     none                     SpecNoClock  PROPERTY  ReconciliationPrevails     COUNTEREXAMPLE
 l-fair-nobehaviour           none                     FairSpec     PROPERTY  NoBehaviour                COUNTEREXAMPLE
 l-nuclear-nobehaviour        none                     NuclearSpec  PROPERTY  NoBehaviour                COUNTEREXAMPLE
+# --- liveness with two measures of a kind pending at once
+l-nuclear-majority-2bills    none                     NuclearSpec  PROPERTY  MajorityPrevails           HOLDS           Legislation={law,law2}
+l-fair-reconciliation-2bills none                     FairSpec     PROPERTY  ReconciliationPrevails     HOLDS           Reconciliations={rec,rec2}

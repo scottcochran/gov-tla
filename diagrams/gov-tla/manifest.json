@@ -213,6 +213,7 @@
    "UnitaryExecutiveAlways",
    "WarIsCongressionalAlways",
    "l-live-acting",
+   "l-live-acting-2agencies",
    "l-live-acting-l2",
    "l-live-nobehaviour",
    "l-live-nobehaviour-l2",
@@ -243,9 +244,9 @@
    "w-war",
    "witnesses"
   ],
-  "links": 73,
+  "links": 77,
   "links_out": 1,
-  "links_ext": 378
+  "links_ext": 384
  },
  "B4": {
   "file": "B4-government-2026.11.25.svg",
@@ -365,9 +366,9 @@
    "w-o-xxv",
    "witnesses"
   ],
-  "links": 395,
+  "links": 398,
   "links_out": 1,
-  "links_ext": 419
+  "links_ext": 422
  },
  "B5": {
   "file": "B5-elections-2026.11.25.svg",
@@ -512,8 +513,10 @@
    "l-fair-majority",
    "l-fair-nobehaviour",
    "l-fair-reconciliation",
+   "l-fair-reconciliation-2bills",
    "l-noclock-reconciliation",
    "l-nuclear-majority",
+   "l-nuclear-majority-2bills",
    "l-nuclear-nobehaviour",
    "l-pq-majority",
    "l-time-majority",
@@ -522,8 +525,8 @@
    "theorems",
    "witnesses"
   ],
-  "links": 13,
+  "links": 17,
   "links_out": 2,
-  "links_ext": 204
+  "links_ext": 217
  }
 }
