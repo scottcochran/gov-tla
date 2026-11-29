@@ -196,9 +196,13 @@ Sole(L)        == \E x \in Slates : L = {x}
 
 Stages  == {"spring", "summer", "canvass", "determine", "voted", "announced"}
 Grounds == {"no", "uncertified", "irregular"}              \* 3 U.S.C. 15(e)(2)
+\* An appointment: the slate, and what decided it - the slates the State's
+\* own voters chose, whether it was a member, whether Article III was applied
+\* and, if so, the slates its official found with the largest national total.
 Appts   == [slate : Marks, own : SUBSET Slates, leaders : SUBSET Slates,
-            asMember : BOOLEAN]
-NoAppt  == [slate |-> NoSlate, own |-> {}, leaders |-> {}, asMember |-> FALSE]
+            asMember : BOOLEAN, applied : BOOLEAN]
+NoAppt  == [slate |-> NoSlate, own |-> {}, leaders |-> {}, asMember |-> FALSE,
+            applied |-> FALSE]
 
 VARIABLES
   stage,          \* where the year stands
@@ -376,7 +380,8 @@ Appoint(s) ==
                   [slate |-> x, own |-> Own(s),
                    leaders |-> IF s \in member /\ InForce
                                THEN National(seen[s]) ELSE {},
-                   asMember |-> s \in member]]
+                   asMember |-> s \in member,
+                   applied |-> s \in member /\ InForce]]
   /\ UNCHANGED <<stage, member, leaving, governs, tally, stated, stmt,
                  determined, seen, cast, rejected, elect, flagVars>>
 
@@ -452,12 +457,12 @@ TotalIsOfEveryPopularElection ==
 
 MembersAppointNationalWinner ==
   \A s \in Appointed : (governs /\ appt[s].asMember) =>
-    /\ appt[s].leaders # {}
+    /\ appt[s].applied
     /\ Sole(appt[s].leaders) => appt[s].slate \in appt[s].leaders
 
 TieGoesToStateWinner ==
   \A s \in Appointed :
-    (governs /\ appt[s].asMember /\ appt[s].leaders # {} /\ ~Sole(appt[s].leaders))
+    (governs /\ appt[s].asMember /\ appt[s].applied /\ ~Sole(appt[s].leaders))
       => appt[s].slate \in appt[s].own
 
 OneNationalWinner ==
