@@ -36,6 +36,13 @@ STATE_ELECTIONS_FIX = "State of record: gov-tla at a6e724e (2026.11.25, PR #16),
 AMENDED_ELECTIONS = ("amended 2026.11.25: Elections_proof.tla ends after its 24 mutation lemmas, and "
                      "results/Elections-proof-results-2026.11.26.txt proves 1,145 obligations")
 
+# B7, drawn against the commit that adds NPVIC.tla (corpus.PIN_NPVIC), and A1 and B4, amended against it.
+STATE_NPVIC = "State of record: gov-tla at 95cc782 (2026.11.29, PR #24), tracked files only"
+AMENDED_NPVIC_A1 = (AMENDED_ELECTIONS + "; amended 2026.11.29: NPVIC.tla is the README summary table's seventh "
+                    "module, with its two results files")
+AMENDED_NPVIC_B4 = ("amended 2026.11.29: README § Government.tla opens by naming Constitution.tla, Judiciary.tla "
+                    "and Executive.tla, where it said \"The other three modules\"")
+
 # ---------------------------------------------------------------------------------------------
 # Theme tokens: name -> (light, dark)
 BASE = {
@@ -87,7 +94,7 @@ STATUS = {
 TOP = "top"
 HALO_PAD = 7
 POSTER_MODULE = {"B1": "Constitution", "B2": "Judiciary", "B3": "Executive", "B4": "Government",
-                 "B5": "Elections", "B6": "SenateRules"}
+                 "B5": "Elections", "B6": "SenateRules", "B7": "NPVIC"}
 POSTERS, ANCHORS_OF = {}, {}          # from the manifest: poster id -> file; file -> its anchors
 _ANCHOR = re.compile(r"[A-Za-z_][\w.-]*")
 _KEY = re.compile(r"([A-Za-z_][\w.-]*)(?:\([^`]*\))?")

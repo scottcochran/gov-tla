@@ -9,7 +9,7 @@ Build-time checks (each raises, so the generator prints ERROR, like a gate):
   - every digest on a results file's Modules: line equals the sha256 of that file in specs/ now;
   - a proof results file's TLC results line names the module's named TLC results file, by its sha256.
 """
-from lib import Canvas, STATUS, text_width, linked, poster_link, POSTER_MODULE, STATE_ELECTIONS_FIX, AMENDED_ELECTIONS
+from lib import Canvas, STATUS, text_width, linked, poster_link, POSTER_MODULE, STATE_NPVIC, AMENDED_NPVIC_A1
 import corpus as C
 
 ID, SLUG = "A1", "evidence-chain"
@@ -106,11 +106,11 @@ def build():
     tot_obl = sum(d["read"]["obligations"] for d in D.values())
     gaps = C.proof_gaps()
 
-    c = Canvas(ID, "How every count in the README is made: six modules, two results files each, and the build "
+    c = Canvas(ID, "How every count in the README is made: seven modules, two results files each, and the build "
                "that checks the README against them",
                f"Each module is checked by TLC from its row list and proved by TLAPS in a proof module that extends "
                f"it; each run writes a dated results file that is never edited. **{n(tot_rows)} TLC rows, every one "
-               f"as expected, and {n(tot_obl)} proof obligations, every one proved**, read from the twelve named "
+               f"as expected, and {n(tot_obl)} proof obligations, every one proved**, read from the fourteen named "
                f"files below when this diagram is built. The build fails if any README count, digest or file name "
                f"disagrees. **Liveness and `Government.tla`'s global reachability claims are checked, not proved**, "
                f"and none of it is a claim about law or practice.",
@@ -120,7 +120,7 @@ def build():
                ".github/workflows/checks.yml; docs/ASSESSMENT.md § Strengths, point 2; PROOF-GAPS.txt; "
                + "; ".join(f"{d['tf']}, {d['pf']}" for d in D.values())
                + "; specs/*.tla digests compared at build time",
-               state=STATE_ELECTIONS_FIX, note=AMENDED_ELECTIONS, pin=C.PIN_ELECTIONS_FIX)
+               state=STATE_NPVIC, note=AMENDED_NPVIC_A1, pin=C.PIN_NPVIC)
     X0, X1 = c.x0, c.x1
     WW = X1 - X0
     y = c.y
@@ -252,10 +252,10 @@ def build():
     for m in C.MODULES:
         r, d = readme[m], D[m]
         rd = d["read"]
-        rows.append([f"{m}.tla", linked(C.file_url(d["tf"], C.PIN_ELECTIONS_FIX), n(r["rows"])),
+        rows.append([f"{m}.tla", linked(C.file_url(d["tf"], C.PIN_NPVIC), n(r["rows"])),
                      linked(poster_link(PID[m], "mutations"), str(r["mutations"])),
                      linked(poster_link(PID[m], "witnesses"), str(r["witnesses"])),
-                     linked(C.file_url(d["pf"], C.PIN_ELECTIONS_FIX), n(r["obligations"])),
+                     linked(C.file_url(d["pf"], C.PIN_NPVIC), n(r["obligations"])),
                      f"[[teal|{n(rd['rows'])}]] rows · [[violet|{rd['mutations']}]] mutations · "
                      f"[[green|{rd['witnesses']}]] witnesses · [[blue|{n(rd['obligations'])}]] obligations: all "
                      f"equal",

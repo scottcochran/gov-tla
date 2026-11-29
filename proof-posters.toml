@@ -34,8 +34,9 @@ ci = ".github/workflows/diagrams.yml"   # regenerates under Python 3.9 and fails
 # compares their values between a tag and HEAD. RESULTS and MODULES are corpus.py's: the results files each
 # diagram reads, and the modules of the README's summary table. README_HEAD is the README section a B diagram
 # reads. B1: INERT_SENTENCE, ASSESS_SENTENCE. B4: README_SHAPE, ACTIONS, CONFS, NODE_ORDER. B6: EARLIER.
+# B7: README_SHAPE, STAGES, ACTIONS, CHECKS, WITNESS_SPLIT, EARLIER.
 expected_names = ["RESULTS", "MODULES", "README_HEAD", "README_SHAPE", "INERT_SENTENCE", "ASSESS_SENTENCE",
-                  "ACTIONS", "CONFS", "NODE_ORDER", "EARLIER"]
+                  "ACTIONS", "CONFS", "NODE_ORDER", "EARLIER", "STAGES", "CHECKS", "WITNESS_SPLIT"]
 # The expected_names whose change makes a release MINOR: a diagram then reads another results file, or the family
 # another set of modules. A change to the others is reported, and is PATCH unless something else moved.
 minor_names = ["RESULTS", "MODULES"]
@@ -51,6 +52,11 @@ repo = "scottcochran/gov-tla"
 [[pins.commit]]
 name = "PIN_ELECTIONS_FIX"
 what = "the commit A1 and B5 are amended against (PR #16, the Elections proof fix); their links out open it"
+repo = "scottcochran/gov-tla"
+
+[[pins.commit]]
+name = "PIN_NPVIC"
+what = "the commit B7 is drawn against, and A1 and B4 amended against (PR #24, NPVIC.tla); their links out open it"
 repo = "scottcochran/gov-tla"
 
 [links]

@@ -1,6 +1,6 @@
 # Diagrams of gov-tla, a TLA+ model of the procedural core of the United States Constitution
 
-Seven generated SVG diagrams of the gov-tla corpus: the modules, their row lists, their results files and the
+Eight generated SVG diagrams of the gov-tla corpus: the modules, their row lists, their results files and the
 README that describes them. They have clickable links, adapt to light and dark, and are meant to be opened on
 their own and zoomed, or printed at poster scale.
 
@@ -19,6 +19,7 @@ diagram checks.
 - [B1](gov-tla/B1-constitution-2026.11.25.svg) for legislation, the Executive and Article V
 - [B4](gov-tla/B4-government-2026.11.25.svg) for what is proved, checked, sampled and refuted, side by side
 - [B5](gov-tla/B5-elections-2026.11.25.svg) for the one liveness property that is proved
+- [B7](gov-tla/B7-npvic-2026.11.25.svg) for a module that is not constitutional text, and a purpose proved under four conditions
 
 Two families; the table below names each diagram.
 
@@ -28,19 +29,21 @@ Two families; the table below names each diagram.
   [B3](gov-tla/B3-executive-2026.11.25.svg) `Executive.tla`,
   [B4](gov-tla/B4-government-2026.11.25.svg) `Government.tla`,
   [B5](gov-tla/B5-elections-2026.11.25.svg) `Elections.tla`,
-  [B6](gov-tla/B6-senate-rules-2026.11.25.svg) `SenateRules.tla`
+  [B6](gov-tla/B6-senate-rules-2026.11.25.svg) `SenateRules.tla`,
+  [B7](gov-tla/B7-npvic-2026.11.25.svg) `NPVIC.tla`
 
 [![How every count in the README is made](gov-tla/A1-evidence-chain-2026.11.25.svg)](gov-tla/A1-evidence-chain-2026.11.25.svg)
 
 | Id | Diagram | What it shows |
 |---|---|---|
-| A1 | [How every count in the README is made](gov-tla/A1-evidence-chain-2026.11.25.svg) | The pipeline from a module to its two results files (generators that write, audits that only read), the method's five rules, the README's summary table drawn whole beside the same counts read from the twelve named results files, every TLC row by kind and verdict, what is not proved, and the flip tests' two records side by side. **Builds only if** every README count equals its results file's, each named file is the newest of its kind, and every digest matches the current specs. |
+| A1 | [How every count in the README is made](gov-tla/A1-evidence-chain-2026.11.25.svg) | The pipeline from a module to its two results files (generators that write, audits that only read), the method's five rules, the README's summary table drawn whole beside the same counts read from the fourteen named results files, every TLC row by kind and verdict, what is not proved, and the flip tests' two records side by side. **Builds only if** every README count equals its results file's, each named file is the newest of its kind, and every digest matches the current specs. |
 | B1 | [Constitution.tla: legislation, the Executive and Article V](gov-tla/B1-constitution-2026.11.25.svg) | The three machines over one Executive and one sitting of Congress, each with numbered action arrows and a key of guards, mutations and flags; the thirteen properties as the header states them; how each row switches on only the machine its property reads, with the inert cells checked against state counts; the README's provisions and mutation tables whole beside the header, the Expected: line, the counterexamples and the proof hypotheses; the 20 × 15 matrix with distinct states; 14 witnesses; the liveness and deadlock rows; 14 theorems with their hypotheses; the README's findings and the session-gate finding. |
 | B2 | [Judiciary.tla: one Supreme Court, the courts Congress makes, their judges and their cases](gov-tla/B2-judiciary-2026.11.25.svg) | Congress, judges, courts and cases with seven numbered arrows and the guard each mutation removes; the four flags; the README's provisions and mutation tables whole beside the header, the rows comments, the counterexamples and the proof hypotheses (`M_REESTABLISH` drawn red: the header omits `BenchFitsSeats`); the judge-side and case-side profiles; the 24 × 20 matrix with distinct states; witnesses; the two deadlock rows (no liveness); 21 theorems, 23 mutation lemmas; what TLC found in the earlier text. |
 | B3 | [Executive.tla: Article II and the administrative state](gov-tla/B3-executive-2026.11.25.svg) | Three machines over one President, one Congress and the agencies it charters: the Amendment XXV inability machine (arrows ①–⑧ with a key); agencies from the six `KnownCharters` (the three `Chartered` checks evaluated at build time), head appointment, three removals and the FVRA acting chain; eligibility, impeachment, pardon, treaties, war and sessions. The README's provisions and mutation tables whole beside the header, the Expected: line, the counterexamples and the proof hypotheses; the matrix over 14 properties; 19 witnesses; the liveness rows (`ActingEventuallyEnds`: checked, not proved); 14 theorems with their hypotheses. |
 | B4 | [Government.tla: the authority graph](gov-tla/B4-government-2026.11.25.svg) | The grant layer read from the module's edge sets (`Founding`, `Adds`, `Drops`, `AgencyEdges`, `CourtEdges`), nodes in `Rank` order, the edges that run back drawn below; the control layer as a holder × target table; every edge and every action of `Next` as the module writes them; the README's claims and mutation tables whole, joined to theorems and rows; the configurations; the mutation × configuration matrix; witnesses; the liveness rows (`UnconstitutionalEdgesAreStruck`: checked, not proved); the five `Reach` claims checked, not proved, their local forms proved; the one sampled row drawn sampled; 27 theorems; the claim TLC **refuted**, with its trace; one band from `SESSION-GATE-FINDINGS-2026.11.17.md` § 5. |
 | B5 | [Elections.tla: the presidential cycle](gov-tla/B5-elections-2026.11.25.svg) | The `stage` and `clock` lanes, and who acts at each stage with the guard each mutation removes (ten numbered arrows and a key); the README's provisions and mutation tables whole beside the header and the counterexamples; the matrix with one line per mutation and set of constants (529 rows on `Spec`); 24 witnesses; the liveness rows, with `ExecutiveIsFilled` **proved** by one WF1 step; 22 theorems with their hypotheses; the 24 `Mut…Admits` lemmas, inside the module and proved (until PR #16 they followed the module's first end-of-module line, and the diagram drew them red); `Elections.cfg` beside `c-cfg-safety`; one band from `MUTATION-MATRIX-FINDINGS-2026.11.17.md`. |
 | B6 | [SenateRules.tla: the filibuster](gov-tla/B6-senate-rules-2026.11.25.svg) | The floor (stages, numbered steps) and each kind's cloture threshold, which only falls; the vote ladder at seven and five Senators (the diagram's arithmetic, checked against the operators at build time); the README's rule and mutation tables whole beside the module header; the mutation × property matrix with the seven- and five-Senator rows apart; the eight witnesses; the temporal rows (`MajorityPrevails`, `ReconciliationPrevails`, `NoBehaviour`: checked, not proved); the seven theorems with their hypotheses; why there are two TLC results files dated 2026.11.19. |
+| B7 | [NPVIC.tla: the National Popular Vote compact](gov-tla/B7-npvic-2026.11.25.svg) | The year as a lane of six stages, with the step that leaves each and the steps taken within it; every action of `Next` with the comment above it, the stage its guard names, the flags it sets and the checks it names; the seven operators that name a mutation; the nine properties as the header states them, each a flag or a state predicate as its definition reads; the README's provisions and mutation tables whole beside the header and the counterexamples; the header's six fixed readings; the 10 × 10 matrix with distinct states; the 14 unmutated `Never…` rows, thirteen violated and one control that holds; 15 theorems with their hypotheses, four of them invariants of the proof module; the README's three findings; why there are two TLC results files dated 2026.11.29. |
 
 A release is a version tag; each one carries every diagram as a file, with checksums and the pins it was drawn
 from, so a diagram can be cited by release and fetched after the tree has moved on: see
@@ -58,7 +61,7 @@ control layer (22 edges, how the branches check each other) is one arrow per dir
 the number of checks, with the checks listed beside it. Below them are the two amendments in the model that move
 text edges (XVII and XXV), and the edges that statutes add and courts strike.
 
-It is not one of the seven diagrams, and nothing under "What is checked", below, covers it.
+It is not one of the eight diagrams, and nothing under "What is checked", below, covers it.
 [`visuals/authority_poster.py`](../visuals/authority_poster.py) writes it, not this generator: the edges come from
 TLC, the layout and the plain names of the edges from the script, which stops if the model has an edge the layout
 does not place. It has no links, and it adapts to light and dark as the diagrams do. It is not a release asset: the
@@ -92,6 +95,8 @@ a sampled row is never drawn as checked.
 
 **Amended 2026.11.25** for the Elections proof fix (PR #16, `a6e724e`; [`docs/ELECTIONS-PROOF-TERMINATOR-FINDINGS-2026.11.25.md`](../docs/ELECTIONS-PROOF-TERMINATOR-FINDINGS-2026.11.25.md)). `Elections_proof.tla` now ends after its 24 mutation lemmas, and `results/Elections-proof-results-2026.11.26.txt` proves 1,145 obligations. `corpus.RESULTS` names that file, and two diagrams are amended against `a6e724e`: their footers say so, and their links out open that commit (`corpus.PIN_ELECTIONS_FIX`). **A1** counts 1,145 for Elections and 6,965 in all. **B5** draws the lemmas inside the module and proved. B1–B4 and B6 read nothing that changed, and were deliberately not amended: they regenerate byte for byte, and keep `d3c9aed`. Finding 1 of [FINDINGS-2026.11.25.md](FINDINGS-2026.11.25.md) is marked fixed.
 
+**Drawn and amended 2026.11.29** for `NPVIC.tla` (PR #24). **B7** is new, drawn against `95cc782`, the commit that holds the module, its proof, its results files and its README section; its file name carries the family's date, 2026.11.25. `corpus.MODULES` and `corpus.RESULTS` name the seventh module, and two diagrams are amended against the same commit (`corpus.PIN_NPVIC`), their footers saying so. **A1** draws seven modules and fourteen results files, and counts 2,273 rows and 7,756 obligations in all. **B4** quotes the opening of README § `Government.tla`, which now names `Constitution.tla`, `Judiciary.tla` and `Executive.tla` where it said "The other three modules". B1–B3, B5 and B6 read nothing that changed: they regenerate byte for byte and keep their pins. Drawing B7 stopped the build once: the README's summary table counted 13 witnesses for NPVIC where the results file has 14 unmutated `Never…` rows, one of them a control that holds. The README was corrected, and says which row it is.
+
 ## What is checked
 
 The diagrams are a second reading of the records, and the generator is strict about it. Every reader in
@@ -107,6 +112,7 @@ prints `ERROR` and the build fails, the way a gate fails. A1 is the gate for the
 | B4 | the named results files are the newest of their kind, with the digests of `specs/` and the row list now, and every row as expected; every row's configuration, from its name, matches its constants, `constraint=LawRowsBound` is on exactly the `a-` rows, and every row falls in exactly one band drawn; the module's edge sets, `Rank`, `Fixed`, `Challengeable`, `IsInert` and the `Fire(…)` argument of every action parse, and `Next` names exactly the actions drawn; in the README section, every local form has a theorem and no global form has one; `SESSION-GATE-FINDINGS-2026.11.17.md` § 5 and the two spec lines it cites read as drawn |
 | B5 | the results files, the README section and its findings, the module header's `MUTATIONS`, its `Stages` and `Clocks`, the `CONSTANTS` of `Elections.cfg` and the row list's `# const:` block all parse in the shape drawn |
 | B6 | every row is as expected and none is sampled; the README summary table's `SenateRules` counts equal those read from the results files; the results files' digests are those of the files in the tree now, and the proof results file names the TLC results file by its sha256; the README section parses in the shape drawn; the witnesses the module header names are the witness rows of the results file; the threshold operators drawn as arithmetic are defined in the module as drawn |
+| B7 | every row is as expected, and none is temporal or sampled; the README summary table's `NPVIC` counts equal those read from the results files; the results files' digests are those of the files in the tree now, and the proof results file names the TLC results file by its sha256; the README section has the blocks `README_SHAPE` records, in order; the module's `Stages` are `STAGES`, the actions `Next` names are `ACTIONS`, the steps that move `stage` run the lane in order and return, and the operators that name a mutation are `CHECKS`, each with those mutations; the mutations of the results file, the header and the README table are the same; `Safety` conjoins the header's properties; the unmutated `Never…` rows are violated and holding as `WITNESS_SPLIT` records, and the README's sentence on them reads as drawn |
 
 A disagreement between two records is not a failure of the build. It is drawn, as above, and reported in
 [FINDINGS-2026.11.25.md](FINDINGS-2026.11.25.md).
@@ -268,13 +274,13 @@ are served as `image/svg+xml`, so their links and target frames work there.
 | File | What it is |
 |---|---|
 | `gen-gov-tla-family.py` | the generator; writes the diagrams and `gov-tla/manifest.json` |
-| `gov-tla/*.svg` | the seven diagrams, named `<id>-<slug>-<date>.svg` |
+| `gov-tla/*.svg` | the eight diagrams, named `<id>-<slug>-<date>.svg` |
 | `gov-tla/manifest.json` | one entry per diagram: its file, title, anchors and counts of links within it, to other diagrams and out to the sources; the registry the links between diagrams are resolved against, and the list the Pages index is written from |
 | `gov-tla/src/lib.py` | the drawing library: measured and wrapped text, cards, tables, arrows, two themes, anchors and links, the overlap and link checks |
 | `gov-tla/src/metrics.py` | the advance widths of Liberation Sans that text is measured by |
 | `gov-tla/src/corpus.py` | the build-time reads: the results files, the row lists, the README's summary table; `RESULTS`, the results file each module's diagram reads; `PIN_COMMIT` and `PIN_ELECTIONS_FIX`, the commits the links out open |
 | `gov-tla/src/d_a1_evidence_chain.py` | A1, and the checks that make it the gate |
-| `gov-tla/src/d_b1_constitution.py` … `gov-tla/src/d_b6_senate_rules.py` | B1 to B6: one module per diagram, holding its reads, its checks and its layout |
+| `gov-tla/src/d_b1_constitution.py` … `gov-tla/src/d_b7_npvic.py` | B1 to B7: one module per diagram, holding its reads, its checks and its layout |
 | [`gov-tla/src/AUTHORING.md`](gov-tla/src/AUTHORING.md) | the family's binding rules: the records, the vocabulary of claims, the visual language, the library's calls |
 | [`../proof-posters.toml`](../proof-posters.toml) | at the root of the repository: where the proof-posters plugin's `check-links.py`, `release-facts.py` and `verify-release.py` find this family's outputs, manifest, pins and releases |
 | [`PAGE.md`](PAGE.md), `measure-page.py` | how the light page's grey was chosen, and the script that measures it |

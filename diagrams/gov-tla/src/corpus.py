@@ -15,7 +15,7 @@ import subprocess
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 
 # Module order is the README's (## Modules, and its summary table).
-MODULES = ["Constitution", "Judiciary", "Executive", "Government", "Elections", "SenateRules"]
+MODULES = ["Constitution", "Judiciary", "Executive", "Government", "Elections", "SenateRules", "NPVIC"]
 
 # The results drawn, per module: (TLC results, TLAPS proof results). Move one only together with an amendment.
 RESULTS = {
@@ -25,6 +25,7 @@ RESULTS = {
     "Government":   ("results/Government-results-2026.11.16.txt", "results/Government-proof-results-2026.11.17.txt"),
     "Elections":    ("results/Elections-results-2026.11.16.txt", "results/Elections-proof-results-2026.11.26.txt"),
     "SenateRules":  ("results/SenateRules-results-2026.11.19b.txt", "results/SenateRules-proof-results-2026.11.19b.txt"),
+    "NPVIC":        ("results/NPVIC-results-2026.11.29b.txt", "results/NPVIC-proof-results-2026.11.29.txt"),
 }
 
 
@@ -35,6 +36,9 @@ PIN_COMMIT = "d3c9aed60d06cdd4ee0ca715c375b5c5e75abb35"
 # A diagram amended against a later state of record links at that state's commit (Canvas pin=). A1 and B5 are
 # amended for the Elections proof fix (PR #16): its commit holds the corrected proof module and its results file.
 PIN_ELECTIONS_FIX = "a6e724e28826ea8fb0237c9809cff69d489c0f25"
+# B7 is drawn, and A1 and B4 are amended, against the commit that adds NPVIC.tla, its proof, its results files and
+# its README section (PR #24), and in which README § Government.tla names the three branch modules.
+PIN_NPVIC = "95cc782329d915f30f7dd515ac3136e92064f211"
 
 
 def blob(pin=PIN_COMMIT):

@@ -21,7 +21,7 @@ Build-time reads and checks (each raises corpus.CorpusError, so the generator pr
 """
 import re
 
-from lib import Canvas, STATUS, text_width
+from lib import Canvas, STATUS, text_width, STATE_NPVIC, AMENDED_NPVIC_B4
 import corpus as C
 
 ID, SLUG = "B4", "government"
@@ -101,7 +101,7 @@ def codes(names):
 # ---------------------------------------------------------------------------------------------- the README section
 README_HEAD = "### `Government.tla` — the authority graph"
 README_SHAPE = [  # (kind, text the block starts with): the section's blocks in order
-    ("p", "The other three modules model"), ("ul", "**Grant**"), ("p", "Every exercise of authority"),
+    ("p", "`Constitution.tla`, `Judiciary.tla` and"), ("ul", "**Grant**"), ("p", "Every exercise of authority"),
     ("ul", "statutes add"), ("p", "The graph claims are about reachability"), ("ul", "a **local form**"),
     ("table", "Claim"), ("p", "The act and doctrine properties"), ("table", "Mutation"),
     ("p", "Witnesses (each violated):"), ("ul", "an agency created"), ("p", "**Liveness.**"),
@@ -738,7 +738,7 @@ def build():
                "EdgesAfter, Sever, Challengeable, Rank, InnerGrant, IsInert, every action of Next, the properties, "
                "Unrecorded, LawRowsBound); specs/Government.cfg; specs/Government_proof.tla (header, LocalSafety, "
                "the mutation lemmas); rows/Government-rows.txt (header); " + TF + "; " + PF + "; " + FIND +
-               " § 1 and § 5")
+               " § 1 and § 5", state=STATE_NPVIC, note=AMENDED_NPVIC_B4, pin=C.PIN_NPVIC)
     X0, X1 = c.x0, c.x1
     WW = X1 - X0
     y = c.y
