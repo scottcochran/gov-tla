@@ -1068,6 +1068,13 @@ are computed from the graph, and the edges come from TLC.
 The script stops if the model has an edge the poster's layout does not
 place.
 
+The footer says what the graph leaves out, and two of its statements are
+tied to the build. It says federal checks on the States are left out, and
+the script stops if the model gains a control edge onto the States. It says
+the courts' doctrine is that of one year in every year's graph, because the
+model has no year at which a doctrine begins; that year is the latest case
+cited in the list of struck edges (`FORBIDDEN`).
+
 Writes `visuals/Government_authority_poster_YEAR.html` and `.svg` (the SVG
 lays the page's text out itself, wrapped with the font metrics in
 `visuals/metrics.py`, and shrinks the two main figures a little if a year's
