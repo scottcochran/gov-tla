@@ -8,8 +8,13 @@ Build-time checks (each raises, so the generator prints ERROR, like a gate):
   - the named results file is the newest committed one of its kind (scripts/compare_results.py's rule);
   - every digest on a results file's Modules: line equals the sha256 of that file in specs/ now;
   - a proof results file's TLC results line names the module's named TLC results file, by its sha256.
+
+Amended twice: 2026.11.25 for the Elections proof fix, and 2026.11.29 for the rows at medium constants
+(docs/MEDIUM-CONSTANTS-FINDINGS-2026.11.29.md § 5), whose commit it now links at; that commit holds the Elections
+fix too.
 """
-from lib import Canvas, STATUS, text_width, linked, poster_link, POSTER_MODULE, STATE_ELECTIONS_FIX, AMENDED_ELECTIONS
+from lib import (Canvas, STATUS, text_width, linked, poster_link, POSTER_MODULE, AMENDED_ELECTIONS, STATE_MEDIUM_ROWS,
+                 AMENDED_MEDIUM_ROWS)
 import corpus as C
 
 ID, SLUG = "A1", "evidence-chain"
@@ -120,7 +125,7 @@ def build():
                ".github/workflows/checks.yml; docs/ASSESSMENT.md § Strengths, point 2; PROOF-GAPS.txt; "
                + "; ".join(f"{d['tf']}, {d['pf']}" for d in D.values())
                + "; specs/*.tla digests compared at build time",
-               state=STATE_ELECTIONS_FIX, note=AMENDED_ELECTIONS, pin=C.PIN_ELECTIONS_FIX)
+               state=STATE_MEDIUM_ROWS, note=AMENDED_ELECTIONS + "; " + AMENDED_MEDIUM_ROWS, pin=C.PIN_MEDIUM_ROWS)
     X0, X1 = c.x0, c.x1
     WW = X1 - X0
     y = c.y
@@ -252,10 +257,10 @@ def build():
     for m in C.MODULES:
         r, d = readme[m], D[m]
         rd = d["read"]
-        rows.append([f"{m}.tla", linked(C.file_url(d["tf"], C.PIN_ELECTIONS_FIX), n(r["rows"])),
+        rows.append([f"{m}.tla", linked(C.file_url(d["tf"], C.PIN_MEDIUM_ROWS), n(r["rows"])),
                      linked(poster_link(PID[m], "mutations"), str(r["mutations"])),
                      linked(poster_link(PID[m], "witnesses"), str(r["witnesses"])),
-                     linked(C.file_url(d["pf"], C.PIN_ELECTIONS_FIX), n(r["obligations"])),
+                     linked(C.file_url(d["pf"], C.PIN_MEDIUM_ROWS), n(r["obligations"])),
                      f"[[teal|{n(rd['rows'])}]] rows · [[violet|{rd['mutations']}]] mutations · "
                      f"[[green|{rd['witnesses']}]] witnesses · [[blue|{n(rd['obligations'])}]] obligations: all "
                      f"equal",

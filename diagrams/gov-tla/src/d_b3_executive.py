@@ -11,13 +11,18 @@ Build-time reads and checks (each raises corpus.CorpusError, so the generator pr
   - the README section's tables and lists parse in the shape drawn here;
   - the module header's MUTATIONS block and the results file's Expected: line name a broken property for every
     mutation the results file runs;
-  - KnownCharters in Executive.tla holds six charter records of the shape drawn.
+  - KnownCharters in Executive.tla holds six charter records of the shape drawn;
+  - every liveness row's constant overrides are among LIVE_OVERRIDES, the only row that overrides Agencies is
+    l-live-acting-2agencies, and the proof module's header still says NOT_PROVED_ROWS.
 Disagreements between the README, the header, the Expected: line, the TLC verdicts and the proof hypotheses are
 drawn, marked red, and never reconciled.
+
+Amended 2026.11.29 for the rows at medium constants (docs/MEDIUM-CONSTANTS-FINDINGS-2026.11.29.md § 5): the row list
+has a liveness row with two agencies, and the results files drawn are those of 2026.11.29.
 """
 import re
 
-from lib import Canvas, STATUS, text_width
+from lib import Canvas, STATUS, text_width, STATE_MEDIUM_ROWS, AMENDED_MEDIUM_ROWS
 import corpus as C
 
 ID, SLUG = "B3", "executive"
@@ -28,6 +33,17 @@ S = 14
 SPEC = "specs/Executive.tla"
 PROOF = "specs/Executive_proof.tla"
 CFG = "specs/Executive.cfg"
+# The liveness rows' constant overrides, and what each adds to the row's reading. Any other override stops the build.
+LIVE_OVERRIDES = {
+    (): "",
+    ("ActingLimit=2",): " Here at a limit of two days.",
+    ("Agencies={a1,a2}",): " Here with two agencies, `a1` and `a2`: the property is stated for each.",
+}
+TWO_AGENCIES = "l-live-acting-2agencies"     # the one row that overrides Agencies
+# Executive_proof.tla's header, NOT PROVED, on the rows that check the liveness property: quoted, and older than
+# TWO_AGENCIES. The module is cited by digest, so the diagram says what the sentence leaves out.
+NOT_PROVED_ROWS = ("It is checked by TLC at one agency and ActingLimit = 1 and 2, with each fairness condition shown "
+                   "necessary and the fair spec non-empty.")
 README_HEAD = "### `Executive.tla` — Article II and the administrative state"
 
 
@@ -345,6 +361,16 @@ def build():
 
     live_rows = [r for r in live if r["prop"] == "ActingEventuallyEnds"]
     n_live_ok = sum(1 for r in live_rows if r["verdict"] == "HOLDS")
+    live_over = {}
+    for r in live:
+        for o in r["overrides"]:
+            live_over.setdefault(o, []).append(r["name"])
+    need(set(live_over) == {o for k in LIVE_OVERRIDES for o in k}, tf,
+         f"the liveness rows' overrides are {sorted(live_over)}")
+    need([r["name"] for r in t["rows"] if any(o.startswith("Agencies=") for o in r["overrides"])] == [TWO_AGENCIES],
+         tf, f"the rows that override Agencies are not {TWO_AGENCIES} alone: re-read the liveness band")
+    need(NOT_PROVED_ROWS in re.sub(r"\s*\*\)\n\(\*\s*", " ", C.read(PROOF)), PROOF,
+         "header, NOT PROVED: the sentence on the rows that check ActingEventuallyEnds has changed")
 
     c = Canvas(ID, "`Executive.tla`: Article II and the administrative state, from the statutes Congress may pass to "
                "removal and acting officers, each rule a check TLC shows the model depends on and TLAPS proves",
@@ -364,7 +390,8 @@ def build():
                f"Init, the actions, the safety properties, the Never… witnesses, ActingEventuallyEnds, ClockRuns, "
                f"LimitBinds, SpecLive, SpecNoClock, SpecNoLimit, NoBehaviour, DaysBound); {CFG}; {PROOF} (header: "
                f"THEOREMS, ASSUMPTIONS, INDUCTIVE STRENGTHENING, NOT PROVED); {t['rows_file']} (header and section "
-               f"comments); {tf}; {pf}; digests compared at build time")
+               f"comments); {tf}; {pf}; digests compared at build time",
+               state=STATE_MEDIUM_ROWS, note=AMENDED_MEDIUM_ROWS, pin=C.PIN_MEDIUM_ROWS)
     X0, X1 = c.x0, c.x1
     WW = X1 - X0
     y = c.y
@@ -394,7 +421,8 @@ def build():
     y += c.para(X0, y, WW, "Actions in code font as the module names them; [[violet|violet]] names the mutation that "
                 "removes a guard; a flag (`congressAppointed`, `congressRemoved`, `warWithoutStatute`, `treatyShort`) "
                 "is raised by the one step that could violate its property. Solid arrows move authority or a seat; "
-                "dashed arrows only remove one. At the rows' constants there is one agency, `a1`.", 14, "muted") + 30
+                "dashed arrows only remove one. At the rows' default constants there is one agency, `a1`; one liveness row "
+                "has two.", 14, "muted") + 30
     LX = X0 + 30
     LW = WW - 60
 
@@ -578,7 +606,7 @@ def build():
             "first assistant (`inferior`) acts, from day 0.", "Decides `ActingIsNotHead`."], "teal", {}),
         (tkx, tkw, "`ActingTick(a)`: one day", [
             "While `WithinLimit(a)`, `actingDays < ActingLimit`, which [[violet|M_PREFVRA]] removes. FVRA, 5 U.S.C. "
-            "3346: 210 days; the rows use 1, and 2 for liveness.", "Decides `ActingIsTemporary`. `ClockRuns` is "
+            "3346: 210 days; the rows use 1, and two liveness rows use 2.", "Decides `ActingIsTemporary`. `ClockRuns` is "
             "weak fairness on it."], "teal", {}),
         (exx, exw, "`ActingExpires(a)`", [
             "At `actingDays = ActingLimit` the acting officer leaves and the count resets.", "`LimitBinds` is weak "
@@ -671,7 +699,9 @@ def build():
          ["; ".join("`" + x + "`" for x in consts) + ".", "Every row: `CONSTANT Charters <- KnownCharters` (Config: line). "
           "Treaty rows (`M_AUG6`, `TreatiesByTwoThirds`, `NeverTreaty`, `Safety`, `TypeOK`) override `Treaties = "
           "{t1}`; `M_PREFVRA` rows run under the constraint `DaysBound`, \"its day count being otherwise "
-          "unbounded\" (Expected: line)."], "teal", {"status": "checked"}),
+          "unbounded\" (Expected: line).", "Liveness rows: "
+          + "; ".join(f"`{o}` on " + ", ".join(f"`{x}`" for x in names_) for o, names_ in live_over.items())
+          + "."], "teal", {"status": "checked"}),
         ("`Executive.cfg`: for the visualization tools and ad hoc runs", [
             "\"The checked results come from rows/Executive-rows.txt (scripts/tlc_rows.py), which writes its own "
             "configurations\" (its comment).", f"It sets `Treaties = {cfg_tr.group(1)}` where the rows' default is "
@@ -849,11 +879,13 @@ def build():
     for r in live:
         k = (r["spec"], r["prop"])
         need(k in meaning, tf, f"a liveness row this diagram does not explain: {r['name']}")
+        need(tuple(r["overrides"]) in LIVE_OVERRIDES, tf, f"{r['name']}: overrides this diagram does not explain")
         st = ("[[amber|Checked, not proved]]" if r["prop"] == "ActingEventuallyEnds" and r["verdict"] == "HOLDS"
               else "Checked · TLC")
         lrows.append([r["name"], r["spec"], " ".join(r["overrides"]) or "(defaults)", r["prop"],
                       f"[[{'red' if r['verdict'] == 'COUNTEREXAMPLE' else 'teal'}|{r['verdict']}]]",
-                      n(r["states"]) if r["states"] is not None else "count not recorded", meaning[k], st])
+                      n(r["states"]) if r["states"] is not None else "count not recorded",
+                      meaning[k] + LIVE_OVERRIDES[tuple(r["overrides"])], st])
     y += c.table(X0, y, lcols, lrows, size=13.5, accent="amber") + 24
     y += row_cards(c, X0, y, WW, 30, [
         ("The fair spec (`Executive.tla`, Liveness)", [
@@ -866,8 +898,10 @@ def build():
         ("Why it is not proved (`Executive_proof.tla` header, NOT PROVED)", [
             "\"a leads-to quantified over Agencies inside the temporal body, with fairness on ActingTick(a) and "
             "ActingExpires(a) for each a\": the case the method's prover habits record as having no sound route "
-            "in this prover.", "\"checked by TLC at one agency and ActingLimit = 1 and 2, with each fairness "
-            "condition shown necessary and the fair spec non-empty.\""], "amber", {"status": "notproved"}),
+            "in this prover.", "\"" + NOT_PROVED_ROWS + "\"",
+            "That sentence is older than `l-live-acting-2agencies`, which checks the property with two agencies. "
+            "The proof module is cited by digest and is as it was. No row checks each fairness condition, or "
+            "`NoBehaviour`, with two agencies."], "amber", {"status": "notproved"}),
     ]) + 70
 
     # ================================================================ band 6: proofs
