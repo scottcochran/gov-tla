@@ -1,2 +1,3 @@
 # Modules with no proof module, and why. One line each: <Module>: <reason>.
 # scripts/proof_sync.py prints the reason, and fails on a module with neither a proof nor a line here.
+NPVIC: a first sketch, checked by TLC only; the proof module is the next step (see docs/NPVIC-SKETCH-2026.11.29.md).
