@@ -72,6 +72,7 @@ practice.
 | `Government.tla` | 566 | 14 | 15 | 1,563 |
 | `Elections.tla` | 579 | 24 | 24 | 1,145 |
 | `SenateRules.tla` | 53 | 4 | 8 | 201 |
+| `NPVIC.tla` | 117 | 9 | 14 | 791 |
 
 Every flip test fails as required: with one mutation hypothesis flipped
 to `Mut = "M_X"`, each proof breaks in the lemma of the property that
@@ -545,9 +546,94 @@ cloture, amendments, holds, unanimous consent, the "talking" filibuster,
 vacancies, the Vice President's casting vote, the Byrd rule, and raising
 the threshold again.
 
+### `NPVIC.tla` — the National Popular Vote compact
+
+Not constitutional text: the Agreement Among the States to Elect the
+President by National Popular Vote, a manner of appointing electors that
+some legislatures have directed under Art. II §1 cl. 2. It has never
+governed an election. As of 29 November 2026 it is enacted in eighteen
+States and the District of Columbia, 222 of 538 electoral votes, 48 short;
+the last to enact was Virginia (HB 965, 13 April 2026). The module models
+the compact, the electors' vote and the count, and stands alone: it does
+not extend `Elections.tla`. Sections are cited as Delaware enacted them
+(15 Del. C. §§4301A–4305A).
+
+| Provision | Where |
+|---|---|
+| Art. III(i), IV(a) — governs a year only if, on 20 July, the members hold a majority of the electoral votes | `July20`, `Threshold`, `Majority`, `InForce` |
+| Art. IV(b) — a withdrawal after 20 July waits for the next term | `Withdraw`, `EffectiveNow`, `Qualify` |
+| Art. III(a)–(b) — each member's official adds the count of every State that held a popular election | `Determine`, `Reaches`, `National` |
+| Art. III(d)–(e) — a State's statement by the federal day is conclusive | `StateCount`, `TheDay`, `Takes`, `Recount` |
+| Art. III(c), (f) — a member appoints the national winner's slate; on a tie, its own voters' | `Appoint`, `MayAppoint`, `Own` |
+| Art. II §1, Amend. XII, 3 U.S.C. 15 — the electors vote, Congress counts | `Vote`, `MayCast`, `Reject`, `Announce`, `Result` |
+
+| Mutation | Removes | Earlier law | Breaks |
+|---|---|---|---|
+| `M_WINNER_TAKE_ALL` | a member appoints the national winner's slate | the law of every member today | `MembersAppointNationalWinner`, `NationalWinnerElected` |
+| `M_NO_JULY20` | governed or not is fixed on 20 July | — | `DormantChangesNothing` |
+| `M_ALWAYS_ON` | Article III applies only in a governed year | — | `DormantChangesNothing` |
+| `M_STATES_NOT_VOTES` | the majority is of electoral votes | — | `GovernsOnlyAtMajority`, `NationalWinnerElected` |
+| `M_NO_BLACKOUT` | a late withdrawal is deferred | — | `WithdrawalDeferred`, `NationalWinnerElected` |
+| `M_MEMBERS_ONLY` | the total adds every State's count | — | `TotalIsOfEveryPopularElection` |
+| `M_LATE_STATEMENT` | only the statement made by the day is taken | — | `ConclusiveStatements`, `OneNationalWinner` |
+| `M_NO_TIE_RULE` | on a national tie, the State's own voters decide | — | `TieGoesToStateWinner` |
+| `M_FAITHLESS` | electors vote as pledged | *Baca v. Colorado Department of State* (10th Cir. 2019), reversed with *Chiafalo* | `NationalWinnerElected` |
+
+The rows use three States of four, two and one electoral votes, with two
+voters, one and one: the largest alone is a majority of the votes, and
+the two smaller are a majority of the States and not of the votes.
+
+The summary table's 14 witnesses are the unmutated rows on a `Never…`
+property: thirteen are violated, as a witness must be, and one is a
+control, `np-leftout-all`, on which `NeverLeftOutOfTotal` holds because
+every State in the rows' constants holds a popular election.
+
+What it shows:
+
+- **The compact's purpose is a theorem with four conditions.**
+  `NationalWinnerElected` says that in a governed year in which the
+  members' officials all designate one slate and Congress rejects no
+  member's votes, that slate is announced. It is proved assuming the
+  absence of exactly four mutations: winner-take-all, a majority counted
+  in States, a withdrawal that takes effect at once, and faithless
+  electors. The witness `NeverRejectedAndLost` is violated: Congress can
+  reject a member's votes and the designated slate is then not announced.
+- **Officials can disagree under the text as it stands.** Where a State
+  holds a popular election and states no count by the day, each official
+  determines that State's count for itself. `NeverOfficialsDiffer` is
+  violated unmutated, and `OneNationalWinner` is stated, and proved, only
+  for a year in which every such State has stated its count.
+- **The day III(e) names no longer exists.** It points to the safe harbor
+  of 3 U.S.C. 5 as it stood until 2022. The module reads it as the day of
+  3 U.S.C. 5(a)(1), six days before the electors meet. A count revised
+  after that day is not taken (`NeverRevisedNotTaken` is violated), so
+  the compact's total and a certificate revised under 3 U.S.C. 5(c)(1)(B)
+  can differ.
+
+The proof (`NPVIC_proof.tla`) proves each safety property for any number
+of States, of any weights and electorates, and any number of slates,
+assuming only the mutations that break it. `OneNationalWinner` is not
+inductive as stated; the strengthening is that each determination is the
+statements themselves. `NationalWinnerElected` rests on three facts: a
+governed year's members keep their majority, every member's votes are
+counted for the designated slate, and no two States share an inhabitant,
+so two slates cannot both carry.
+
+Abstracted: the voters (a State's count is any count); a State's electors
+(one block of the State's weight); enactment or withdrawal between
+election day and the next term; the rejection of more than one State's
+votes; slates of electors short or over (III(g)); reapportionment; and
+everything after the announcement, which `Elections.tla` models. Not
+modelled, and no claim either way: the consent of Congress under Art. I
+§10 cl. 3, and whether a legislature may bind itself not to withdraw.
+"The national winner" is the slate the members' officials designate, which
+can differ from the slate the voters chose where a State was silent or a
+count was revised.
+
 ### `Government.tla` — the authority graph
 
-The other three modules model what each branch does. This one models how
+`Constitution.tla`, `Judiciary.tla` and `Executive.tla` model what each
+branch does. This one models how
 authority runs *between* them: a directed, labelled multigraph over the
 People, the States, the Constitution, the three branches, the Vice
 President, and the agencies and inferior courts Congress creates. Edges

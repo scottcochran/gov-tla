@@ -15,7 +15,7 @@ import subprocess
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 
 # Module order is the README's (## Modules, and its summary table).
-MODULES = ["Constitution", "Judiciary", "Executive", "Government", "Elections", "SenateRules"]
+MODULES = ["Constitution", "Judiciary", "Executive", "Government", "Elections", "SenateRules", "NPVIC"]
 
 # The results drawn, per module: (TLC results, TLAPS proof results). Move one only together with an amendment.
 RESULTS = {
@@ -25,6 +25,7 @@ RESULTS = {
     "Government":   ("results/Government-results-2026.11.29.txt", "results/Government-proof-results-2026.11.29.txt"),
     "Elections":    ("results/Elections-results-2026.11.16.txt", "results/Elections-proof-results-2026.11.26.txt"),
     "SenateRules":  ("results/SenateRules-results-2026.11.29.txt", "results/SenateRules-proof-results-2026.11.29.txt"),
+    "NPVIC":        ("results/NPVIC-results-2026.11.29b.txt", "results/NPVIC-proof-results-2026.11.29.txt"),
 }
 
 
@@ -39,6 +40,10 @@ PIN_ELECTIONS_FIX = "a6e724e28826ea8fb0237c9809cff69d489c0f25"
 # their TLC results files and the proof results files that cite them, all dated 2026.11.29. It descends from
 # PIN_ELECTIONS_FIX, so A1, which is amended for both, links at this one.
 PIN_MEDIUM_ROWS = "e2f07a5a6db82f2ace2c210b8828ad38d91fc1a0"
+# B7 is drawn, and A1 and B4 are amended, against the merge of main into PR #24: it holds NPVIC.tla, its proof, its
+# results files and its README section, the README § Government.tla that names the three branch modules, and,
+# from PIN_MEDIUM_ROWS, the results files of 2026.11.29. A1 and B4, amended for both, link at this one.
+PIN_NPVIC = "6229dd175b2423d24c34c8f838341144e1574d4d"
 
 
 def blob(pin=PIN_COMMIT):
