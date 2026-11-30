@@ -40,9 +40,10 @@ PIN_ELECTIONS_FIX = "a6e724e28826ea8fb0237c9809cff69d489c0f25"
 # their TLC results files and the proof results files that cite them, all dated 2026.11.29. It descends from
 # PIN_ELECTIONS_FIX, so A1, which is amended for both, links at this one.
 PIN_MEDIUM_ROWS = "e2f07a5a6db82f2ace2c210b8828ad38d91fc1a0"
-# B7 is drawn, and A1 and B4 are amended, against the commit that adds NPVIC.tla, its proof, its results files and
-# its README section (PR #24), and in which README § Government.tla names the three branch modules.
-PIN_NPVIC = "95cc782329d915f30f7dd515ac3136e92064f211"
+# B7 is drawn, and A1 and B4 are amended, against the merge of main into PR #24: it holds NPVIC.tla, its proof, its
+# results files and its README section, the README § Government.tla that names the three branch modules, and,
+# from PIN_MEDIUM_ROWS, the results files of 2026.11.29. A1 and B4, amended for both, link at this one.
+PIN_NPVIC = "6229dd175b2423d24c34c8f838341144e1574d4d"
 
 
 def blob(pin=PIN_COMMIT):

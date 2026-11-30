@@ -42,7 +42,7 @@ AMENDED_MEDIUM_ROWS = ("amended 2026.11.29: four TLC rows at larger constants, o
                        "Government's and two in SenateRules', and the three modules' results files of 2026.11.29")
 
 # B7, drawn against the commit that adds NPVIC.tla (corpus.PIN_NPVIC), and A1 and B4, amended against it.
-STATE_NPVIC = "State of record: gov-tla at 95cc782 (2026.11.29, PR #24), tracked files only"
+STATE_NPVIC = "State of record: gov-tla at 6229dd1 (2026.11.29, PR #24), tracked files only"
 AMENDED_NPVIC_A1 = (AMENDED_ELECTIONS + "; " + AMENDED_MEDIUM_ROWS + "; amended 2026.11.29: NPVIC.tla is the README summary table's seventh "
                     "module, with its two results files")
 AMENDED_NPVIC_B4 = (AMENDED_MEDIUM_ROWS + "; amended 2026.11.29: README § Government.tla opens by naming Constitution.tla, Judiciary.tla "
