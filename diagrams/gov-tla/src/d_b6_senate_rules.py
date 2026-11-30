@@ -14,11 +14,18 @@ Build-time reads and checks (each raises corpus.CorpusError, so the generator pr
     Abstracted are read from the README and must have the expected shape;
   - the module header's PROPERTIES, MUTATIONS and WITNESSES entries are read from specs/SenateRules.tla; the
     witnesses it names must be the witness rows of the results file;
-  - the threshold operators drawn as arithmetic must be defined in the module as drawn.
+  - the threshold operators drawn as arithmetic must be defined in the module as drawn;
+  - the temporal rows are the ones read here: a row with two measures of a kind carries that override and no other,
+    and the results file's Expected: line says what is quoted for it; every other temporal row has no override;
+  - EARLIER: the two earlier TLC results files differ from each other in the title and two digests only, and the
+    named file holds every row of the later of them, with the same verdict and state count, and two rows more.
+
+Amended 2026.11.29 for the rows at medium constants (docs/MEDIUM-CONSTANTS-FINDINGS-2026.11.29.md § 5): the row list
+has two temporal rows with two measures of a kind, and the results files drawn are those of 2026.11.29.
 """
 import re
 
-from lib import Canvas, STATUS, text_width
+from lib import Canvas, STATUS, text_width, STATE_MEDIUM_ROWS, AMENDED_MEDIUM_ROWS
 import corpus as C
 
 ID, SLUG = "B6", "senate-rules"
@@ -30,7 +37,16 @@ SPEC = "specs/SenateRules.tla"
 PROOF = "specs/SenateRules_proof.tla"
 ROWS = "rows/SenateRules-rows.txt"
 CFG = "specs/SenateRules.cfg"
-EARLIER = "results/SenateRules-results-2026.11.19.txt"   # the earlier TLC file of the same date, compared only
+# The earlier TLC results files, oldest first, compared only: the two of 2026.11.19.
+EARLIER = ["results/SenateRules-results-2026.11.19.txt", "results/SenateRules-results-2026.11.19b.txt"]
+# The temporal rows with two measures of a kind pending at once: the one override each carries, and what the row
+# list's expectation (the results file's Expected: line) says of it. The module header's LIVENESS does not speak of them.
+TWO_MEASURES = {
+    "l-nuclear-majority-2bills": ("Legislation={law,law2}", "With two bills (Legislation = {law, law2}) "
+                                  "MajorityPrevails HOLDS under NuclearSpec"),
+    "l-fair-reconciliation-2bills": ("Reconciliations={rec,rec2}", "with two reconciliation bills (Reconciliations = "
+                                     "{rec, rec2}) ReconciliationPrevails HOLDS under FairSpec"),
+}
 
 
 # ---------------------------------------------------------------------------------------------- layout helpers
@@ -137,6 +153,8 @@ def readme_parts(sec):
             parts["proof"] = text
         elif text.startswith("Abstracted:"):
             parts["abstracted"] = text
+        elif text.startswith("**Rows.** "):
+            parts["rows"] = text[len("**Rows.** "):]
         elif text.startswith("Not constitutional text"):
             parts["opening"] = text
         elif b[0].startswith("- ") and "shows" in parts and "bullets" not in parts:
@@ -153,7 +171,7 @@ def readme_parts(sec):
             parts["bullets"] = items
         elif text == "What it shows:":
             parts["shows"] = True
-    for k in ("seven", "proof", "abstracted", "opening", "bullets"):
+    for k in ("seven", "proof", "abstracted", "rows", "opening", "bullets"):
         need(k in parts, "README.md", f"§ SenateRules.tla: no {k!r} paragraph of the expected shape")
     need(len(parts["bullets"]) == 2, "README.md", "§ SenateRules.tla, What it shows: not two bullets")
     return parts
@@ -258,18 +276,32 @@ def check_operators():
 
 
 def compare_earlier(tf, t):
-    """The earlier TLC results file of the same date, beside the named one: what differs."""
-    e = C.tlc_results(EARLIER)
-    lines_e = C.read(EARLIER).splitlines()
-    lines_t = C.read(tf).splitlines()
-    need(len(lines_e) == len(lines_t), EARLIER, "not the same number of lines as the named file")
-    diff = [i + 1 for i, (a, b) in enumerate(zip(lines_e, lines_t)) if a != b]
-    rows_same = [(r["name"], r["verdict"], r["states"]) for r in e["rows"]] == \
-                [(r["name"], r["verdict"], r["states"]) for r in t["rows"]]
-    spec_now = C.sha256(SPEC)
-    return dict(e=e, diff=diff, rows_same=rows_same,
+    """The two earlier TLC results files beside each other, and the later of them beside the named one."""
+    need(tf not in EARLIER, tf, "the named file is listed as an earlier one")
+    first, second = EARLIER
+    e, b = C.tlc_results(first), C.tlc_results(second)
+    lines_e, lines_b = C.read(first).splitlines(), C.read(second).splitlines()
+    need(len(lines_e) == len(lines_b), first, f"not the same number of lines as {second}")
+    diff = [i + 1 for i, (x, z) in enumerate(zip(lines_e, lines_b)) if x != z]
+
+    def key(res):
+        return [(r["name"], r["mut"], r["spec"], r["overrides"], r["kind"], r["prop"], r["verdict"], r["states"])
+                for r in res["rows"]]
+    kept = [k for k in key(t) if k[0] not in TWO_MEASURES]
+    added = [k[0] for k in key(t) if k[0] in TWO_MEASURES]
+    need(kept == key(b), tf, f"its rows, the two-measure rows apart, are not those of {second}")
+    need(added == list(TWO_MEASURES), tf, f"its rows beyond those of {second} are {added}")
+    need(t["modules"] == b["modules"] and t["checker"] == b["checker"] and t["constants"] == b["constants"]
+         and t["title"] == b["title"], tf, f"its module digests, checker, constants or title differ from {second}'s")
+    need(t["expected"].startswith(b["expected"]) and t["rows_sha"] != b["rows_sha"], tf,
+         f"its Expected: line does not extend that of {second}, or the row list's digest is the same")
+    spec_now, rows_now = C.sha256(SPEC), C.sha256(ROWS)
+    return dict(e=e, b=b, diff=diff, rows_same=key(e) == key(b),
+                expected_added=t["expected"][len(b["expected"]):].strip(),
                 e_spec_current=e["modules"].get("SenateRules.tla") == spec_now,
-                e_rows_current=e["rows_sha"] == C.sha256(ROWS))
+                e_rows_current=e["rows_sha"] == rows_now,
+                b_spec_current=b["modules"].get("SenateRules.tla") == spec_now,
+                b_rows_current=b["rows_sha"] == rows_now)
 
 
 # ---------------------------------------------------------------------------------------------- the diagram
@@ -313,15 +345,16 @@ def build():
                "rules' procedure: it is an exercise, not law (README, opening).",
                W, "README.md (opening; § How the specs are written and checked: the words, the summary table, What "
                "is not proved; § SenateRules.tla: its opening, the rule table, the mutation table, the seven/five "
-               "sentence, What it shows, the proof paragraph, Abstracted; § Running, scripts/tlc_rows.py's letter "
+               "sentence, What it shows, the proof paragraph, Rows, Abstracted; § Running, scripts/tlc_rows.py's letter "
                "suffix); specs/SenateRules.tla (header: PROPERTIES, MUTATIONS, WITNESSES, LIVENESS, DEADLOCK, "
                "ABSTRACTED; Majority, ThreeFifths, TwoThirdsOf, Meets, ClotureCarries, TimeLimited, PassCarries, "
                "RulesCarry, Proceed, InvokeCloture, DebateExpires, Pass, Reject, Nuclear, AmendRule, Safety, the "
                "Never… witnesses, Backed, MajorityPrevails, ReconciliationPrevails, FloorVotes, ClockRuns, "
                "MajorityGoesNuclear, FairSpec, SpecNoClock, NuclearSpec, NoBehaviour); specs/SenateRules.cfg; "
                "specs/SenateRules_proof.tla (header: THEOREMS, ASSUMPTIONS, INDUCTIVE STRENGTHENING, NOT PROVED; "
-               f"ThresholdOnlyFalls; the Mut…Admits lemmas); {ROWS} (header); {tf}; {pf}; {EARLIER} (compared "
-               "only); specs/ and rows/ digests compared at build time")
+               f"ThresholdOnlyFalls; the Mut…Admits lemmas); {ROWS} (header); {tf}; {pf}; {' and '.join(EARLIER)} "
+               "(compared only); specs/ and rows/ digests compared at build time",
+               state=STATE_MEDIUM_ROWS, note=AMENDED_MEDIUM_ROWS, pin=C.PIN_MEDIUM_ROWS)
     X0, X1 = c.x0, c.x1
     WW = X1 - X0
     y = c.y
@@ -694,17 +727,24 @@ def build():
         "l-fair-nobehaviour": "\"NoBehaviour is violated under each fair spec, so each has a behaviour\"",
         "l-nuclear-nobehaviour": "the same, under `NuclearSpec`",
     }
+    for name, (over, said) in TWO_MEASURES.items():
+        need(said in T["expected"], tf, f"Expected: does not say {said!r}")
+        reading[name] = f"Not in the header. Row list, expected: \"{said}\""
     need(set(reading) == {r["name"] for r in live_rows}, tf, "the PROPERTY rows are not the ones this diagram reads")
     lrows = []
     for r in live_rows:
-        lrows.append([r["name"], r["mut"], r["spec"], f"`{r['prop']}`",
+        want = [TWO_MEASURES[r["name"]][0]] if r["name"] in TWO_MEASURES else []
+        need(r["overrides"] == want, tf, f"{r['name']}: its overrides are {r['overrides']}, not {want}")
+        lrows.append([r["name"], r["mut"], r["spec"], ", ".join(f"`{o}`" for o in r["overrides"]) or "the defaults",
+                      f"`{r['prop']}`",
                       f"[[{'red' if r['verdict'] == 'COUNTEREXAMPLE' else 'teal'}|{r['verdict']}]]",
                       n(r["states"]) if r["states"] is not None else "count not recorded",
                       "as expected" if r["ok"] else "[[red|NOT as expected]]", reading[r["name"]],
                       "checked, not proved"])
-    lcols = [("Row", 300, {"mono": True, "bold": True}), ("Mut", 300, {"mono": True}),
-             ("Spec", 200, {"mono": True}), ("Property", 290), ("Verdict", 220), ("Distinct states", 200),
-             ("Row list (read)", 170), ("The module header, LIVENESS, on this row", 1100)]
+    lcols = [("Row", 330, {"mono": True, "bold": True}), ("Mut", 290, {"mono": True}),
+             ("Spec", 170, {"mono": True}), ("Constants on the row", 300), ("Property", 280), ("Verdict", 200),
+             ("Distinct states", 170), ("Row list (read)", 150),
+             ("The module header, LIVENESS, on this row, or the row list where the header is silent", 960)]
     lcols.append(("Status (README § What is not proved; proof module NOT PROVED)", WW - sum(x[1] for x in lcols)))
     y += c.table(X0, y, lcols, lrows, size=13.5) + 24
     y += row_cards(c, X0, y, WW, 24, [
@@ -721,7 +761,8 @@ def build():
             "`NoBehaviour == <>(shortCloture /\\ ~shortCloture)`: violated, so each fair spec has a behaviour."],
          "amber", {}),
         ("The module header, LIVENESS", ["\"" + h_live[len("LIVENESS. "):] + "\""], "amber", {}),
-        ("README § `SenateRules.tla`, What it shows", rp["bullets"], "amber", {}),
+        ("README § `SenateRules.tla`, What it shows and Rows", rp["bullets"] + ["Rows: \"" + rp["rows"] + "\""],
+         "amber", {}),
         ("Why each verdict (the diagram's reading of the operators, at seven Senators)", [
             "`FairSpec`, unmutated: at 4 of 7, step 2 is never enabled (`ThreeFifths` needs 5), step 3 is not "
             "for a bill, and step 6 is enabled but has no fairness. Weak fairness forces nothing, so debate can "
@@ -730,7 +771,10 @@ def build():
             "measure, fairness takes it, then step 4: [[teal|HOLDS]].",
             "`NuclearSpec`: step 6 is taken, the threshold falls to a majority, then steps 2 and 4: "
             "[[teal|HOLDS]].",
-            "`SpecNoClock`: nothing forces step 3 for a reconciliation bill: [[red|COUNTEREXAMPLE]]."],
+            "`SpecNoClock`: nothing forces step 3 for a reconciliation bill: [[red|COUNTEREXAMPLE]].",
+            "Two measures of a kind: each has its own `stage[m]` and `support[m]`, and every fairness condition "
+            "is stated for each `m`; `cloture[k]` is one threshold for the kind. Both rows [[teal|HOLD]]. No "
+            "other temporal row has two measures: `NoBehaviour` and `SpecNoClock` run with one of each kind."],
          "amber", {}),
     ], size=13.5) + 50
 
@@ -796,26 +840,42 @@ def build():
          "and the mutations' counterexamples: existential, so TLC's.\""], "amber", {"status": "notproved"}),
     ], size=13.5) + 50
 
-    # ---- band 7: the constants, and the two TLC results files of 2026.11.19
+    # ---- band 7: the constants, and the three TLC results files
     e = earlier
-    y = band(c, X0, y, "The constants, and the two TLC results files dated 2026.11.19")
+    f1, f2 = EARLIER
+    over = {}
+    for r in T["rows"]:
+        for o in r["overrides"]:
+            over.setdefault(o, []).append(r["name"])
+    need(len(over) == 3 and all(o.split("=")[0] in ("Senators", "Legislation", "Reconciliations") for o in over), tf,
+         f"the overrides on the rows are {sorted(over)}")
+    y = band(c, X0, y, "The constants, and the three TLC results files: two dated 2026.11.19, and the one drawn")
     y += row_cards(c, X0, y, WW, 30, [
         (f"The constants (`{ROWS}`, header)", ["\"" + const_note[len("Constants: "):] + "\"",
-         f"Results file Constants: `{T['constants'].split(' (')[0]}`.",
-         "Three rows override `Senators` with five (`c5-safety`, `pq5-cloture`, `pq5-threefifths`)."], "teal",
+         f"Results file Constants: `{T['constants'].split(' (')[0]}`."]
+         + [f"`{o}` on " + ", ".join(f"`{x}`" for x in names_) + "." for o, names_ in over.items()], "teal",
          {"status": "checked"}),
-        ("What differs between the two files (read at build time)", [
-            f"`{EARLIER[8:]}` and `{tf[8:]}` differ on lines " + ", ".join(map(str, e["diff"])) + " only: the "
+        ("What differs between the two files of 2026.11.19 (read at build time)", [
+            f"`{f1[8:]}` and `{f2[8:]}` differ on lines " + ", ".join(map(str, e["diff"])) + " only: the "
             "title, and the `Modules:` and `Rows:` digests.",
-            "The earlier title ends \"" + e["e"]["title"][len(T["title"]):] + "\"; the named file's does not.",
+            "The earlier title ends \"" + e["e"]["title"][len(e["b"]["title"]):] + "\"; the later one's does not.",
             ("Every row, verdict and state count is the same." if e["rows_same"] else
              "[[red|The rows differ.]]"),
             ("The earlier file's `SenateRules.tla` and row-list digests are not those of the files in the tree "
-             "now; the named file's are." if not (e["e_spec_current"] or e["e_rows_current"]) else
+             "now." if not (e["e_spec_current"] or e["e_rows_current"]) else
              "[[red|The earlier file's digests match the tree now.]]")], "grey", {}),
-        ("Why there are two (README § Running)", ["`scripts/tlc_rows.py` \"never overwrites\" a results file. "
+        (f"What `{tf[8:]}` adds to `{f2[8:]}` (read at build time)", [
+            "Every row of the earlier file is in the named one, with the same verdict and state count, and the "
+            "module's digest, the checker, the constants and the title are the same (checked here).",
+            "It adds " + " and ".join(f"`{x}`" for x in TWO_MEASURES) + ", and this to its Expected: line: \""
+            + e["expected_added"] + "\"",
+            ("The row list's digest is the one in the tree now; the earlier file's is not. Both name "
+             "`SenateRules.tla` as it is now." if e["b_spec_current"] and not e["b_rows_current"] else
+             "[[red|The earlier file's digests are not as this card says.]]")], "grey", {}),
+        ("Why there are three (README § Running)", ["`scripts/tlc_rows.py` \"never overwrites\" a results file. "
          "\"A rerun that reproduces a file says so; one that differs is written beside it with a letter "
-         "suffix.\"", f"`corpus.RESULTS` names `{tf[8:]}`, and this diagram draws from it alone."], "grey", {}),
+         "suffix.\"", f"The two of 2026.11.19 are that case. `{tf[8:]}` is a run of the row list as it is now, on "
+         "a later day.", f"`corpus.RESULTS` names `{tf[8:]}`, and this diagram draws from it alone."], "grey", {}),
     ], size=14) + 10
 
     if disagreements:

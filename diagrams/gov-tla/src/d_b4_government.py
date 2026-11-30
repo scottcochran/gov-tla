@@ -18,6 +18,9 @@ Build-time reads and checks (each raises corpus.CorpusError, so the generator pr
   - README § Government.tla: its blocks in order, both tables, and every local form has a theorem and no global
     form has one;
   - docs/SESSION-GATE-FINDINGS-2026.11.17.md § 5, and the two spec lines it cites.
+
+Amended 2026.11.29 for the rows at medium constants (docs/MEDIUM-CONSTANTS-FINDINGS-2026.11.29.md § 5): the row list
+has a fifth configuration, afp, with one row on Safety, and the results files drawn are those of 2026.11.29.
 """
 import re
 
@@ -105,7 +108,7 @@ README_SHAPE = [  # (kind, text the block starts with): the section's blocks in 
     ("ul", "statutes add"), ("p", "The graph claims are about reachability"), ("ul", "a **local form**"),
     ("table", "Claim"), ("p", "The act and doctrine properties"), ("table", "Mutation"),
     ("p", "Witnesses (each violated):"), ("ul", "an agency created"), ("p", "**Liveness.**"),
-    ("ul", "`LitigantsSue`"), ("p", "`SpecNoSuit` and `SpecNoRuling`"), ("p", "**Rows.** Four configurations:"),
+    ("ul", "`LitigantsSue`"), ("p", "`SpecNoSuit` and `SpecNoRuling`"), ("p", "**Rows.** Five configurations:"),
     ("ul", "no agency or court"), ("p", "Every row uses `VIEW Unrecorded`"), ("h", "A claim TLC refuted"),
     ("p", "`Government.tla` first folded"), ("code", "State 1:"), ("p", "Section 2 of the Twenty-fifth"),
     ("p", "The original properties are kept"),
@@ -450,6 +453,7 @@ CONFS = {  # configuration -> (constants on the results row, constraint=LawRowsB
     "c": (['Agencies={}', 'Courts={ct1}'], False),
     "a": ([], True),
     "af": ([], False),
+    "afp": (['Proposable={"XVII","XXV"}'], False),
     "l-a": (['RemoverOptions={"PresidentForCause"}'], False),
     "l-c": (['Agencies={}', 'Courts={ct1}'], False),
 }
@@ -461,7 +465,7 @@ def conf_of(name):
     m = re.match(r"^l-(a|c)-", name)
     if m:
         return "l-" + m.group(1)
-    m = re.match(r"^(?:[dwr]-)?(af|a|o|c)-", name)
+    m = re.match(r"^(?:[dwr]-)?(afp|af|a|o|c)-", name)
     need(m, ROWS, f"row {name}: no configuration prefix")
     return m.group(1)
 
@@ -711,6 +715,15 @@ def build():
             cat[nm] = "matrix"
     wit = [r for r in R if cat[r["name"]] == "witness"]
     need(wit == C.witnesses(t), TF, "witness rows differ from corpus.witnesses")
+
+    # af and afp add rows under none on Spec to those of o, c and a: the claims band and the cards name the properties
+    def none_props(cf):
+        return [r["prop"] for r in R if r["conf"] == cf and cat[r["name"]] == "matrix" and r["mut"] == "none"]
+    beyond = [(cf, none_props(cf)) for cf in ("af", "afp")]
+    afp_props = none_props("afp")
+    need(all(ps for _, ps in beyond), TF, "no af- or no afp- row under none on Spec")
+    need(len(afp_props) == sum(1 for r in R if r["conf"] == "afp"), TF,
+         "an afp row that is not an unmutated row on Spec: the afp card says what afp is run on")
     need(all(r["prop"] in refuted and r["verdict"] == "COUNTEREXAMPLE" and r["mut"] == "none" and
              r["conf"] == "o" for r in R if cat[r["name"]] == "refuted") and
          sorted(r["prop"] for r in R if cat[r["name"]] == "refuted") == sorted(refuted), TF,
@@ -988,8 +1001,9 @@ def build():
                       thms, tl])
     y += c.table(X0, y, ccols, crows, size=13) + 14
     y += c.para(X0, y, WW, "Configurations: o no agency or court, every amendment; c one inferior court; a one "
-                "agency under `LawRowsBound`; af the agency without it; l-a, l-c the liveness rows (below). "
-                "Under `Mut = \"none\"` every property is run in o, c and a; `Safety` and `TypeOK` also in af.",
+                "agency under `LawRowsBound`; af the agency without it; afp af with every amendment proposable; "
+                "l-a, l-c the liveness rows (below). Under `Mut = \"none\"` every property is run in o, c and a; "
+                + " and ".join("`" + "` and `".join(ps) + "` also in " + cf for cf, ps in beyond) + ".",
                 13.5, "muted") + 20
     y += row_cards(c, X0, y, WW, 26, [
         ("What is not proved: the global forms (README § How the specs are written and checked)",
@@ -1014,7 +1028,7 @@ def build():
     # ---- band: the configurations
     y = band(c, X0, y, "The configurations: rows run under different constants (rows file header; results read)")
     cnf = {}
-    for cf in ("o", "c", "a", "af", "l-a", "l-c", "s"):
+    for cf in ("o", "c", "a", "af", "afp", "l-a", "l-c", "s"):
         rs = [r for r in R if r["conf"] == cf]
         st = sorted({r["states"] for r in rs if r["verdict"] == "HOLDS" and r["mut"] == "none" and
                      r["states"] is not None})
@@ -1039,7 +1053,7 @@ def build():
         rs, st = cnf[cf]
         return [txt, f"Constants on its rows: `{' '.join(CONFS[cf][0]) or 'the defaults'}`" +
                 ("; `CONSTRAINT LawRowsBound`" if CONFS[cf][1] else ""),
-                f"**{len(rs)} rows**; distinct states under `none` when a row holds: "
+                f"**{len(rs)} row{'s' if len(rs) != 1 else ''}**; distinct states under `none` when a row holds: "
                 + (", ".join(n(s) for s in st) or "—")]
     y += row_cards(c, X0, y, WW, 22, [
         ("o: no agency or court", cbody("o", "Every amendment proposable: XVII, XXV and the Vice Presidency's "
@@ -1050,6 +1064,9 @@ def build():
                                          "Congress, Congress appoints inferior officers; no trial, no Vice "
                                          "President, no nomination (`LawRowsBound`)."), "teal", {}),
         ("af: the agency, unbounded", cbody("af", "The same agency without `LawRowsBound`."), "teal", {}),
+        ("afp: af, every amendment", cbody("afp", "The af constants with XVII and XXV proposable, so a text edge "
+                                           "can move while the agency exists. Run on " + codes(afp_props) + " only."),
+         "teal", {}),
         ("l-a, l-c: liveness", [f"l-a: `{' '.join(CONFS['l-a'][0])}`, no bound; **{len(cnf['l-a'][0])} rows**.",
                                 f"l-c: the court; **{len(cnf['l-c'][0])} rows**.",
                                 "Distinct states when `UnconstitutionalEdgesAreStruck` holds: " +

@@ -35,12 +35,17 @@ STATE = "State of record: gov-tla main at d3c9aed (2026.11.20), tracked files on
 STATE_ELECTIONS_FIX = "State of record: gov-tla at a6e724e (2026.11.25, PR #16), tracked files only"
 AMENDED_ELECTIONS = ("amended 2026.11.25: Elections_proof.tla ends after its 24 mutation lemmas, and "
                      "results/Elections-proof-results-2026.11.26.txt proves 1,145 obligations")
+# A1, B3, B4 and B6, amended for the four rows at medium constants: drawn against its commit
+# (corpus.PIN_MEDIUM_ROWS). A1 carries both amendments and links at this one, which descends from the other.
+STATE_MEDIUM_ROWS = "State of record: gov-tla at e2f07a5 (2026.11.29), tracked files only"
+AMENDED_MEDIUM_ROWS = ("amended 2026.11.29: four TLC rows at larger constants, one in the Executive row list, one in "
+                       "Government's and two in SenateRules', and the three modules' results files of 2026.11.29")
 
 # B7, drawn against the commit that adds NPVIC.tla (corpus.PIN_NPVIC), and A1 and B4, amended against it.
 STATE_NPVIC = "State of record: gov-tla at 95cc782 (2026.11.29, PR #24), tracked files only"
-AMENDED_NPVIC_A1 = (AMENDED_ELECTIONS + "; amended 2026.11.29: NPVIC.tla is the README summary table's seventh "
+AMENDED_NPVIC_A1 = (AMENDED_ELECTIONS + "; " + AMENDED_MEDIUM_ROWS + "; amended 2026.11.29: NPVIC.tla is the README summary table's seventh "
                     "module, with its two results files")
-AMENDED_NPVIC_B4 = ("amended 2026.11.29: README § Government.tla opens by naming Constitution.tla, Judiciary.tla "
+AMENDED_NPVIC_B4 = (AMENDED_MEDIUM_ROWS + "; amended 2026.11.29: README § Government.tla opens by naming Constitution.tla, Judiciary.tla "
                     "and Executive.tla, where it said \"The other three modules\"")
 
 # ---------------------------------------------------------------------------------------------

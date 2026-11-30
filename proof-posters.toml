@@ -33,10 +33,12 @@ ci = ".github/workflows/diagrams.yml"   # regenerates under Python 3.9 and fails
 # Module-level names that record what the records say, each compared with them at build time. release-facts.py
 # compares their values between a tag and HEAD. RESULTS and MODULES are corpus.py's: the results files each
 # diagram reads, and the modules of the README's summary table. README_HEAD is the README section a B diagram
-# reads. B1: INERT_SENTENCE, ASSESS_SENTENCE. B4: README_SHAPE, ACTIONS, CONFS, NODE_ORDER. B6: EARLIER.
-# B7: README_SHAPE, STAGES, ACTIONS, CHECKS, WITNESS_SPLIT, EARLIER.
+# reads. B1: INERT_SENTENCE, ASSESS_SENTENCE. B3: LIVE_OVERRIDES, TWO_AGENCIES, NOT_PROVED_ROWS. B4: README_SHAPE,
+# ACTIONS, CONFS, NODE_ORDER. B6: EARLIER, TWO_MEASURES. B7: README_SHAPE, STAGES, ACTIONS, CHECKS, WITNESS_SPLIT,
+# EARLIER.
 expected_names = ["RESULTS", "MODULES", "README_HEAD", "README_SHAPE", "INERT_SENTENCE", "ASSESS_SENTENCE",
-                  "ACTIONS", "CONFS", "NODE_ORDER", "EARLIER", "STAGES", "CHECKS", "WITNESS_SPLIT"]
+                  "ACTIONS", "CONFS", "NODE_ORDER", "EARLIER", "LIVE_OVERRIDES", "TWO_AGENCIES", "NOT_PROVED_ROWS",
+                  "TWO_MEASURES", "STAGES", "CHECKS", "WITNESS_SPLIT"]
 # The expected_names whose change makes a release MINOR: a diagram then reads another results file, or the family
 # another set of modules. A change to the others is reported, and is PATCH unless something else moved.
 minor_names = ["RESULTS", "MODULES"]
@@ -51,7 +53,12 @@ repo = "scottcochran/gov-tla"
 
 [[pins.commit]]
 name = "PIN_ELECTIONS_FIX"
-what = "the commit A1 and B5 are amended against (PR #16, the Elections proof fix); their links out open it"
+what = "the commit B5 is amended against (PR #16, the Elections proof fix); its links out open it"
+repo = "scottcochran/gov-tla"
+
+[[pins.commit]]
+name = "PIN_MEDIUM_ROWS"
+what = "the commit A1, B3, B4 and B6 are amended against (the four rows at medium constants); their links out open it"
 repo = "scottcochran/gov-tla"
 
 [[pins.commit]]

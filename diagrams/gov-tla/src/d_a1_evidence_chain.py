@@ -8,6 +8,10 @@ Build-time checks (each raises, so the generator prints ERROR, like a gate):
   - the named results file is the newest committed one of its kind (scripts/compare_results.py's rule);
   - every digest on a results file's Modules: line equals the sha256 of that file in specs/ now;
   - a proof results file's TLC results line names the module's named TLC results file, by its sha256.
+
+Amended twice: 2026.11.25 for the Elections proof fix, and 2026.11.29 for the rows at medium constants
+(docs/MEDIUM-CONSTANTS-FINDINGS-2026.11.29.md § 5), whose commit it now links at; that commit holds the Elections
+fix too.
 """
 from lib import Canvas, STATUS, text_width, linked, poster_link, POSTER_MODULE, STATE_NPVIC, AMENDED_NPVIC_A1
 import corpus as C

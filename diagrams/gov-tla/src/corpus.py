@@ -21,10 +21,10 @@ MODULES = ["Constitution", "Judiciary", "Executive", "Government", "Elections", 
 RESULTS = {
     "Constitution": ("results/Constitution-results-2026.11.18.txt", "results/Constitution-proof-results-2026.11.18.txt"),
     "Judiciary":    ("results/Judiciary-results-2026.11.09.txt", "results/Judiciary-proof-results-2026.11.17.txt"),
-    "Executive":    ("results/Executive-results-2026.11.16.txt", "results/Executive-proof-results-2026.11.17.txt"),
-    "Government":   ("results/Government-results-2026.11.16.txt", "results/Government-proof-results-2026.11.17.txt"),
+    "Executive":    ("results/Executive-results-2026.11.29.txt", "results/Executive-proof-results-2026.11.29.txt"),
+    "Government":   ("results/Government-results-2026.11.29.txt", "results/Government-proof-results-2026.11.29.txt"),
     "Elections":    ("results/Elections-results-2026.11.16.txt", "results/Elections-proof-results-2026.11.26.txt"),
-    "SenateRules":  ("results/SenateRules-results-2026.11.19b.txt", "results/SenateRules-proof-results-2026.11.19b.txt"),
+    "SenateRules":  ("results/SenateRules-results-2026.11.29.txt", "results/SenateRules-proof-results-2026.11.29.txt"),
     "NPVIC":        ("results/NPVIC-results-2026.11.29b.txt", "results/NPVIC-proof-results-2026.11.29.txt"),
 }
 
@@ -36,6 +36,10 @@ PIN_COMMIT = "d3c9aed60d06cdd4ee0ca715c375b5c5e75abb35"
 # A diagram amended against a later state of record links at that state's commit (Canvas pin=). A1 and B5 are
 # amended for the Elections proof fix (PR #16): its commit holds the corrected proof module and its results file.
 PIN_ELECTIONS_FIX = "a6e724e28826ea8fb0237c9809cff69d489c0f25"
+# A1, B3, B4 and B6 are amended for the four rows at medium constants: its commit holds the three row lists,
+# their TLC results files and the proof results files that cite them, all dated 2026.11.29. It descends from
+# PIN_ELECTIONS_FIX, so A1, which is amended for both, links at this one.
+PIN_MEDIUM_ROWS = "e2f07a5a6db82f2ace2c210b8828ad38d91fc1a0"
 # B7 is drawn, and A1 and B4 are amended, against the commit that adds NPVIC.tla, its proof, its results files and
 # its README section (PR #24), and in which README § Government.tla names the three branch modules.
 PIN_NPVIC = "95cc782329d915f30f7dd515ac3136e92064f211"

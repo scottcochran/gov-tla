@@ -68,10 +68,10 @@ practice.
 |---|---|---|---|---|
 | `Constitution.tla` | 302 | 19 | 14 | 1,092 |
 | `Judiciary.tla` | 451 | 23 | 12 | 2,150 |
-| `Executive.tla` | 208 | 14 | 19 | 814 |
-| `Government.tla` | 565 | 14 | 15 | 1,563 |
+| `Executive.tla` | 209 | 14 | 19 | 814 |
+| `Government.tla` | 566 | 14 | 15 | 1,563 |
 | `Elections.tla` | 579 | 24 | 24 | 1,145 |
-| `SenateRules.tla` | 51 | 4 | 8 | 201 |
+| `SenateRules.tla` | 53 | 4 | 8 | 201 |
 | `NPVIC.tla` | 117 | 9 | 14 | 791 |
 
 Every flip test fails as required: with one mutation hypothesis flipped
@@ -331,7 +331,8 @@ Three properties changed meaning:
 **Liveness.** `SpecLive` adds `ClockRuns` (days pass) and `LimitBinds`
 (the Executive ends acting service at the limit). `ActingEventuallyEnds`
 holds under `SpecLive`, and fails under `SpecNoClock` and under
-`SpecNoLimit`.
+`SpecNoLimit`. One row checks it under `SpecLive` with two agencies, and
+it holds there too.
 
 ### `Elections.tla` — the presidential cycle
 
@@ -534,6 +535,11 @@ reconciliation bill, by the clock, and a threshold only falls
 (`ThresholdOnlyFalls`). The two leads-to properties are checked, not
 proved.
 
+**Rows.** The rows use one measure of each kind. Two more have two
+measures pending at once: `MajorityPrevails` holds under `NuclearSpec`
+with two bills, and `ReconciliationPrevails` holds under `FairSpec` with
+two reconciliation bills.
+
 Abstracted: who the Senators are (a measure's support is a count, fixed
 when it is taken up), the motion to proceed, the thirty hours after
 cloture, amendments, holds, unanimous consent, the "talking" filibuster,
@@ -720,12 +726,15 @@ challengeable edge:
 `SpecNoSuit` and `SpecNoRuling` each drop one of them, and the liveness
 property fails under each.
 
-**Rows.** Four configurations:
+**Rows.** Five configurations:
 
 - no agency or court, with every amendment;
 - one inferior court;
 - one agency whose enabling act draws the forbidden edges, with and
-  without the `LawRowsBound` constraint.
+  without the `LawRowsBound` constraint;
+- that agency without the constraint and with every amendment, on which
+  one row checks `Safety`: amendments move text edges while a statutory
+  body exists.
 
 Every row uses `VIEW Unrecorded`: no action reads `last`, so states that
 differ only in `last` are identified. `Government.cfg` holds the full
