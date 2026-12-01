@@ -22,10 +22,12 @@ regenerates.
 The skill is in
 [`.claude/skills/writing-tla-specs-and-proofs/`](.claude/skills/writing-tla-specs-and-proofs/SKILL.md),
 where Claude Code loads it for work in this repository. It is a copy,
-unchanged, of the skill on TOPAK's `main`:
+unchanged, of the skill's `SKILL.md` and `references/` on TOPAK's `main`:
 [`skills/writing-tla-specs-and-proofs`](https://github.com/scottcochran/TOPAK/tree/main/skills/writing-tla-specs-and-proofs),
-merged in TOPAK PR #29 (merge commit `a157659`; the skill's last change is
-`7771a8a`), licensed CC BY 4.0. If the skill changes on TOPAK's `main`,
+at merge commit `5ade81e` (TOPAK PR #57; the skill's last change is
+`6988686`, version 0.2.2), licensed CC BY 4.0. The skill also bundles
+scripts and a self-test fixture, which are not copied: this repository has
+its own generators in `scripts/`. If the skill changes on TOPAK's `main`,
 copy it again and update this paragraph. Where the skill and this README
 differ, the README describes how this repository does it: one generic row
 generator (`scripts/tlc_rows.py`) instead of a run script per module, and
@@ -71,9 +73,11 @@ practice.
 |---|---|---|---|---|
 | `Constitution.tla` | 302 | 19 | 14 | 1,092 |
 | `Judiciary.tla` | 451 | 23 | 12 | 2,150 |
-| `Executive.tla` | 208 | 14 | 19 | 814 |
-| `Government.tla` | 565 | 14 | 15 | 1,543 |
-| `Elections.tla` | 579 | 24 | 24 | none: checked only |
+| `Executive.tla` | 209 | 14 | 19 | 814 |
+| `Government.tla` | 566 | 14 | 15 | 1,563 |
+| `Elections.tla` | 579 | 24 | 24 | 1,145 |
+| `SenateRules.tla` | 53 | 4 | 8 | 201 |
+| `NPVIC.tla` | 117 | 9 | 14 | 791 |
 | `AtcNetwork.tla` | 62 | 3 | 7 | none: checked only |
 
 Every flip test fails as required: with one mutation hypothesis flipped
@@ -82,20 +86,16 @@ mutation must break.
 
 What is **not** proved, and why:
 
-- **`Elections.tla` has no proof module yet.** Its nineteen properties
-  are checked by TLC at the constants in its row list and nothing more.
-  [`PROOF-GAPS.txt`](PROOF-GAPS.txt) records the gap, which is where
-  `scripts/proof_sync.py` looks for a module without a proof.
 - **`AtcNetwork.tla` has no proof module.** Its properties are checked
   at the constants in its row list. Most are liveness properties or are
   stated over `ENABLED` and `Cardinality`, and would stay with TLC in
   any case; `PROOF-GAPS.txt` has the rest of the reason.
-
 - **Liveness properties** (`PresentedBillsResolve`, `ActingEventuallyEnds`,
-  `UnconstitutionalEdgesAreStruck`) are checked by TLC, not proved. Each is
+  `UnconstitutionalEdgesAreStruck`, `MajorityPrevails`, `ReconciliationPrevails`) are checked by TLC, not proved. Each is
   a leads-to quantified over bills, agencies or edges, and the pinned
   prover has no sound route for a quantified leads-to. This is the skill's
-  known limit.
+  known limit. `Elections.tla`'s `ExecutiveIsFilled` is the one leads-to
+  with no quantifier, and it is proved, by one WF1 step.
 - **`Government.tla`'s global reachability claims** are checked, not
   proved. They are stated over `Reach`, a recursive function the prover
   has no fixpoint theory for. Each one's local form is proved.
@@ -105,6 +105,10 @@ For a self-assessment by Claude of what these specs and proofs are, and
 are not, good for, see [`docs/ASSESSMENT.md`](docs/ASSESSMENT.md).
 
 ## Modules
+
+The modules, their `.cfg` files and the proof modules are in
+[`specs/`](specs/); their row lists are in `rows/` and the results files
+they produce in `results/`.
 
 ### `Constitution.tla` — Articles I, II and V, Amendments XXII and XXV
 
@@ -130,6 +134,10 @@ and Article V.
 Abstracted: quorum, Sundays, elections themselves, judicial review, and
 the age, residency and natural-born tests (folded into the constant
 `Eligible`). The ten days on the President's desk are one `Lapse` step.
+Congress sits and adjourns as one body, and the session gates only the
+return of a bill and recess appointments. An adjourned Congress can still
+pass a bill, override a veto, confirm a nomination, impeach, hold a trial
+and propose an amendment.
 
 | Mutation | Removes | Earlier text, doctrine or practice | Breaks |
 |---|---|---|---|
@@ -333,7 +341,8 @@ Three properties changed meaning:
 **Liveness.** `SpecLive` adds `ClockRuns` (days pass) and `LimitBinds`
 (the Executive ends acting service at the limit). `ActingEventuallyEnds`
 holds under `SpecLive`, and fails under `SpecNoClock` and under
-`SpecNoLimit`.
+`SpecNoLimit`. One row checks it under `SpecLive` with two agencies, and
+it holds there too.
 
 ### `Elections.tla` — the presidential cycle
 
@@ -460,6 +469,23 @@ and `SuccessorActs` taken together. `ExecutiveIsFilled` holds under
 
 `NoBehaviour` is violated under `FairSpec`. No state is terminal.
 
+**Proof.** `Elections_proof.tla` proves the nineteen safety properties,
+each under exactly the mutations that break it, and `ExecutiveIsFilled`
+under `FairSpec` and `Mut # "M_NO_STATUTE"`. Eleven properties are flags
+and prove at the one action that sets each. `PledgesBind` needs one
+strengthening, that a ballot is cast only by an appointed elector.
+`CountCanClose` is proved as valid rather than inductive: in every state
+whose ballots each name two persons, some pair can be announced, by the
+pigeonhole over the electors counted (`FiniteSetTheorems`). Its
+hypotheses are `M_SAME_NAME`, `M_PRE_XII` and `M_PLURALITY`, and the
+proof holds at every number of candidates, where the rows reach three.
+`DevolvesOnlyWithoutMajority` is proved under `M_PLURALITY`, since a
+majority of the whole number is also a plurality. `ExecutiveIsFilled`
+has no quantifier in its leads-to, so it is one WF1 step with no measure:
+while the office is vacant one of the two officers can act, and acting
+changes the state. That the weaker fairness conditions do not suffice,
+and that `FairSpec` has a behaviour at all, stay with TLC.
+
 **Rows.** The defaults are the smallest constants that run a whole
 election: three electors, each held to the pledge, and two candidates.
 That is 38,180 states. Each mutation runs against every property at the
@@ -470,9 +496,154 @@ those sets of constants. Two rows are larger: three candidates
 The rows cannot reach the House's list of three excluding a fourth
 person voted for, which needs seven electors.
 
+### `SenateRules.tla` — the filibuster
+
+Not constitutional text: the Senate's own rules under Art. I §5 cl. 2,
+layered on the simple-majority passage that `Constitution.tla` models in
+`PassChamber`. The module stands alone and does not extend
+`Constitution.tla`. The initial state is the rules as of 1975.
+
+| Rule | Where |
+|---|---|
+| Rule XXII — cloture by three-fifths of the Senators duly chosen and sworn | `InvokeCloture`, `ClotureCarries`, `ThreeFifths` |
+| Rule XXII cl. 2, Rule V cl. 2 — the rule amended only by two-thirds present and voting | `AmendRule`, `RulesCarry`, `TwoThirdsOf` |
+| Budget Act of 1974 §310(e) — reconciliation debate limited by statute | `DebateExpires`, `TimeLimited` |
+| Precedents of 2013 and 2017 — majority cloture on nominations, by overruling the chair | `Nuclear` |
+| Passage by a majority | `Pass`, `PassCarries`, `Reject` |
+
+| Mutation | Removes | Earlier law | Breaks |
+|---|---|---|---|
+| `M_PREVIOUS_QUESTION` | three-fifths cloture (a majority closes debate) | the Senate's 1789 previous-question motion, dropped 1806 | `ClotureThreshold`, `ClosedOnThreeFifths` |
+| `M_TIME_LIMIT` | the limit applies to reconciliation only | — | `DebateEndsByCloture`, `ClosedOnThreeFifths` |
+| `M_NO_MAJORITY` | majority passage | — | `MajorityFloor` |
+| `M_CONSTITUTIONAL_OPTION` | two-thirds to amend the rule | the "constitutional option" argued in 1917, 1953, 1957 and 1975 and never adopted | `RulesByTwoThirds` |
+
+With seven Senators, a majority (four) is short of three-fifths (five).
+With five, the two are the same, and the rows show that
+`M_PREVIOUS_QUESTION` then removes nothing.
+
+What it shows:
+
+- **The filibuster is the failure of a leads-to.** `MajorityPrevails`
+  says a measure a majority supports, once taken up, passes. Under
+  `FairSpec`, where the floor takes every vote that would carry and the
+  reconciliation clock runs, TLC finds it violated: a bill with four of
+  seven votes is debated forever. It holds under `M_PREVIOUS_QUESTION`,
+  under `M_TIME_LIMIT`, and for reconciliation bills.
+- **It binds only a majority that declines to end it.** `MajorityPrevails`
+  holds under `NuclearSpec`, which adds weak fairness on `Nuclear`. The
+  witness `NeverLawOnMajority` is violated: a bill passes on a bare
+  majority once a majority has lowered the threshold.
+  `NeverNominationsOnly` is violated too, so the rules since 2013
+  (majority for nominations, three-fifths for legislation) are reachable.
+
+The proof (`SenateRules_proof.tla`) proves each safety property for a
+Senate of any size, assuming only the mutations that break it. Four
+properties are flags. `ClosedOnThreeFifths` is inductive with `TypeOK`
+as stated, because a measure leaves debate only by cloture or, if it is a
+reconciliation bill, by the clock, and a threshold only falls
+(`ThresholdOnlyFalls`). The two leads-to properties are checked, not
+proved.
+
+**Rows.** The rows use one measure of each kind. Two more have two
+measures pending at once: `MajorityPrevails` holds under `NuclearSpec`
+with two bills, and `ReconciliationPrevails` holds under `FairSpec` with
+two reconciliation bills.
+
+Abstracted: who the Senators are (a measure's support is a count, fixed
+when it is taken up), the motion to proceed, the thirty hours after
+cloture, amendments, holds, unanimous consent, the "talking" filibuster,
+vacancies, the Vice President's casting vote, the Byrd rule, and raising
+the threshold again.
+
+### `NPVIC.tla` — the National Popular Vote compact
+
+Not constitutional text: the Agreement Among the States to Elect the
+President by National Popular Vote, a manner of appointing electors that
+some legislatures have directed under Art. II §1 cl. 2. It has never
+governed an election. As of 29 November 2026 it is enacted in eighteen
+States and the District of Columbia, 222 of 538 electoral votes, 48 short;
+the last to enact was Virginia (HB 965, 13 April 2026). The module models
+the compact, the electors' vote and the count, and stands alone: it does
+not extend `Elections.tla`. Sections are cited as Delaware enacted them
+(15 Del. C. §§4301A–4305A).
+
+| Provision | Where |
+|---|---|
+| Art. III(i), IV(a) — governs a year only if, on 20 July, the members hold a majority of the electoral votes | `July20`, `Threshold`, `Majority`, `InForce` |
+| Art. IV(b) — a withdrawal after 20 July waits for the next term | `Withdraw`, `EffectiveNow`, `Qualify` |
+| Art. III(a)–(b) — each member's official adds the count of every State that held a popular election | `Determine`, `Reaches`, `National` |
+| Art. III(d)–(e) — a State's statement by the federal day is conclusive | `StateCount`, `TheDay`, `Takes`, `Recount` |
+| Art. III(c), (f) — a member appoints the national winner's slate; on a tie, its own voters' | `Appoint`, `MayAppoint`, `Own` |
+| Art. II §1, Amend. XII, 3 U.S.C. 15 — the electors vote, Congress counts | `Vote`, `MayCast`, `Reject`, `Announce`, `Result` |
+
+| Mutation | Removes | Earlier law | Breaks |
+|---|---|---|---|
+| `M_WINNER_TAKE_ALL` | a member appoints the national winner's slate | the law of every member today | `MembersAppointNationalWinner`, `NationalWinnerElected` |
+| `M_NO_JULY20` | governed or not is fixed on 20 July | — | `DormantChangesNothing` |
+| `M_ALWAYS_ON` | Article III applies only in a governed year | — | `DormantChangesNothing` |
+| `M_STATES_NOT_VOTES` | the majority is of electoral votes | — | `GovernsOnlyAtMajority`, `NationalWinnerElected` |
+| `M_NO_BLACKOUT` | a late withdrawal is deferred | — | `WithdrawalDeferred`, `NationalWinnerElected` |
+| `M_MEMBERS_ONLY` | the total adds every State's count | — | `TotalIsOfEveryPopularElection` |
+| `M_LATE_STATEMENT` | only the statement made by the day is taken | — | `ConclusiveStatements`, `OneNationalWinner` |
+| `M_NO_TIE_RULE` | on a national tie, the State's own voters decide | — | `TieGoesToStateWinner` |
+| `M_FAITHLESS` | electors vote as pledged | *Baca v. Colorado Department of State* (10th Cir. 2019), reversed with *Chiafalo* | `NationalWinnerElected` |
+
+The rows use three States of four, two and one electoral votes, with two
+voters, one and one: the largest alone is a majority of the votes, and
+the two smaller are a majority of the States and not of the votes.
+
+The summary table's 14 witnesses are the unmutated rows on a `Never…`
+property: thirteen are violated, as a witness must be, and one is a
+control, `np-leftout-all`, on which `NeverLeftOutOfTotal` holds because
+every State in the rows' constants holds a popular election.
+
+What it shows:
+
+- **The compact's purpose is a theorem with four conditions.**
+  `NationalWinnerElected` says that in a governed year in which the
+  members' officials all designate one slate and Congress rejects no
+  member's votes, that slate is announced. It is proved assuming the
+  absence of exactly four mutations: winner-take-all, a majority counted
+  in States, a withdrawal that takes effect at once, and faithless
+  electors. The witness `NeverRejectedAndLost` is violated: Congress can
+  reject a member's votes and the designated slate is then not announced.
+- **Officials can disagree under the text as it stands.** Where a State
+  holds a popular election and states no count by the day, each official
+  determines that State's count for itself. `NeverOfficialsDiffer` is
+  violated unmutated, and `OneNationalWinner` is stated, and proved, only
+  for a year in which every such State has stated its count.
+- **The day III(e) names no longer exists.** It points to the safe harbor
+  of 3 U.S.C. 5 as it stood until 2022. The module reads it as the day of
+  3 U.S.C. 5(a)(1), six days before the electors meet. A count revised
+  after that day is not taken (`NeverRevisedNotTaken` is violated), so
+  the compact's total and a certificate revised under 3 U.S.C. 5(c)(1)(B)
+  can differ.
+
+The proof (`NPVIC_proof.tla`) proves each safety property for any number
+of States, of any weights and electorates, and any number of slates,
+assuming only the mutations that break it. `OneNationalWinner` is not
+inductive as stated; the strengthening is that each determination is the
+statements themselves. `NationalWinnerElected` rests on three facts: a
+governed year's members keep their majority, every member's votes are
+counted for the designated slate, and no two States share an inhabitant,
+so two slates cannot both carry.
+
+Abstracted: the voters (a State's count is any count); a State's electors
+(one block of the State's weight); enactment or withdrawal between
+election day and the next term; the rejection of more than one State's
+votes; slates of electors short or over (III(g)); reapportionment; and
+everything after the announcement, which `Elections.tla` models. Not
+modelled, and no claim either way: the consent of Congress under Art. I
+§10 cl. 3, and whether a legislature may bind itself not to withdraw.
+"The national winner" is the slate the members' officials designate, which
+can differ from the slate the voters chose where a State was silent or a
+count was revised.
+
 ### `Government.tla` — the authority graph
 
-The other three modules model what each branch does. This one models how
+`Constitution.tla`, `Judiciary.tla` and `Executive.tla` model what each
+branch does. This one models how
 authority runs *between* them: a directed, labelled multigraph over the
 People, the States, the Constitution, the three branches, the Vice
 President, and the agencies and inferior courts Congress creates. Edges
@@ -565,12 +736,15 @@ challengeable edge:
 `SpecNoSuit` and `SpecNoRuling` each drop one of them, and the liveness
 property fails under each.
 
-**Rows.** Four configurations:
+**Rows.** Five configurations:
 
 - no agency or court, with every amendment;
 - one inferior court;
 - one agency whose enabling act draws the forbidden edges, with and
-  without the `LawRowsBound` constraint.
+  without the `LawRowsBound` constraint;
+- that agency without the constraint and with every amendment, on which
+  one row checks `Safety`: amendments move text edges while a statutory
+  body exists.
 
 Every row uses `VIEW Unrecorded`: no action reads `last`, so states that
 differ only in `last` are identified. `Government.cfg` holds the full
@@ -667,7 +841,8 @@ and nothing changes its precondition between passage and enactment.
 **The graph claims of 1789 and the XXV cycle**: see "A claim TLC refuted"
 above.
 
-**In `Elections.tla`**, checked and not proved:
+**In `Elections.tla`**, checked; `CountCanClose` is also proved, at every
+number of candidates:
 
 - **One person can lead both lists unless the rule is a majority.**
   `CountCanClose` was added after a probe with `M_PLURALITY` and three
@@ -743,11 +918,45 @@ minutes and two hours at `-j 2`.
 **Pins.** `tools/tlapm` refuses a prover that is not the one pinned in
 `tools/TLAPS-PIN` unless `TLAPM_UNPINNED=1`, and `tlc_rows.py` does the
 same for TLC with `TLC_UNPINNED=1`. The 1.6.0-pre release tag is rebuilt
-upstream, so a fresh install may not match the pin. A results file made
-with another build names that build, and moving the pin is the record of
-the change.
+upstream, so `tools/install-tlaps.sh` fetches the pinned Linux tarball
+from tla-kit's kept copy, which never moves; a macOS install comes from
+upstream and may not match the pin. A results file made with another
+build names that build, and moving the pin is the record of the change.
 
-**Configs.** The `.cfg` files describe a larger model: three
+**CI, in the tla-kit image.** `.github/workflows/checks.yml` reruns the
+row lists and the proofs in the
+[tla-kit](https://github.com/scottcochran/tla-kit) image named by digest
+in `tools/TLA-KIT-PIN`, and compares each fresh file with the newest
+committed one (`scripts/compare_results.py`). CI never writes to
+`results/`: the generators' `--out PATH` writes the fresh file elsewhere,
+and a difference fails the job, with the fresh file kept as an artifact.
+Before any job uses the image, `tools/check-kit-pin.sh` verifies the
+release's attestation, checks the image's jar and prover against the pin,
+and checks that the jar is the one in `tools/TLC-PIN`.
+`scripts/ci_plan.py` runs only the modules a change can affect, because
+one row list can take two hours on a 2-CPU runner. A manual run checks
+every module. The image's prover (`ff40755`) is the one in
+`tools/TLAPS-PIN`: the pin moved to it on 2026.11.17, when the earlier
+build (`c8ddc44`) was no longer served anywhere, and the four proof
+results files were regenerated in the image, so the proofs job compares
+them in full. The move needed one step of `Government_proof.tla` split
+(`ShapeNamedPaths` `<1>2`): the newer prover encodes `CASE` as a choice
+among every arm whose guard holds, so each node's case must cite
+`PoolsAreNew` to rule out the `n \in Agencies` arm. Should the two pins
+name different builds again, the proofs job runs with `TLAPM_UNPINNED=1`
+and compares obligation counts only, and a results file written by an
+unpinned prover names the commit and backends the binary reports, not the
+pin's.
+
+To run one module as CI does:
+
+```bash
+IMAGE=$(tools/check-kit-pin.sh | tail -1)
+docker run --rm -v "$PWD:/work" -w /work "$IMAGE" python3 scripts/tlc_rows.py rows/Executive-rows.txt -j 2 --out out/Executive-results.txt
+python3 scripts/compare_results.py tlc Executive out/Executive-results.txt
+```
+
+**Configs.** The `.cfg` files in [`specs/`](specs/) describe a larger model: three
 Representatives, two Senators, two agencies, every amendment. They exist
 for the visualization tools and ad hoc runs, and set `Mut = "none"`.
 Exhaustive runs at those constants are very large (`Elections.cfg` is
@@ -755,15 +964,23 @@ the exception: the row `c-cfg-safety` checks its constants). To sample
 them:
 
 ```
-java -cp tools/tla2tools.jar tlc2.TLC -simulate num=100000 -depth 40 -workers auto -config Judiciary.cfg Judiciary.tla
+./tlc -simulate num=100000 -depth 40 -workers auto -config Judiciary.cfg Judiciary.tla
 ```
 
 A run like this is **sampled**, not checked. Only the row lists' results
-files are evidence.
+files are evidence. The `./tlc` and `./tlc-workers` wrappers run TLC in
+`specs/`, so modules and configs are named without a path.
 
 ## Visualization Tools
 
-Three scripts draw what the specs do. A tic-tac-toe board has a few
+Four scripts in [`visuals/`](visuals/), with their shared helper `tlaviz.py`
+and the pictures they draw, show what the specs do. Each picture is written
+twice: as a PNG, and as an SVG that is light by default and dark when the
+viewer asks for it (`prefers-color-scheme: dark`, or `data-theme="dark"` on
+the root element), after the method of TOPAK's diagram family: every colour
+is a presentation attribute for the light theme and a CSS rule on that
+attribute for the dark one. An unchanged picture regenerates byte for byte,
+so `git status` after a rerun says whether the model moved under it. A tic-tac-toe board has a few
 thousand states, so its whole state graph can be dumped once and drawn;
 these specs have millions, so each script instead runs TLC on a small
 wrapper module that bounds the run (a depth `CONSTRAINT` for breadth-first
@@ -788,7 +1005,7 @@ records and functions flattened to paths such as `bill.b1.status` or
 ### Setup (Required Once)
 
 Install TLC (into `tools/`; the jar is not tracked, its pin is) and the
-`./tlc` and `./tlc-workers` wrappers:
+`./tlc` and `./tlc-workers` wrappers, which run TLC in `specs/`:
 
 ```bash
 ./install-tla.sh
@@ -807,18 +1024,27 @@ winget install graphviz
 ```
 
 The scripts run under [uv](https://docs.astral.sh/uv/), which installs the
-`graphviz` Python package from `pyproject.toml`. Each takes `--help`.
+`graphviz` Python package from `pyproject.toml`. Each takes `--help`, and
+each can be run from any directory: it finds the modules in `specs/` and
+writes its pictures beside itself in `visuals/`. To look at an SVG in both
+themes, `visuals/render.py` rasterizes it (light with `rsvg-convert`, dark
+with headless Chrome), whole or cropped at reading zoom:
+
+```bash
+uv run python visuals/render.py visuals/Government_authority.svg
+uv run python visuals/render.py visuals/Government_authority_poster_1789.svg --needle "Congress holds" --h 900 --width 1800
+```
 
 ---
 
-### visualize_states.py
+### visuals/visualize_states.py
 
 Draws the state graph of one module to a limited depth: every behaviour of
 up to `depth` steps from the initial state.
 
 **Usage:**
 ```bash
-uv run python visualize_states.py [module] [depth]
+uv run python visuals/visualize_states.py [module] [depth]
 ```
 
 - `module` (optional): `Constitution` (default), `Executive`, `Judiciary` or `Government`
@@ -832,15 +1058,15 @@ uv run python visualize_states.py [module] [depth]
 
 **Examples:**
 ```bash
-uv run python visualize_states.py                   # Constitution, 2 steps
-uv run python visualize_states.py Government        # the authority graph's first moves
-uv run python visualize_states.py Judiciary         # many ways to set exceptions, merged
-uv run python visualize_states.py Executive 2 --merge 0   # all 43 states
+uv run python visuals/visualize_states.py                   # Constitution, 2 steps
+uv run python visuals/visualize_states.py Government        # the authority graph's first moves
+uv run python visuals/visualize_states.py Judiciary         # many ways to set exceptions, merged
+uv run python visuals/visualize_states.py Executive 2 --merge 0   # all 43 states
 ```
 
 **Output:**
-- `{module}_depth{N}.png`, e.g. [`Constitution_depth2.png`](Constitution_depth2.png)
-  and [`Government_depth1.png`](Government_depth1.png)
+- `visuals/{module}_depth{N}.png` and `.svg`, e.g. [`Constitution_depth2.png`](visuals/Constitution_depth2.png)
+  and [`Government_depth1.png`](visuals/Government_depth1.png)
 - Console output: states by depth, and transitions by action
 
 | Module | Depth 1 | Depth 2 |
@@ -855,7 +1081,7 @@ configs in this repository.)
 
 ---
 
-### simulate_trace.py
+### visuals/simulate_trace.py
 
 Simulates and visualizes one random behaviour. TLC chooses every step
 (`-simulate` with a seed, so a run can be repeated) and stops after
@@ -863,7 +1089,7 @@ Simulates and visualizes one random behaviour. TLC chooses every step
 
 **Usage:**
 ```bash
-uv run python simulate_trace.py [module] [seed] [--steps N]
+uv run python visuals/simulate_trace.py [module] [seed] [--steps N]
 ```
 
 - `seed` (optional): random seed for a reproducible behaviour; without
@@ -872,15 +1098,16 @@ uv run python simulate_trace.py [module] [seed] [--steps N]
 
 **Examples:**
 ```bash
-uv run python simulate_trace.py                     # random Constitution run
-uv run python simulate_trace.py Constitution 42     # reproducible run
-uv run python simulate_trace.py Government 3 --steps 40
+uv run python visuals/simulate_trace.py                     # random Constitution run
+uv run python visuals/simulate_trace.py Constitution 42     # reproducible run
+uv run python visuals/simulate_trace.py Government 3 --steps 40
 ```
 
 **Output:**
 - Console output showing each step, who acted, and what it changed
-- `{module}_trace.png` or `{module}_trace_seed{N}.png`, e.g.
-  [`Constitution_trace_seed42.png`](Constitution_trace_seed42.png): one
+- `visuals/{module}_trace.png` or `visuals/{module}_trace_seed{N}.png`, and the
+  `.svg` beside it, e.g.
+  [`Constitution_trace_seed42.png`](visuals/Constitution_trace_seed42.png): one
   node per state, the lines changed by that step in bold and marked `▸`
 
 **Sample console output** (`Constitution 42`):
@@ -904,7 +1131,7 @@ scripts tell them apart by the edge recorded in `last`.
 
 ---
 
-### authority_graph.py
+### visuals/authority_graph.py
 
 `Government.tla`'s state *is* a graph, so this script draws the `edges`
 variable itself: nodes for the People, the States, the Constitution, the
@@ -914,33 +1141,37 @@ by statute rather than the Constitution.
 
 **Usage:**
 ```bash
-uv run python authority_graph.py [seed] [--steps N] [--layer grant|control|all]
+uv run python visuals/authority_graph.py [seed] [--steps N] [--layer grant|control|all]
 ```
 
-- No seed: the graph of 1789, [`Government_authority.png`](Government_authority.png)
+- No seed: the graph of 1789, [`visuals/Government_authority.png`](visuals/Government_authority.png)
+  (and `.svg`)
 - With a seed: simulate `--steps` steps (default 40) and draw the graph as
   it ends, marking edges added by amendment (bold), edges repealed (dotted
   gray), statutory edges under challenge (red, ⚖) and the edge that fired
-  last, e.g. [`Government_authority_seed6.png`](Government_authority_seed6.png)
+  last, e.g. [`visuals/Government_authority_seed6.png`](visuals/Government_authority_seed6.png)
   (XXV ratified and XVII proposed, an agency created, and two of its
   statutory edges challenged in court)
 - `--layer` draws only the grant layer or only the control layer
 
 ---
 
-### authority_poster.py
+### visuals/authority_poster.py
 
 The same graph as a 24 × 36 in print poster, for the founding graph or for
-any later year:
-[`Government_authority_poster_1789.pdf`](Government_authority_poster_1789.pdf)
-and [`Government_authority_poster_2026.pdf`](Government_authority_poster_2026.pdf)
-(previews: [1789](Government_authority_poster_1789.png),
-[2026](Government_authority_poster_2026.png)).
+any later year, in [`visuals/`](visuals/):
+[`Government_authority_poster_1789.pdf`](visuals/Government_authority_poster_1789.pdf)
+and [`Government_authority_poster_2026.pdf`](visuals/Government_authority_poster_2026.pdf)
+(previews: [1789](visuals/Government_authority_poster_1789.png),
+[2026](visuals/Government_authority_poster_2026.png)), and the same poster as
+one themed SVG each:
+[`Government_authority_poster_1789.svg`](visuals/Government_authority_poster_1789.svg),
+[`Government_authority_poster_2026.svg`](visuals/Government_authority_poster_2026.svg).
 
 **Usage:**
 ```bash
-uv run python authority_poster.py               # 1789: the founding graph
-uv run python authority_poster.py --year 2026   # as amended through 2026
+uv run python visuals/authority_poster.py               # 1789: the founding graph
+uv run python visuals/authority_poster.py --year 2026   # as amended through 2026
 ```
 
 `--year` applies every amendment in the model ratified by that year: XVII
@@ -962,17 +1193,24 @@ are computed from the graph, and the edges come from TLC.
 The script stops if the model has an edge the poster's layout does not
 place.
 
-Writes `Government_authority_poster_YEAR.html`, then renders the PDF and PNG if
-Node.js and Playwright are installed; otherwise print the HTML to PDF at
-24 × 36 in from a browser.
+The footer says what the graph leaves out, and two of its statements are
+tied to the build. It says federal checks on the States are left out, and
+the script stops if the model gains a control edge onto the States. It says
+the courts' doctrine is that of one year in every year's graph, because the
+model has no year at which a doctrine begins; that year is the latest case
+cited in the list of struck edges (`FORBIDDEN`).
+
+Writes `visuals/Government_authority_poster_YEAR.html` and `.svg` (the SVG
+lays the page's text out itself, wrapped with the font metrics in
+`visuals/metrics.py`, and shrinks the two main figures a little if a year's
+copy would otherwise run into the footer), then renders the PDF and PNG
+beside them if Node.js and Playwright are installed; otherwise print the HTML
+to PDF at 24 × 36 in from a browser.
 
 ---
 
 ## Ideas for next steps
 
-- A proof module for `Elections.tla`. Most of its properties are flags
-  or guard-decided state predicates; `CountCanClose` needs a counting
-  argument.
 - Congressional elections: seats that are filled, vacated and refilled,
   Senate classes, and each House judging its own elections. With members
   grouped by State, the House's contingent vote can be built from its
@@ -997,3 +1235,11 @@ Node.js and Playwright are installed; otherwise print the HTML to PDF at
   a bigger machine: one such row is 2.8 million states.
 - Print a row's `constraint=` in its results file. Today it appears only
   in the row list, which the results file names by digest.
+
+## License
+
+Code, specifications and tooling are Apache-2.0 ([LICENSE](LICENSE));
+documentation, result transcripts and pictures are CC BY 4.0
+([LICENSE-DOCS](LICENSE-DOCS)). See [NOTICE](NOTICE) for how the split
+applies. The skills under `.claude/skills/` keep the licences they have in
+TOPAK and tla-kit.

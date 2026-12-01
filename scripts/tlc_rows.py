@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run a module's TLC row list and write its dated results file.
 
-usage: scripts/tlc_rows.py rows/<Module>-rows.txt [-j N] [--only a,b] [--dry-run]
+usage: scripts/tlc_rows.py rows/<Module>-rows.txt [-j N] [--only a,b] [--dry-run | --out PATH]
 
 The row list is the only input. Its header comments give the module, a title,
 the prose expectation, the default constants and any extra .cfg lines; each
@@ -24,16 +24,23 @@ seed=S (SIMULATE rows), or constraint=Op (add CONSTRAINT Op for this row).
 
 Every row runs with -workers 1 so a counterexample row's state count is
 reproducible; PROPERTY rows add -fp 0 for the same reason; INVARIANT and
-PROPERTY rows pass -deadlock (DEADLOCK rows exist to audit that flag). The
-results file names the checker and every repository module in the EXTENDS
-chain by sha256, prints the rows, and is written as
+PROPERTY rows pass -deadlock (DEADLOCK rows exist to audit that flag). One
+count is not reproducible and is not printed: TLC checks temporal properties
+at intervals of the clock, so the number of states it has when it finds a
+violated PROPERTY differs with the machine and its load, and so does whether
+the search ended first. Such a row says "count not recorded". The
+results file names the checker and every repository module (specs/) in the
+EXTENDS chain by sha256, prints the rows, and is written as
 results/<Module>-results-<YYYY.MM.DD>.txt. A file is never overwritten: a
 rerun that reproduces it byte for byte says so, a rerun that differs is
 written beside it with a letter suffix, and a run with any row not as
 expected writes nothing. The script exits non-zero if the
 list has no rows, if any row is ERROR or not as expected, or if the jar is
 not the pinned one (unless TLC_UNPINNED=1). --only and --dry-run run rows
-without writing a results file.
+without writing a results file. --out PATH writes the file to PATH instead
+of results/, whether or not every row is as expected, and touches nothing
+in results/: CI uses it to compare a fresh run with the committed file
+(scripts/compare_results.py).
 """
 import concurrent.futures as cf
 import datetime
@@ -46,6 +53,7 @@ import sys
 import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SPECS = os.path.join(ROOT, "specs")   # the modules, their .cfg files and the proof modules
 JAR = os.environ.get("TLA_JAR", os.path.join(ROOT, "tools", "tla2tools.jar"))
 KINDS = {"INVARIANT", "PROPERTY", "DEADLOCK", "SIMULATE"}
 VERDICTS = {"HOLDS", "COUNTEREXAMPLE", "DEADLOCK", "NO-ERROR-SAMPLED"}
@@ -70,7 +78,7 @@ def pin(name, key):
 def extends_chain(module, seen=None):
     """The module and every repository module it EXTENDS, dependencies first."""
     seen = [] if seen is None else seen
-    path = os.path.join(ROOT, module + ".tla")
+    path = os.path.join(SPECS, module + ".tla")
     if module in seen or not os.path.exists(path):
         return seen
     text = open(path).read()
@@ -165,7 +173,7 @@ def run_row(module, meta, row):
         # TLC runs on a copy of the module chain in the temp directory, so the
         # trace files it writes after a counterexample never land in the tree.
         for m in extends_chain(module):
-            shutil.copy(os.path.join(ROOT, m + ".tla"), tmp)
+            shutil.copy(os.path.join(SPECS, m + ".tla"), tmp)
         cfg_path = os.path.join(tmp, "MC.cfg")
         open(cfg_path, "w").write("\n".join(cfg) + "\n")
         cmd = ["java", "-XX:+UseParallelGC", f"-Xmx{os.environ.get('TLC_XMX', '2g')}",
@@ -200,6 +208,10 @@ def run_row(module, meta, row):
         if row["kind"] == "SIMULATE":
             m = re.findall(r"Progress: ([0-9,]+) states checked", out)
             states = m[-1].replace(",", "") if m else ""
+        if row["kind"] == "PROPERTY" and verdict == "COUNTEREXAMPLE":
+            # The count at which TLC finds a violated temporal property depends on
+            # when its clock-driven check runs, so it is left out (TOPAK 5ade81e).
+            states = ""
         ok = verdict == row["exp"]
         if ok and "states" in row["opts"] and states != row["opts"]["states"]:
             ok = False
@@ -215,7 +227,9 @@ def format_row(row, verdict, states, ok):
         what += f" (simulate depth={o.get('depth', '40')} traces={o.get('num', '10000')} seed={o.get('seed', '1')})"
     extra = "".join(f" {k}={v}" for k, v in row["consts"].items())
     count = (f"{states} states checked" if row["kind"] == "SIMULATE"
-             else f"{states} distinct states") if states else "no state count"
+             else f"{states} distinct states") if states else (
+        "count not recorded" if row["kind"] == "PROPERTY" and verdict == "COUNTEREXAMPLE"
+        else "no state count")
     mark = "as expected" if ok else f"UNEXPECTED (expected {row['exp']}" + (
         f", states={row['opts']['states']}" if "states" in row["opts"] else "") + ")"
     return (f"{row['name']} | Mut={row['mut']} | {row['spec']}{extra} | {what} | "
@@ -226,12 +240,15 @@ def main(argv):
     args = [a for a in argv if not a.startswith("-")]
     jobs = 1
     only = None
+    out_path = None
     dry = "--dry-run" in argv
     for i, a in enumerate(argv):
         if a == "-j":
             jobs = int(argv[i + 1]); args.remove(argv[i + 1])
         if a == "--only":
             only = set(argv[i + 1].split(",")); args.remove(argv[i + 1])
+        if a == "--out":
+            out_path = os.path.abspath(argv[i + 1]); args.remove(argv[i + 1])
     if len(args) != 1:
         raise SystemExit(__doc__)
     rows_path = os.path.abspath(args[0])
@@ -271,7 +288,7 @@ def main(argv):
         f"TLC results {date}, generated by scripts/tlc_rows.py from {os.path.relpath(rows_path, ROOT)}; never edited",
         f"Checker: tla2tools.jar {pin('TLC-PIN', 'version')} ({pin('TLC-PIN', 'tlc')}) sha256 {jar_sha}"
         + ("" if jar_sha == pin("TLC-PIN", "jar_sha256") else " (NOT the pin in tools/TLC-PIN)"),
-        "Modules: " + " ".join(f"{m}.tla {sha256(os.path.join(ROOT, m + '.tla'))}" for m in chain),
+        "Modules: " + " ".join(f"{m}.tla {sha256(os.path.join(SPECS, m + '.tla'))}" for m in chain),
         f"Rows: {os.path.relpath(rows_path, ROOT)} sha256 {sha256(rows_path)}",
         "Constants: " + "; ".join(f"{k} = {v}" for k, v in default_consts(meta))
         + " (Mut and any KEY=value on a row override these)",
@@ -287,7 +304,10 @@ def main(argv):
               + (f" ({', '.join(bad)})" if bad else "") + f", {len(errors)} ERROR"]
     text = "\n".join(lines) + "\n"
 
-    if dry or bad:
+    if out_path and not dry:
+        open(out_path, "w").write(text)
+        print(f"\nwrote {out_path} (not in results/)")
+    elif dry or bad:
         print("\n(no results file written: " + ("dry run" if dry else "rows not as expected") + ")")
     else:
         os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
