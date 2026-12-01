@@ -9,7 +9,7 @@
 # expected: M_JOINTRES CongressDoesNotRemoveExecutors; M_HUMPHREY UnitaryExecutive; M_DANBY and M_STATECRIME PardonScope;
 # expected: M_PREROGATIVE WarIsCongressional; M_AUG6 TreatiesByTwoThirds.
 # expected: Every Never... witness is COUNTEREXAMPLE under none (state witnesses as INVARIANT rows, step witnesses as PROPERTY rows).
-# expected: ActingEventuallyEnds HOLDS under SpecLive at ActingLimit = 1 and 2 and is COUNTEREXAMPLE under SpecNoClock and SpecNoLimit;
+# expected: ActingEventuallyEnds HOLDS under SpecLive at ActingLimit = 1 and 2, and with two agencies (Agencies = {a1, a2}), and is COUNTEREXAMPLE under SpecNoClock and SpecNoLimit;
 # expected: NoBehaviour is COUNTEREXAMPLE under SpecLive at both, so the fair spec has behaviours.
 # expected: Rows whose mutation or property concerns treaties (M_AUG6, TreatiesByTwoThirds, NeverTreaty, Safety, TypeOK) run with Treaties = {t1};
 # expected: M_PREFVRA rows run under constraint DaysBound (acting days <= ActingLimit + 1), its day count being otherwise unbounded.
@@ -260,6 +260,7 @@ w-presidentconvenes none Spec PROPERTY NeverPresidentConvenes COUNTEREXAMPLE
 # Liveness: the fair spec, each fairness condition dropped, and a behaviour exists
 l-live-acting none SpecLive PROPERTY ActingEventuallyEnds HOLDS
 l-live-acting-l2 none SpecLive PROPERTY ActingEventuallyEnds HOLDS ActingLimit=2
+l-live-acting-2agencies none SpecLive PROPERTY ActingEventuallyEnds HOLDS Agencies={a1,a2}
 l-noclock-acting none SpecNoClock PROPERTY ActingEventuallyEnds COUNTEREXAMPLE
 l-nolimit-acting none SpecNoLimit PROPERTY ActingEventuallyEnds COUNTEREXAMPLE
 l-live-nobehaviour none SpecLive PROPERTY NoBehaviour COUNTEREXAMPLE

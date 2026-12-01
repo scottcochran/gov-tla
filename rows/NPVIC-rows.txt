@@ -1,0 +1,149 @@
+# Rows for scripts/tlc_rows.py: name mut spec kind property expected [KEY=value ...]
+# module: NPVIC
+# title: NPVIC.tla - the National Popular Vote Interstate Compact, the electors' vote and the count
+# expected: Mut = "none" HOLDS on TypeOK, Safety and each of the nine properties, and on TypeOK with the deadlock check on.
+# expected: Each mutation is COUNTEREXAMPLE on the properties it is listed against and HOLDS on every other, and on TypeOK:
+# expected: M_WINNER_TAKE_ALL breaks MembersAppointNationalWinner and NationalWinnerElected; M_NO_JULY20 and M_ALWAYS_ON
+# expected: DormantChangesNothing; M_STATES_NOT_VOTES GovernsOnlyAtMajority and NationalWinnerElected; M_NO_BLACKOUT
+# expected: WithdrawalDeferred and NationalWinnerElected; M_MEMBERS_ONLY TotalIsOfEveryPopularElection; M_LATE_STATEMENT
+# expected: ConclusiveStatements and OneNationalWinner; M_NO_TIE_RULE TieGoesToStateWinner; M_FAITHLESS NationalWinnerElected.
+# expected: Every Never... witness is COUNTEREXAMPLE unmutated; NeverLeftOutOfTotal with one State holding no popular election,
+# expected: where Safety also HOLDS.
+#
+# Constants: three States of four, two and one electoral votes (seven, a majority four), with two voters, one and
+# one, so that the largest State alone is a majority of the votes, the two smaller are a majority of the States and
+# not of the votes, and the largest State's voters, and the nation's, can tie. Two slates.
+# const: States = {{a1, a2, a3, a4, av1, av2}, {b1, b2, bv1}, {c1, cv1}}
+# const: Seats = {a1, a2, a3, a4, b1, b2, c1}
+# const: Popular = {{a1, a2, a3, a4, av1, av2}, {b1, b2, bv1}, {c1, cv1}}
+# const: Slates = {x, y}
+# const: NoSlate = NoSlate
+# --- none: the compact as enacted
+n-type                       none                   Spec  INVARIANT TypeOK                           HOLDS
+n-governs                    none                   Spec  INVARIANT GovernsOnlyAtMajority            HOLDS
+n-withdraw                   none                   Spec  INVARIANT WithdrawalDeferred               HOLDS
+n-dormant                    none                   Spec  INVARIANT DormantChangesNothing            HOLDS
+n-total                      none                   Spec  INVARIANT TotalIsOfEveryPopularElection    HOLDS
+n-conclusive                 none                   Spec  INVARIANT ConclusiveStatements             HOLDS
+n-appoint                    none                   Spec  INVARIANT MembersAppointNationalWinner     HOLDS
+n-tie                        none                   Spec  INVARIANT TieGoesToStateWinner             HOLDS
+n-one                        none                   Spec  INVARIANT OneNationalWinner                HOLDS
+n-elected                    none                   Spec  INVARIANT NationalWinnerElected            HOLDS
+n-safety                     none                   Spec  INVARIANT Safety                           HOLDS
+n-deadlock                   none                   Spec  DEADLOCK  TypeOK                           HOLDS
+# --- M_WINNER_TAKE_ALL: a member appoints its own voters' slate; breaks MembersAppointNationalWinner and NationalWinnerElected
+wta-type                     M_WINNER_TAKE_ALL      Spec  INVARIANT TypeOK                           HOLDS
+wta-governs                  M_WINNER_TAKE_ALL      Spec  INVARIANT GovernsOnlyAtMajority            HOLDS
+wta-withdraw                 M_WINNER_TAKE_ALL      Spec  INVARIANT WithdrawalDeferred               HOLDS
+wta-dormant                  M_WINNER_TAKE_ALL      Spec  INVARIANT DormantChangesNothing            HOLDS
+wta-total                    M_WINNER_TAKE_ALL      Spec  INVARIANT TotalIsOfEveryPopularElection    HOLDS
+wta-conclusive               M_WINNER_TAKE_ALL      Spec  INVARIANT ConclusiveStatements             HOLDS
+wta-appoint                  M_WINNER_TAKE_ALL      Spec  INVARIANT MembersAppointNationalWinner     COUNTEREXAMPLE
+wta-tie                      M_WINNER_TAKE_ALL      Spec  INVARIANT TieGoesToStateWinner             HOLDS
+wta-one                      M_WINNER_TAKE_ALL      Spec  INVARIANT OneNationalWinner                HOLDS
+wta-elected                  M_WINNER_TAKE_ALL      Spec  INVARIANT NationalWinnerElected            COUNTEREXAMPLE
+# --- M_NO_JULY20: governed or not is decided when the official acts; breaks DormantChangesNothing
+nojuly-type                  M_NO_JULY20            Spec  INVARIANT TypeOK                           HOLDS
+nojuly-governs               M_NO_JULY20            Spec  INVARIANT GovernsOnlyAtMajority            HOLDS
+nojuly-withdraw              M_NO_JULY20            Spec  INVARIANT WithdrawalDeferred               HOLDS
+nojuly-dormant               M_NO_JULY20            Spec  INVARIANT DormantChangesNothing            COUNTEREXAMPLE
+nojuly-total                 M_NO_JULY20            Spec  INVARIANT TotalIsOfEveryPopularElection    HOLDS
+nojuly-conclusive            M_NO_JULY20            Spec  INVARIANT ConclusiveStatements             HOLDS
+nojuly-appoint               M_NO_JULY20            Spec  INVARIANT MembersAppointNationalWinner     HOLDS
+nojuly-tie                   M_NO_JULY20            Spec  INVARIANT TieGoesToStateWinner             HOLDS
+nojuly-one                   M_NO_JULY20            Spec  INVARIANT OneNationalWinner                HOLDS
+nojuly-elected               M_NO_JULY20            Spec  INVARIANT NationalWinnerElected            HOLDS
+# --- M_ALWAYS_ON: Article III applied below the majority; breaks DormantChangesNothing
+always-type                  M_ALWAYS_ON            Spec  INVARIANT TypeOK                           HOLDS
+always-governs               M_ALWAYS_ON            Spec  INVARIANT GovernsOnlyAtMajority            HOLDS
+always-withdraw              M_ALWAYS_ON            Spec  INVARIANT WithdrawalDeferred               HOLDS
+always-dormant               M_ALWAYS_ON            Spec  INVARIANT DormantChangesNothing            COUNTEREXAMPLE
+always-total                 M_ALWAYS_ON            Spec  INVARIANT TotalIsOfEveryPopularElection    HOLDS
+always-conclusive            M_ALWAYS_ON            Spec  INVARIANT ConclusiveStatements             HOLDS
+always-appoint               M_ALWAYS_ON            Spec  INVARIANT MembersAppointNationalWinner     HOLDS
+always-tie                   M_ALWAYS_ON            Spec  INVARIANT TieGoesToStateWinner             HOLDS
+always-one                   M_ALWAYS_ON            Spec  INVARIANT OneNationalWinner                HOLDS
+always-elected               M_ALWAYS_ON            Spec  INVARIANT NationalWinnerElected            HOLDS
+# --- M_STATES_NOT_VOTES: a majority of the States; breaks GovernsOnlyAtMajority and NationalWinnerElected
+statesmaj-type               M_STATES_NOT_VOTES     Spec  INVARIANT TypeOK                           HOLDS
+statesmaj-governs            M_STATES_NOT_VOTES     Spec  INVARIANT GovernsOnlyAtMajority            COUNTEREXAMPLE
+statesmaj-withdraw           M_STATES_NOT_VOTES     Spec  INVARIANT WithdrawalDeferred               HOLDS
+statesmaj-dormant            M_STATES_NOT_VOTES     Spec  INVARIANT DormantChangesNothing            HOLDS
+statesmaj-total              M_STATES_NOT_VOTES     Spec  INVARIANT TotalIsOfEveryPopularElection    HOLDS
+statesmaj-conclusive         M_STATES_NOT_VOTES     Spec  INVARIANT ConclusiveStatements             HOLDS
+statesmaj-appoint            M_STATES_NOT_VOTES     Spec  INVARIANT MembersAppointNationalWinner     HOLDS
+statesmaj-tie                M_STATES_NOT_VOTES     Spec  INVARIANT TieGoesToStateWinner             HOLDS
+statesmaj-one                M_STATES_NOT_VOTES     Spec  INVARIANT OneNationalWinner                HOLDS
+statesmaj-elected            M_STATES_NOT_VOTES     Spec  INVARIANT NationalWinnerElected            COUNTEREXAMPLE
+# --- M_NO_BLACKOUT: a withdrawal takes effect when made; breaks WithdrawalDeferred and NationalWinnerElected
+noblackout-type              M_NO_BLACKOUT          Spec  INVARIANT TypeOK                           HOLDS
+noblackout-governs           M_NO_BLACKOUT          Spec  INVARIANT GovernsOnlyAtMajority            HOLDS
+noblackout-withdraw          M_NO_BLACKOUT          Spec  INVARIANT WithdrawalDeferred               COUNTEREXAMPLE
+noblackout-dormant           M_NO_BLACKOUT          Spec  INVARIANT DormantChangesNothing            HOLDS
+noblackout-total             M_NO_BLACKOUT          Spec  INVARIANT TotalIsOfEveryPopularElection    HOLDS
+noblackout-conclusive        M_NO_BLACKOUT          Spec  INVARIANT ConclusiveStatements             HOLDS
+noblackout-appoint           M_NO_BLACKOUT          Spec  INVARIANT MembersAppointNationalWinner     HOLDS
+noblackout-tie               M_NO_BLACKOUT          Spec  INVARIANT TieGoesToStateWinner             HOLDS
+noblackout-one               M_NO_BLACKOUT          Spec  INVARIANT OneNationalWinner                HOLDS
+noblackout-elected           M_NO_BLACKOUT          Spec  INVARIANT NationalWinnerElected            COUNTEREXAMPLE
+# --- M_MEMBERS_ONLY: the total adds the members' counts alone; breaks TotalIsOfEveryPopularElection
+membersonly-type             M_MEMBERS_ONLY         Spec  INVARIANT TypeOK                           HOLDS
+membersonly-governs          M_MEMBERS_ONLY         Spec  INVARIANT GovernsOnlyAtMajority            HOLDS
+membersonly-withdraw         M_MEMBERS_ONLY         Spec  INVARIANT WithdrawalDeferred               HOLDS
+membersonly-dormant          M_MEMBERS_ONLY         Spec  INVARIANT DormantChangesNothing            HOLDS
+membersonly-total            M_MEMBERS_ONLY         Spec  INVARIANT TotalIsOfEveryPopularElection    COUNTEREXAMPLE
+membersonly-conclusive       M_MEMBERS_ONLY         Spec  INVARIANT ConclusiveStatements             HOLDS
+membersonly-appoint          M_MEMBERS_ONLY         Spec  INVARIANT MembersAppointNationalWinner     HOLDS
+membersonly-tie              M_MEMBERS_ONLY         Spec  INVARIANT TieGoesToStateWinner             HOLDS
+membersonly-one              M_MEMBERS_ONLY         Spec  INVARIANT OneNationalWinner                HOLDS
+membersonly-elected          M_MEMBERS_ONLY         Spec  INVARIANT NationalWinnerElected            HOLDS
+# --- M_LATE_STATEMENT: an official may take a revised count; breaks ConclusiveStatements and OneNationalWinner
+late-type                    M_LATE_STATEMENT       Spec  INVARIANT TypeOK                           HOLDS
+late-governs                 M_LATE_STATEMENT       Spec  INVARIANT GovernsOnlyAtMajority            HOLDS
+late-withdraw                M_LATE_STATEMENT       Spec  INVARIANT WithdrawalDeferred               HOLDS
+late-dormant                 M_LATE_STATEMENT       Spec  INVARIANT DormantChangesNothing            HOLDS
+late-total                   M_LATE_STATEMENT       Spec  INVARIANT TotalIsOfEveryPopularElection    HOLDS
+late-conclusive              M_LATE_STATEMENT       Spec  INVARIANT ConclusiveStatements             COUNTEREXAMPLE
+late-appoint                 M_LATE_STATEMENT       Spec  INVARIANT MembersAppointNationalWinner     HOLDS
+late-tie                     M_LATE_STATEMENT       Spec  INVARIANT TieGoesToStateWinner             HOLDS
+late-one                     M_LATE_STATEMENT       Spec  INVARIANT OneNationalWinner                COUNTEREXAMPLE
+late-elected                 M_LATE_STATEMENT       Spec  INVARIANT NationalWinnerElected            HOLDS
+# --- M_NO_TIE_RULE: on a national tie, any tied slate; breaks TieGoesToStateWinner
+notie-type                   M_NO_TIE_RULE          Spec  INVARIANT TypeOK                           HOLDS
+notie-governs                M_NO_TIE_RULE          Spec  INVARIANT GovernsOnlyAtMajority            HOLDS
+notie-withdraw               M_NO_TIE_RULE          Spec  INVARIANT WithdrawalDeferred               HOLDS
+notie-dormant                M_NO_TIE_RULE          Spec  INVARIANT DormantChangesNothing            HOLDS
+notie-total                  M_NO_TIE_RULE          Spec  INVARIANT TotalIsOfEveryPopularElection    HOLDS
+notie-conclusive             M_NO_TIE_RULE          Spec  INVARIANT ConclusiveStatements             HOLDS
+notie-appoint                M_NO_TIE_RULE          Spec  INVARIANT MembersAppointNationalWinner     HOLDS
+notie-tie                    M_NO_TIE_RULE          Spec  INVARIANT TieGoesToStateWinner             COUNTEREXAMPLE
+notie-one                    M_NO_TIE_RULE          Spec  INVARIANT OneNationalWinner                HOLDS
+notie-elected                M_NO_TIE_RULE          Spec  INVARIANT NationalWinnerElected            HOLDS
+# --- M_FAITHLESS: electors vote against the pledge; breaks NationalWinnerElected
+faithless-type               M_FAITHLESS            Spec  INVARIANT TypeOK                           HOLDS
+faithless-governs            M_FAITHLESS            Spec  INVARIANT GovernsOnlyAtMajority            HOLDS
+faithless-withdraw           M_FAITHLESS            Spec  INVARIANT WithdrawalDeferred               HOLDS
+faithless-dormant            M_FAITHLESS            Spec  INVARIANT DormantChangesNothing            HOLDS
+faithless-total              M_FAITHLESS            Spec  INVARIANT TotalIsOfEveryPopularElection    HOLDS
+faithless-conclusive         M_FAITHLESS            Spec  INVARIANT ConclusiveStatements             HOLDS
+faithless-appoint            M_FAITHLESS            Spec  INVARIANT MembersAppointNationalWinner     HOLDS
+faithless-tie                M_FAITHLESS            Spec  INVARIANT TieGoesToStateWinner             HOLDS
+faithless-one                M_FAITHLESS            Spec  INVARIANT OneNationalWinner                HOLDS
+faithless-elected            M_FAITHLESS            Spec  INVARIANT NationalWinnerElected            COUNTEREXAMPLE
+# --- witnesses: each state the text allows is reached
+w-governed                   none                   Spec  INVARIANT NeverGoverned                    COUNTEREXAMPLE
+w-ungoverned                 none                   Spec  INVARIANT NeverUngoverned                  COUNTEREXAMPLE
+w-announced                  none                   Spec  INVARIANT NeverAnnounced                   COUNTEREXAMPLE
+w-devolved                   none                   Spec  INVARIANT NeverDevolved                    COUNTEREXAMPLE
+w-againstownvoters           none                   Spec  INVARIANT NeverAgainstOwnVoters            COUNTEREXAMPLE
+w-popularwinnerloses         none                   Spec  INVARIANT NeverPopularWinnerLoses          COUNTEREXAMPLE
+w-silent                     none                   Spec  INVARIANT NeverSilent                      COUNTEREXAMPLE
+w-officialsdiffer            none                   Spec  INVARIANT NeverOfficialsDiffer             COUNTEREXAMPLE
+w-revisednottaken            none                   Spec  INVARIANT NeverRevisedNotTaken             COUNTEREXAMPLE
+w-deferred                   none                   Spec  INVARIANT NeverDeferred                    COUNTEREXAMPLE
+w-nationaltie                none                   Spec  INVARIANT NeverNationalTie                 COUNTEREXAMPLE
+w-rejectedandlost            none                   Spec  INVARIANT NeverRejectedAndLost             COUNTEREXAMPLE
+# --- one State holds no statewide popular election (Colorado, 1876)
+np-safety                    none                   Spec  INVARIANT Safety                           HOLDS           Popular={{a1,a2,a3,a4,av1,av2},{b1,b2,bv1}}
+np-leftout                   none                   Spec  INVARIANT NeverLeftOutOfTotal              COUNTEREXAMPLE  Popular={{a1,a2,a3,a4,av1,av2},{b1,b2,bv1}}
+np-leftout-all               none                   Spec  INVARIANT NeverLeftOutOfTotal              HOLDS
