@@ -119,7 +119,8 @@ def readme_blocks():
     lines = C.read("README.md").splitlines()
     need(lines.count(README_HEAD) == 1, "README.md", "the Government.tla section heading is not there once")
     i = lines.index(README_HEAD) + 1
-    end = next((j for j in range(i, len(lines)) if lines[j].startswith("## ")), None)
+    # The section ends at the next heading of its own level or above. Its "#### " subheadings are blocks of it.
+    end = next((j for j in range(i, len(lines)) if lines[j].startswith(("## ", "### "))), None)
     need(end, "README.md", "no heading after the Government.tla section")
     blocks = []
     while i < end:
@@ -159,6 +160,8 @@ def readme_blocks():
             while i < end and lines[i].strip() and not lines[i].startswith(("|", "- ", "```", "#")):
                 p.append(lines[i].strip())
                 i += 1
+            # A line no branch reads (a "#" line that is not a "#### " subheading) would leave i where it is.
+            need(p, "README.md", f"§ Government.tla: a line the diagram does not read: {ln[:60]!r}")
             blocks.append(("p", " ".join(p)))
     need(len(blocks) == len(README_SHAPE), "README.md",
          f"§ Government.tla has {len(blocks)} blocks, the diagram draws {len(README_SHAPE)}")
