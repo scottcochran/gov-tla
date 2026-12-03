@@ -41,11 +41,17 @@ def sha256(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def fetch(url, waits=(20, 45, 90)):
-    """The bytes at url. The Internet Archive answers 429 to several requests in a row, so a 429 or 503 is waited
-    out and tried again, for the server's Retry-After if it names one under two minutes, else for each of waits."""
+ARCHIVE = "web.archive.org"
+ARCHIVE_PAUSE = 10  # seconds between two downloads from the Internet Archive
+
+
+def fetch(url, waits=(30, 60, 120)):
+    """The bytes at url. The Internet Archive turns away several requests in a row: it answers 429 or 503, or, to a
+    GitHub runner, refuses or drops the connection. Each of these is waited out and tried again, for the server's
+    Retry-After if it names one under two minutes, else for each of waits. Any other HTTP error is raised at once."""
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     for wait in tuple(waits) + (None,):
+        after = ""
         try:
             with urllib.request.urlopen(req, timeout=180) as r:
                 return r.read()
@@ -53,7 +59,10 @@ def fetch(url, waits=(20, 45, 90)):
             if wait is None or e.code not in (429, 503):
                 raise
             after = e.headers.get("Retry-After", "")
-            time.sleep(int(after) if after.isdigit() and int(after) <= 120 else wait)
+        except (urllib.error.URLError, ConnectionError, TimeoutError):  # refused, reset, or timed out
+            if wait is None:
+                raise
+        time.sleep(int(after) if after.isdigit() and int(after) <= 120 else wait)
 
 
 def pdf_pages(data):
@@ -153,6 +162,7 @@ def structure(sources, inventory):
 
 def refetch(sources, inventory):
     errs = []
+    archived = False
     items = {}
     for it in inventory["items"]:
         items.setdefault((it["source"], it["locator"]["file"]), []).append(it)
@@ -161,6 +171,10 @@ def refetch(sources, inventory):
             if f["pin"] == "identifier":
                 continue
             name = "%s/%s" % (s["id"], f["key"])
+            if ARCHIVE in f["url"]:
+                if archived:
+                    time.sleep(ARCHIVE_PAUSE)
+                archived = True
             try:
                 data = fetch(f["url"])
             except Exception as e:  # a publisher that refuses or has moved the file: not checked, and not a failure
