@@ -182,8 +182,9 @@
    "files": [
     {
      "key": "pdf",
-     "role": null,
-     "url": "https://harvardlawreview.org/wp-content/uploads/2018/06/2187-2282_Online.pdf",
+     "role": "the Internet Archive's capture of 2026-11-02, raw bytes; the publisher refuses scripted downloads from CI",
+     "url": "https://web.archive.org/web/20261102212642id_/https://harvardlawreview.org/wp-content/uploads/2018/06/2187-2282_Online.pdf",
+     "publisher_url": "https://harvardlawreview.org/wp-content/uploads/2018/06/2187-2282_Online.pdf",
      "pin": "bytes",
      "retrieved": "2026-12-03",
      "sha256": "9ccbe536ea99c0862c817a193edb945fe935354a58d69be1e8ac885bc78601f9",
