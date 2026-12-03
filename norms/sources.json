@@ -1,0 +1,1039 @@
+{
+ "retrieved": "2026-12-03",
+ "sources": [
+  {
+   "id": "brennan-2018",
+   "class": "catalog",
+   "branch": "cross-branch",
+   "title": "Proposals for Reform",
+   "authors": "National Task Force on Rule of Law & Democracy (Preet Bharara and Christine Todd Whitman, co-chairs), Brennan Center for Justice",
+   "date": "2018",
+   "citation": null,
+   "identifiers": {},
+   "files": [
+    {
+     "key": "pdf",
+     "role": null,
+     "url": "https://www.brennancenter.org/media/73/download/Report_TaskForceReport_2018_09.pdf?inline=1",
+     "pin": "bytes",
+     "retrieved": "2026-12-03",
+     "sha256": "5ab82d5d6c74b63934df989f3b9f3b76f5658e5c52816008d47eda13a210f7c6",
+     "bytes": 3945525,
+     "wayback": "http://web.archive.org/web/20260201014112/https://www.brennancenter.org/media/73/download/Report_TaskForceReport_2018_09.pdf"
+    },
+    {
+     "key": "landing",
+     "role": "landing page",
+     "url": "https://www.brennancenter.org/our-work/policy-solutions/proposals-reform-national-task-force-rule-law-democracy",
+     "pin": "identifier",
+     "retrieved": null,
+     "sha256": null,
+     "bytes": null,
+     "wayback": null
+    }
+   ],
+   "items": 29,
+   "native_schema": [
+    {
+     "field": "Principle (the norm, stated as what officials 'should' do)",
+     "how_given": "'PRINCIPLE' line in each boxed sidebar (labelled PRECEDENT or PROPOSAL); in the body, narrative statement of a 'longstanding practice'",
+     "coverage": "usually"
+    },
+    {
+     "field": "Problem (dated breaches by named actors)",
+     "how_given": "'PROBLEM' / 'PROBLEM 1..5' entries in sidebars; narrative history in each proposal's text",
+     "coverage": "usually"
+    },
+    {
+     "field": "Response / Task Force Proposed Response",
+     "how_given": "'RESPONSE' (past codification, in PRECEDENT sidebars) or 'TASK FORCE PROPOSED RESPONSE' (in PROPOSAL sidebars)",
+     "coverage": "sometimes"
+    },
+    {
+     "field": "Proposal",
+     "how_given": "numbered heading 'PROPOSAL 1' to 'PROPOSAL 11', each a sentence beginning 'Congress should', followed by bulleted statutory elements",
+     "coverage": "usually"
+    },
+    {
+     "field": "Section / subsection (the aim the proposal serves)",
+     "how_given": "two part headings and five subsection headings ('Ensure ...', 'Bolster ...', 'Safeguard ...')",
+     "coverage": "always"
+    },
+    {
+     "field": "Origin and history of the practice",
+     "how_given": "narrative history in body text (often 'since Nixon', 'since Ford', 'from the 1970s')",
+     "coverage": "usually"
+    },
+    {
+     "field": "Existing written basis (statute, regulation, memo, OLC opinion) and its gap",
+     "how_given": "body text plus endnotes with citations; Appendix table of ethics and disclosure requirements by office",
+     "coverage": "usually"
+    },
+    {
+     "field": "Constitutional authority for the reform",
+     "how_given": "closing paragraph of most proposals, with case citations in endnotes",
+     "coverage": "usually"
+    },
+    {
+     "field": "Bipartisan support / pending bills",
+     "how_given": "narrative with bill numbers in endnotes",
+     "coverage": "sometimes"
+    },
+    {
+     "field": "Sources",
+     "how_given": "246 numbered endnotes (printed pp. 29-54)",
+     "coverage": "always"
+    }
+   ],
+   "notes": null,
+   "structure": "The report has an Introduction (pdf pp. 5-7), two parts — 'Ethical Conduct and Government Accountability' (pdf pp. 8-19) and 'The Rule of Law and Evenhanded Administration of Justice' (pdf pp. 20-29) — with five subsections holding eleven numbered proposals (1-3, 4-5, 6; 7-8, 9-11), then task force biographies, an Appendix table (pdf p. 32) and 246 endnotes (pdf pp. 33-58). It does not give a formal definition of 'norm' but characterises norms as 'unwritten rules and norms that constrain the behavior of public officials', 'guardrails, often invisible' (pdf p. 5), and as 'longstanding practices, or norms' (pdf p. 8); the Introduction names four families of them (checks and balances; evenhanded administration of the law; public ethics; respect for science and the free flow of information; pdf p. 6). Seven boxed sidebars restate material as PRINCIPLE / PROBLEM / RESPONSE: three 'PRECEDENT' boxes on norms already codified (two-term limit, nepotism, FBI; pdf pp. 10, 13, 14) and four 'PROPOSAL' boxes (DOJ interference p. 18, pardons p. 23, conflicts of interest p. 26, tax returns p. 28). Items here use the subsection heading as native_category, or the sidebar title where the norm is stated only in a sidebar, or 'Introduction'. Proposal 3 (national security financial review) is not attached to any pre-existing norm and has no item; Proposal 1 is mainly a statutory update. printed_page is the folio printed in the running header (pdf page minus 4)."
+  },
+  {
+   "id": "brennan-2019",
+   "class": "catalog",
+   "branch": "cross-branch",
+   "title": "Proposals for Reform, Volume II",
+   "authors": "National Task Force on Rule of Law & Democracy, Brennan Center for Justice",
+   "date": "2019",
+   "citation": null,
+   "identifiers": {},
+   "files": [
+    {
+     "key": "pdf",
+     "role": null,
+     "url": "https://www.brennancenter.org/media/4615/download/2019_10_TaskForce%20II_0.pdf?inline=1",
+     "pin": "bytes",
+     "retrieved": "2026-12-03",
+     "sha256": "ae7c698c02a1bfffc8a868bbfcc267b99f104db4644c0551fa8e23e56c9abb41",
+     "bytes": 1511289,
+     "wayback": null
+    },
+    {
+     "key": "landing",
+     "role": "landing page",
+     "url": "https://www.brennancenter.org/our-work/policy-solutions/proposals-reform-volume-ii-national-task-force-rule-law-democracy",
+     "pin": "identifier",
+     "retrieved": null,
+     "sha256": null,
+     "bytes": null,
+     "wayback": null
+    }
+   ],
+   "items": 33,
+   "native_schema": [
+    {
+     "field": "Section (problem area)",
+     "how_given": "three numbered section headings, with unnumbered sub-headings in Section 2 and Section 3",
+     "coverage": "always"
+    },
+    {
+     "field": "Ideal / principle and the informal norms and practices that upheld it",
+     "how_given": "narrative history at the start of each section (e.g. 'The Ideal of Unbiased and Accessible Government Research')",
+     "coverage": "usually"
+    },
+    {
+     "field": "Historical origin of the safeguard",
+     "how_given": "narrative history with dates, statutes and presidential actions; endnotes",
+     "coverage": "usually"
+    },
+    {
+     "field": "Examples of violation, attributed to an administration",
+     "how_given": "narrative examples in each proposal, 'Science Under Siege' sidebars, and the bulleted Appendix of Scientific Integrity Issues (each bullet tagged with an administration)",
+     "coverage": "usually"
+    },
+    {
+     "field": "Past responses to abuse and their shortcomings",
+     "how_given": "narrative (executive orders, memoranda, statutes already in place and why they fall short)",
+     "coverage": "usually"
+    },
+    {
+     "field": "Proposal",
+     "how_given": "numbered proposal (Proposal 1-11) with a one-sentence title addressed to Congress, followed by '>>' bulleted legislative elements",
+     "coverage": "usually"
+    },
+    {
+     "field": "Precedent for the proposal",
+     "how_given": "closing paragraph of each proposal citing introduced bills, existing statutes, other countries, scholars",
+     "coverage": "usually"
+    },
+    {
+     "field": "Consequences of interference",
+     "how_given": "'Science Under Siege' sidebars (Agency / Research and Analysis / Who Uses It / Political Interference / Consequences)",
+     "coverage": "sometimes"
+    },
+    {
+     "field": "Source citation",
+     "how_given": "endnote",
+     "coverage": "always"
+    }
+   ],
+   "notes": null,
+   "structure": "The report has an Executive Summary, three sections, an Appendix of Scientific Integrity Issues and 500-plus endnotes. Section 1 (Integrity and Accessibility of Government Research and Data) carries Proposals 1-6; Section 2 (Accountable and Qualified Government Officials) carries Proposals 7-11 under three sub-headings; Section 3 (Checks and Balances to Safeguard Democracy and Rule of Law) has no numbered proposals, only unnumbered recommendations under Congress, Judiciary and Money in Politics. All eleven numbered proposals are addressed to Congress and ask for legislation. The report does not formally define 'norm'; the nearest statements are 'critical norms and practices, built up over time, that ensure government officials use their power primarily to further the public interest, not partisan or personal interests' (pdf page 2) and 'a strong set of informal norms and practices emerged to uphold these ideals' (pdf page 6). The Appendix (pdf pages 31-39) groups violations under six headings that mirror Proposals 1-6. Printed page = pdf page minus 2."
+  },
+  {
+   "id": "renan-2018",
+   "class": "catalog",
+   "branch": "executive",
+   "title": "Presidential Norms and Article II",
+   "authors": "Daphna Renan",
+   "date": "2018",
+   "citation": "131 Harv. L. Rev. 2187 (2018)",
+   "identifiers": {},
+   "files": [
+    {
+     "key": "pdf",
+     "role": null,
+     "url": "https://harvardlawreview.org/wp-content/uploads/2018/06/2187-2282_Online.pdf",
+     "pin": "bytes",
+     "retrieved": "2026-12-03",
+     "sha256": "9ccbe536ea99c0862c817a193edb945fe935354a58d69be1e8ac885bc78601f9",
+     "bytes": 848536,
+     "wayback": "http://web.archive.org/web/20261102212642/https://harvardlawreview.org/wp-content/uploads/2018/06/2187-2282_Online.pdf"
+    }
+   ],
+   "items": 48,
+   "native_schema": [
+    {
+     "field": "norm type (five structural functions: insulation, self-dealing, discretion-structuring, authority-allocating, partisanship)",
+     "how_given": "Part II section headings and the opening sentence of each section ('One type of structural norm...', 'A second norm type...')",
+     "coverage": "usually"
+    },
+    {
+     "field": "structural function served",
+     "how_given": "definition in text (Part I list of five functions, p. 2195; Part II.E, pp. 2239-40)",
+     "coverage": "usually"
+    },
+    {
+     "field": "historical origin / emergence of the norm",
+     "how_given": "narrative history in each Part II section",
+     "coverage": "usually"
+    },
+    {
+     "field": "Reinforcement (institutions and instruments that reinforce the norm ex ante and sanction breach)",
+     "how_given": "italic run-in heading 'Reinforcement.' in II.A and II.B, 'Applications and Reinforcements.' in II.C; narrative in II.D",
+     "coverage": "usually"
+    },
+    {
+     "field": "Robustness (conditions making the norm more or less resilient/fragile)",
+     "how_given": "italic run-in heading 'Robustness.' in II.A, II.B, II.C",
+     "coverage": "sometimes"
+    },
+    {
+     "field": "breach episodes and the sanctions that followed",
+     "how_given": "narrative history with footnoted sources",
+     "coverage": "usually"
+    },
+    {
+     "field": "reasons to comply (constitutional inference, institutional identity, cooperation/coordination equilibrium)",
+     "how_given": "definition in text, Part I.B, applied to the duty to defend and briefly to other norms",
+     "coverage": "sometimes"
+    },
+    {
+     "field": "written instruments that codify or support the norm (statutes, AG memoranda, OLC/OGE opinions)",
+     "how_given": "text and footnotes",
+     "coverage": "usually"
+    },
+    {
+     "field": "mode of judicial treatment (non-enforcement, direct enforcement, indirect enforcement)",
+     "how_given": "Part III section headings and case discussions",
+     "coverage": "sometimes"
+    },
+    {
+     "field": "core vs. contested periphery / level of generality",
+     "how_given": "analytic remarks in text",
+     "coverage": "sometimes"
+    }
+   ],
+   "notes": null,
+   "structure": "The article defines 'structural norms' at p. 2196 as 'the unwritten or informal rules that govern political behavior' and refines this at p. 2197: they are 'expected behavioral patterns' that 'generate moral reasons for compliance'; a mere regularity (only men as White House Counsel, n.38) is not a norm. Part I (p. 2195) lists five structural functions, and Part II (pp. 2206-39) turns them into norm types, each illustrated by one norm: 'Insulation Norms: Investigatory Independence' (II.A, p. 2207), 'Self-Dealing Norms: Conflict-of-Interest Rules' (II.B, p. 2215), 'Discretion-Structuring Norms: Deliberative Presidency' (II.C, p. 2221), 'Authority-Allocating Norms' (II.D, p. 2230, with subsections Going Public, Chief Legislator, Controlling Administrative Policymaking), and a 'fifth norm type', 'partisanship norms' (II.D.4, p. 2237). The duty to defend is the defining worked example in Part I (pp. 2198-2203) and is placed with authority-allocating norms at pp. 2230-31. Sections II.A-C use run-in headings 'Reinforcement' and 'Robustness'. Part III (pp. 2242-73) classifies judicial responses as Non-Enforcement, Direct Enforcement and Indirect Enforcement (Recognizing Norms; Adjusting Institutional Choice) and in doing so names further norms from case law (pro forma sessions, removal and insulation norms, prosecutorial-discretion norms, passport discretion); most of these are not assigned to one of the five types, and the items say so. The article states its categories 'are not exhaustive' (p. 2239) and that it does not discuss 'conventions against saying things' (n.285). It rejects sorting norms into legal 'gloss' versus nonlegal 'conventions' (pp. 2243-44)."
+  },
+  {
+   "id": "chafetz-pozen-2018",
+   "class": "catalog",
+   "branch": "cross-branch",
+   "title": "How Constitutional Norms Break Down",
+   "authors": "Josh Chafetz and David E. Pozen",
+   "date": "2018",
+   "citation": "65 UCLA L. Rev. 1430 (2018)",
+   "identifiers": {},
+   "files": [
+    {
+     "key": "pdf",
+     "role": null,
+     "url": "https://www.uclalawreview.org/wp-content/uploads/2019/09/65-6-3-Chafetz-Pozen.pdf",
+     "pin": "bytes",
+     "retrieved": "2026-12-03",
+     "sha256": "f89c1e5aa462667ea63c987124db87d2016ba91f0ac597cd04d4cdddc0f8f33e",
+     "bytes": 1495581,
+     "wayback": "http://web.archive.org/web/20250313223951/http://www.uclalawreview.org/wp-content/uploads/2019/09/65-6-3-Chafetz-Pozen.pdf"
+    }
+   ],
+   "items": 28,
+   "native_schema": [
+    {
+     "field": "mode of norm change (destruction / decomposition / displacement by law)",
+     "how_given": "definitions in Part I text and Table 1; applied to individual norms in narrative and footnotes",
+     "coverage": "usually"
+    },
+    {
+     "field": "axis of instability (content: what conduct the norm prescribes or proscribes / coverage: to whom the norm applies / override conditions: when the norm is liable to be overridden)",
+     "how_given": "definitions in Part II text and Table 2, one lead example per axis",
+     "coverage": "sometimes"
+    },
+    {
+     "field": "actor who flouted or reinterpreted the norm",
+     "how_given": "narrative and footnote parentheticals",
+     "coverage": "usually"
+    },
+    {
+     "field": "salience of the change and the backlash or pushback it drew",
+     "how_given": "narrative in Parts III and IV",
+     "coverage": "sometimes"
+    },
+    {
+     "field": "normative evaluation of the norm (beneficial, or entrenching something bad)",
+     "how_given": "narrative in Parts III and IV and footnote 57",
+     "coverage": "sometimes"
+    },
+    {
+     "field": "secondary source documenting the norm",
+     "how_given": "footnote citation",
+     "coverage": "usually"
+    }
+   ],
+   "notes": "The authors say (n.32) they posit these norms as illustrations and do not show that each existed or broke down.",
+   "structure": "Outline: Introduction (1432); I. Breaking Down Norm Breakdown: Destruction, Decomposition, and Displacement (1435); II. Breaking Down Norm Breakdown: Axes of Instability (1438); III. Some Normative Implications of Norm Instability (1445); IV. Reassessing Threats to Constitutional Norms in the Age of Trump (1450); Conclusion (1458). Definition (1433-34): following Pettit, informal norms are \"regularities of behavior in a society\" without the status of law, and constitutional norms are \"that subset of informal norms that regulates the public behavior of actors who wield high-level governmental authority\"; the authors say nothing important hangs on the distinction from constitutional conventions (n.14). Three modes of norm change, all defined on 1435-37 and summarised in Table 1 (1437): norm destruction (1435: \"occurs when a norm is flouted or repudiated and, in consequence, ceases to exist, at least for a while\"); norm decomposition (1435: \"occurs when a norm is interpreted or applied in ways that are held out as compliant but that, over time, substantially alter or reduce whatever regulative force the norm previously possessed\"); displacement by law (1436-37: norms \"may also lose force not because they are destroyed or decomposed, but because they are displaced by law\"). Destruction and decomposition are ends of a continuum, not separate categories (1436). Part II adds three crosscutting axes of instability (1439-42, Table 2 at 1443): content, coverage, and override conditions. The authors disclaim (n.32) having shown that the norms they cite existed or broke down; they posit them as illustrations. Parts III-IV argue decomposition is often more worrisome than flouting because flouting is salient and draws backlash; Part IV lists Trump's flouted norms (1451) and four categories of norms decomposing over two decades (1457)."
+  },
+  {
+   "id": "tushnet-2004",
+   "class": "catalog",
+   "branch": "cross-branch",
+   "title": "Constitutional Hardball",
+   "authors": "Mark Tushnet",
+   "date": "2004",
+   "citation": "37 J. Marshall L. Rev. 523 (2004)",
+   "identifiers": {},
+   "files": [
+    {
+     "key": "landing",
+     "role": "repository record with abstract",
+     "url": "https://scholarship.law.georgetown.edu/facpub/555/",
+     "pin": "snapshot",
+     "retrieved": "2026-12-03",
+     "sha256": "cb5ce99bda69278fcd7fcf92c85e47a261edf676c2e185d3872d341512f10eeb",
+     "bytes": 31171,
+     "wayback": "http://web.archive.org/web/20261021175414/https://scholarship.law.georgetown.edu/facpub/555/"
+    },
+    {
+     "key": "article",
+     "role": "publisher's repository record; the PDF refuses scripted download",
+     "url": "https://repository.law.uic.edu/lawreview/vol37/iss2/7",
+     "pin": "identifier",
+     "retrieved": null,
+     "sha256": null,
+     "bytes": null,
+     "wayback": null
+    }
+   ],
+   "items": 1,
+   "native_schema": [
+    {
+     "field": "definition of the breach pattern",
+     "how_given": "abstract",
+     "coverage": "always"
+    }
+   ],
+   "notes": "Full text not retrieved: both repositories answered 403 or 429 to a scripted download. Only the abstract is quoted."
+  },
+  {
+   "id": "bauer-goldsmith-2020",
+   "class": "catalog",
+   "branch": "executive",
+   "title": "After Trump: Reconstructing the Presidency",
+   "authors": "Bob Bauer and Jack Goldsmith",
+   "date": "2020-08-31",
+   "citation": "Lawfare Institute, 2020",
+   "identifiers": {
+    "isbn13": "9781735480619",
+    "openlibrary": "OL30457676M"
+   },
+   "files": [
+    {
+     "key": "book",
+     "role": "the book, by ISBN",
+     "url": "https://openlibrary.org/books/OL30457676M",
+     "pin": "identifier",
+     "retrieved": null,
+     "sha256": null,
+     "bytes": null,
+     "wayback": null
+    },
+    {
+     "key": "lawfare",
+     "role": "the authors' summary, Lawfare, September 15, 2020",
+     "url": "https://www.lawfaremedia.org/article/why-we-wrote-after-trump",
+     "pin": "snapshot",
+     "retrieved": "2026-12-03",
+     "sha256": "36f3d7ef75cd4e485138ae8a583fce5eca31fa425eb1b259602c6a90ac5203c6",
+     "bytes": 70462,
+     "wayback": "http://web.archive.org/web/20261027102049/https://www.lawfaremedia.org/article/why-we-wrote-after-trump"
+    }
+   ],
+   "items": 6,
+   "native_schema": [
+    {
+     "field": "topic area",
+     "how_given": "chapter",
+     "coverage": "always"
+    },
+    {
+     "field": "proposed reform",
+     "how_given": "more than 50 proposals, per the authors",
+     "coverage": "always"
+    }
+   ],
+   "notes": "The book's text was not retrieved. Its six items are topics from the authors' summary, not norms."
+  },
+  {
+   "id": "levitsky-ziblatt-2018",
+   "class": "catalog",
+   "branch": "cross-branch",
+   "title": "How Democracies Die",
+   "authors": "Steven Levitsky and Daniel Ziblatt",
+   "date": "2018",
+   "citation": "Crown, 2018",
+   "identifiers": {
+    "isbn13": "9781524762933",
+    "openlibrary": "OL26620626M"
+   },
+   "files": [
+    {
+     "key": "book",
+     "role": "the book, by ISBN; chapter titles from the Open Library record",
+     "url": "https://openlibrary.org/books/OL26620626M",
+     "pin": "identifier",
+     "retrieved": null,
+     "sha256": null,
+     "bytes": null,
+     "wayback": null
+    }
+   ],
+   "items": 2,
+   "native_schema": [
+    {
+     "field": "master norm",
+     "how_given": "chapter 5",
+     "coverage": "always"
+    }
+   ],
+   "notes": "The book's text was not retrieved. Its two items are written from memory and carry no quote."
+  },
+  {
+   "id": "olc-2000-indictment",
+   "class": "self-rule",
+   "branch": "executive",
+   "title": "A Sitting President's Amenability to Indictment and Criminal Prosecution",
+   "authors": "Office of Legal Counsel (Randolph D. Moss)",
+   "date": "2000-10-16",
+   "citation": "24 Op. O.L.C. 222 (2000)",
+   "identifiers": {},
+   "files": [
+    {
+     "key": "pdf",
+     "role": null,
+     "url": "https://www.justice.gov/d9/olc/opinions/2000/10/31/op-olc-v024-p0222_0.pdf",
+     "pin": "bytes",
+     "retrieved": "2026-12-03",
+     "sha256": "ca266c261c51a5664589d38cd377e3965b04d0fa771d35ef427e81e5cb9ee29b",
+     "bytes": 1214324,
+     "wayback": "http://web.archive.org/web/20261011224941/https://www.justice.gov/d9/olc/opinions/2000/10/31/op-olc-v024-p0222_0.pdf"
+    }
+   ],
+   "items": 1,
+   "native_schema": [
+    {
+     "field": "conclusion",
+     "how_given": "headnote and final paragraph",
+     "coverage": "always"
+    },
+    {
+     "field": "earlier opinion reaffirmed",
+     "how_given": "text",
+     "coverage": "always"
+    }
+   ],
+   "notes": null
+  },
+  {
+   "id": "ag-memo-2021-wh-contacts",
+   "class": "self-rule",
+   "branch": "executive",
+   "title": "Department of Justice Communications with the White House",
+   "authors": "Attorney General Merrick Garland",
+   "date": "2021-07-21",
+   "citation": "Memorandum for All Department Personnel, July 21, 2021",
+   "identifiers": {},
+   "files": [
+    {
+     "key": "pdf",
+     "role": null,
+     "url": "https://www.justice.gov/archives/ag/file/1160781-0/dl?inline=",
+     "pin": "bytes",
+     "retrieved": "2026-12-03",
+     "sha256": "19e1db9f73aca9ff929c0935816b993c71712d82425c251379c80197c80c6bc9",
+     "bytes": 507678,
+     "wayback": "http://web.archive.org/web/20240313232948/https://www.justice.gov/ag/page/file/1413766/download"
+    }
+   ],
+   "items": 2,
+   "native_schema": [
+    {
+     "field": "lettered section by kind of communication",
+     "how_given": "heading",
+     "coverage": "always"
+    },
+    {
+     "field": "who may communicate",
+     "how_given": "text",
+     "coverage": "always"
+    }
+   ],
+   "notes": "Fetched from https://www.justice.gov/ag/page/file/1413766/download, which redirects to the archives address recorded here."
+  },
+  {
+   "id": "doj-jm-1-8",
+   "class": "self-rule",
+   "branch": "executive",
+   "title": "Justice Manual, 1-8.000 - Congressional and White House Relations",
+   "authors": "Department of Justice",
+   "date": null,
+   "citation": "JM 1-8.000 (page says updated April 2022)",
+   "identifiers": {},
+   "files": [
+    {
+     "key": "html",
+     "role": null,
+     "url": "https://www.justice.gov/jm/jm-1-8000-congressional-relations",
+     "pin": "snapshot",
+     "retrieved": "2026-12-03",
+     "sha256": "774b57c718b329da2fd39405437f0171898fb10bf7a69434fbe8d3f47e23d50c",
+     "bytes": 163019,
+     "wayback": "http://web.archive.org/web/20261124180935/https://www.justice.gov/jm/jm-1-8000-congressional-relations"
+    }
+   ],
+   "items": 1,
+   "native_schema": [
+    {
+     "field": "rule or section number and heading",
+     "how_given": "heading",
+     "coverage": "always"
+    },
+    {
+     "field": "precedents applying the rule",
+     "how_given": "annotations and footnotes",
+     "coverage": "usually"
+    }
+   ],
+   "notes": "A living page. As fetched it reproduces the July 21, 2021 memorandum in full at 1-8.600."
+  },
+  {
+   "id": "house-manual-119",
+   "class": "self-rule",
+   "branch": "legislative",
+   "title": "Constitution, Jefferson's Manual and Rules of the House of Representatives, One Hundred Nineteenth Congress",
+   "authors": "Jason A. Smith, Parliamentarian",
+   "date": "2025",
+   "citation": "H. Doc. 118-187",
+   "identifiers": {
+    "govinfo": "HMAN-119"
+   },
+   "files": [
+    {
+     "key": "pdf",
+     "role": null,
+     "url": "https://www.govinfo.gov/content/pkg/HMAN-119/pdf/HMAN-119.pdf",
+     "pin": "bytes",
+     "retrieved": "2026-12-03",
+     "sha256": "c51acd6c0682b0913e581a27f56bbad4debaf1d5d07e070a875c9f49c90c0c33",
+     "bytes": 3461585,
+     "wayback": "http://web.archive.org/web/20260831174645/https://www.govinfo.gov/content/pkg/HMAN-119/pdf/HMAN-119.pdf"
+    }
+   ],
+   "items": 1,
+   "native_schema": [
+    {
+     "field": "rule or section number and heading",
+     "how_given": "heading",
+     "coverage": "always"
+    },
+    {
+     "field": "precedents applying the rule",
+     "how_given": "annotations and footnotes",
+     "coverage": "usually"
+    }
+   ],
+   "notes": "Pinned whole (1,546 pages). One item is drawn from it; the House Rules themselves are not inventoried."
+  },
+  {
+   "id": "senate-rules-2013",
+   "class": "self-rule",
+   "branch": "legislative",
+   "title": "Standing Rules of the Senate, revised to January 24, 2013",
+   "authors": "Senate Committee on Rules and Administration",
+   "date": "2013-11-04",
+   "citation": "S. Doc. 113-18",
+   "identifiers": {
+    "govinfo": "CDOC-113sdoc18"
+   },
+   "files": [
+    {
+     "key": "pdf",
+     "role": null,
+     "url": "https://www.govinfo.gov/content/pkg/CDOC-113sdoc18/pdf/CDOC-113sdoc18.pdf",
+     "pin": "bytes",
+     "retrieved": "2026-12-03",
+     "sha256": "00eaffbc613af1d2c634478af3f0d6f535b163a6b5d3530072dbe4a2fe416f3b",
+     "bytes": 322924,
+     "wayback": "http://web.archive.org/web/20261118083527/https://www.govinfo.gov/content/pkg/CDOC-113sdoc18/pdf/CDOC-113sdoc18.pdf"
+    }
+   ],
+   "items": 2,
+   "native_schema": [
+    {
+     "field": "rule or section number and heading",
+     "how_given": "heading",
+     "coverage": "always"
+    },
+    {
+     "field": "precedents applying the rule",
+     "how_given": "annotations and footnotes",
+     "coverage": "usually"
+    }
+   ],
+   "notes": "The 2013 print. Later changes made by precedent are not in it. Two items are drawn from it."
+  },
+  {
+   "id": "riddick-1992",
+   "class": "self-rule",
+   "branch": "legislative",
+   "title": "Riddick's Senate Procedure: Precedents and Practices",
+   "authors": "Floyd M. Riddick and Alan S. Frumin",
+   "date": "1992",
+   "citation": "S. Doc. 101-28",
+   "identifiers": {
+    "govinfo": "GPO-RIDDICK-1992"
+   },
+   "files": [
+    {
+     "key": "cloture",
+     "role": "chapter: Cloture Procedure",
+     "url": "https://www.govinfo.gov/content/pkg/GPO-RIDDICK-1992/pdf/GPO-RIDDICK-1992-20.pdf",
+     "pin": "bytes",
+     "retrieved": "2026-12-03",
+     "sha256": "950f4ccc948db7dd142c219eb0137ea251e471d5954c9941e7e2670fd510e8a0",
+     "bytes": 2516806,
+     "wayback": null
+    },
+    {
+     "key": "nominations",
+     "role": "chapter: Nominations",
+     "url": "https://www.govinfo.gov/content/pkg/GPO-RIDDICK-1992/pdf/GPO-RIDDICK-1992-88.pdf",
+     "pin": "bytes",
+     "retrieved": "2026-12-03",
+     "sha256": "f0ec21aaec15e25e53a9061b2f0cb62a05fbfddc4cb329714d1d0ec4aef42a40",
+     "bytes": 771194,
+     "wayback": null
+    },
+    {
+     "key": "mods",
+     "role": "govinfo record listing all 145 chapters",
+     "url": "https://www.govinfo.gov/metadata/pkg/GPO-RIDDICK-1992/mods.xml",
+     "pin": "snapshot",
+     "retrieved": "2026-12-03",
+     "sha256": "9cfdae1c106c944d9851b7f54c5e91002b80bfcc98bb29d187f560377efde1de",
+     "bytes": 364765,
+     "wayback": null
+    }
+   ],
+   "items": 2,
+   "native_schema": [
+    {
+     "field": "rule or section number and heading",
+     "how_given": "heading",
+     "coverage": "always"
+    },
+    {
+     "field": "precedents applying the rule",
+     "how_given": "annotations and footnotes",
+     "coverage": "usually"
+    }
+   ],
+   "notes": "Two of 145 chapters retrieved. The document number is from memory of the govinfo record, not read from the two chapters."
+  },
+  {
+   "id": "house-precedents",
+   "class": "self-rule",
+   "branch": "legislative",
+   "title": "Hinds', Cannon's and Deschler's Precedents of the House of Representatives",
+   "authors": "Asher C. Hinds; Clarence Cannon; Lewis Deschler",
+   "date": "1907-",
+   "citation": null,
+   "identifiers": {
+    "govinfo": "GPO-HPREC-HINDS, GPO-HPREC-CANNONS, GPO-HPREC-DESCHLERS"
+   },
+   "files": [
+    {
+     "key": "hinds",
+     "role": "volume 1 of the Hinds set",
+     "url": "https://www.govinfo.gov/app/details/GPO-HPREC-HINDS-V1",
+     "pin": "identifier",
+     "retrieved": null,
+     "sha256": null,
+     "bytes": null,
+     "wayback": null
+    },
+    {
+     "key": "cannons",
+     "role": "volume 6, the first of the Cannon set",
+     "url": "https://www.govinfo.gov/app/details/GPO-HPREC-CANNONS-V6",
+     "pin": "identifier",
+     "retrieved": null,
+     "sha256": null,
+     "bytes": null,
+     "wayback": null
+    },
+    {
+     "key": "deschlers",
+     "role": "volume 1 of the Deschler set",
+     "url": "https://www.govinfo.gov/app/details/GPO-HPREC-DESCHLERS-V1",
+     "pin": "identifier",
+     "retrieved": null,
+     "sha256": null,
+     "bytes": null,
+     "wayback": null
+    }
+   ],
+   "items": 0,
+   "native_schema": [
+    {
+     "field": "rule or section number and heading",
+     "how_given": "heading",
+     "coverage": "always"
+    },
+    {
+     "field": "precedents applying the rule",
+     "how_given": "annotations and footnotes",
+     "coverage": "usually"
+    }
+   ],
+   "notes": "Named by govinfo package only. The record of one volume of each set was fetched to confirm the package exists; nothing was read or inventoried."
+  },
+  {
+   "id": "uscourts-code-2019",
+   "class": "self-rule",
+   "branch": "judicial",
+   "title": "Code of Conduct for United States Judges",
+   "authors": "Judicial Conference of the United States",
+   "date": "2019-03-12",
+   "citation": "Guide to Judiciary Policy, vol. 2A, ch. 2 (last revised March 12, 2019)",
+   "identifiers": {},
+   "files": [
+    {
+     "key": "pdf",
+     "role": null,
+     "url": "https://www.uscourts.gov/sites/default/files/code_of_conduct_for_united_states_judges_effective_march_12_2019.pdf",
+     "pin": "bytes",
+     "retrieved": "2026-12-03",
+     "sha256": "ffcb15419c720c0061b5c172fd2060422cd041c80fa0452884b78bf55be7c992",
+     "bytes": 173328,
+     "wayback": "http://web.archive.org/web/20261128134818/https://www.uscourts.gov/sites/default/files/code_of_conduct_for_united_states_judges_effective_march_12_2019.pdf"
+    }
+   ],
+   "items": 5,
+   "native_schema": [
+    {
+     "field": "canon number and heading",
+     "how_given": "heading",
+     "coverage": "always"
+    },
+    {
+     "field": "who the code applies to",
+     "how_given": "introduction or statement",
+     "coverage": "always"
+    },
+    {
+     "field": "commentary",
+     "how_given": "text after each canon",
+     "coverage": "usually"
+    }
+   ],
+   "notes": null
+  },
+  {
+   "id": "scotus-code-2023",
+   "class": "self-rule",
+   "branch": "judicial",
+   "title": "Code of Conduct for Justices of the Supreme Court of the United States",
+   "authors": "Supreme Court of the United States",
+   "date": "2023-11-13",
+   "citation": null,
+   "identifiers": {},
+   "files": [
+    {
+     "key": "pdf",
+     "role": null,
+     "url": "https://www.supremecourt.gov/about/Code-of-Conduct-for-Justices_November_13_2023.pdf",
+     "pin": "bytes",
+     "retrieved": "2026-12-03",
+     "sha256": "5829db6ee5a923bb34b1d64bb86705313994d4dc02d8714e1611a24a3ee87e62",
+     "bytes": 228019,
+     "wayback": "http://web.archive.org/web/20261128081742/https://www.supremecourt.gov/about/Code-of-Conduct-for-Justices_November_13_2023.pdf"
+    }
+   ],
+   "items": 6,
+   "native_schema": [
+    {
+     "field": "canon number and heading",
+     "how_given": "heading",
+     "coverage": "always"
+    },
+    {
+     "field": "who the code applies to",
+     "how_given": "introduction or statement",
+     "coverage": "always"
+    },
+    {
+     "field": "commentary",
+     "how_given": "text after each canon",
+     "coverage": "usually"
+    }
+   ],
+   "notes": null
+  },
+  {
+   "id": "const-amend-22",
+   "class": "law",
+   "branch": "executive",
+   "title": "The Constitution of the United States of America, As Amended: Amendment XXII",
+   "authors": "Congress; ratified by the States",
+   "date": "1951",
+   "citation": "U.S. Const. amend. XXII, as printed in H. Doc. 110-50 (2007)",
+   "identifiers": {
+    "govinfo": "CDOC-110hdoc50"
+   },
+   "files": [
+    {
+     "key": "pdf",
+     "role": null,
+     "url": "https://www.govinfo.gov/content/pkg/CDOC-110hdoc50/pdf/CDOC-110hdoc50.pdf",
+     "pin": "bytes",
+     "retrieved": "2026-12-03",
+     "sha256": "7f29c4a79e310cc7bcee5f3fd07fb1367e463bd4530fa5d854ebdd4fd4402e57",
+     "bytes": 4020598,
+     "wayback": "http://web.archive.org/web/20261123013320/https://www.govinfo.gov/content/pkg/CDOC-110hdoc50/pdf/CDOC-110hdoc50.pdf"
+    }
+   ],
+   "items": 1,
+   "native_schema": [
+    {
+     "field": "section number and heading",
+     "how_given": "heading",
+     "coverage": "always"
+    },
+    {
+     "field": "who is bound",
+     "how_given": "definitions",
+     "coverage": "always"
+    },
+    {
+     "field": "enacting law and date",
+     "how_given": "statute header or source credit",
+     "coverage": "always"
+    }
+   ],
+   "notes": "The ratification year is from memory, not read from the print."
+  },
+  {
+   "id": "usc-5-3110",
+   "class": "law",
+   "branch": "executive",
+   "title": "Employment of relatives; restrictions",
+   "authors": "Congress",
+   "date": "1967-12-16",
+   "citation": "5 U.S.C. 3110 (2023 ed.); Pub. L. 90-206, sec. 221, 81 Stat. 640",
+   "identifiers": {
+    "govinfo": "USCODE-2023-title5; STATUTE-81"
+   },
+   "files": [
+    {
+     "key": "usc",
+     "role": "the section in the 2023 edition of the Code",
+     "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title5/pdf/USCODE-2023-title5-partIII-subpartB-chap31-subchapI-sec3110.pdf",
+     "pin": "bytes",
+     "retrieved": "2026-12-03",
+     "sha256": "c3fe2bec7bb0bc9ace8adca2e81145fc86c4a94bf3e071ab3b5f863cfac667ed",
+     "bytes": 138322,
+     "wayback": null
+    },
+    {
+     "key": "stat",
+     "role": "Pub. L. 90-206 as enacted",
+     "url": "https://www.govinfo.gov/content/pkg/STATUTE-81/pdf/STATUTE-81-Pg613.pdf",
+     "pin": "bytes",
+     "retrieved": "2026-12-03",
+     "sha256": "1c14d3dc86ace10b186719f49b4e608c603a318b341977b6237e08d85807d267",
+     "bytes": 6356637,
+     "wayback": null
+    }
+   ],
+   "items": 2,
+   "native_schema": [
+    {
+     "field": "section number and heading",
+     "how_given": "heading",
+     "coverage": "always"
+    },
+    {
+     "field": "who is bound",
+     "how_given": "definitions",
+     "coverage": "always"
+    },
+    {
+     "field": "enacting law and date",
+     "how_given": "statute header or source credit",
+     "coverage": "always"
+    }
+   ],
+   "notes": null
+  },
+  {
+   "id": "impoundment-control-act-1974",
+   "class": "law",
+   "branch": "cross-branch",
+   "title": "Impoundment Control Act of 1974",
+   "authors": "Congress",
+   "date": "1974-07-12",
+   "citation": "Pub. L. 93-344, title X, 88 Stat. 332",
+   "identifiers": {
+    "govinfo": "STATUTE-88"
+   },
+   "files": [
+    {
+     "key": "pdf",
+     "role": "Pub. L. 93-344 as enacted, from 88 Stat. 297",
+     "url": "https://www.govinfo.gov/content/pkg/STATUTE-88/pdf/STATUTE-88-Pg297.pdf",
+     "pin": "bytes",
+     "retrieved": "2026-12-03",
+     "sha256": "7379da5b2eed7f6da32e97500b1a901cb022a31d411e5160282eb13e36f6d3f4",
+     "bytes": 7797813,
+     "wayback": null
+    }
+   ],
+   "items": 1,
+   "native_schema": [
+    {
+     "field": "section number and heading",
+     "how_given": "heading",
+     "coverage": "always"
+    },
+    {
+     "field": "who is bound",
+     "how_given": "definitions",
+     "coverage": "always"
+    },
+    {
+     "field": "enacting law and date",
+     "how_given": "statute header or source credit",
+     "coverage": "always"
+    }
+   ],
+   "notes": "The text is a scan; the starting page of title X (88 Stat. 332) is from memory."
+  },
+  {
+   "id": "ethics-in-government-act-1978",
+   "class": "law",
+   "branch": "cross-branch",
+   "title": "Ethics in Government Act of 1978",
+   "authors": "Congress",
+   "date": "1978-10-26",
+   "citation": "Pub. L. 95-521, 92 Stat. 1824",
+   "identifiers": {
+    "govinfo": "STATUTE-92"
+   },
+   "files": [
+    {
+     "key": "pdf",
+     "role": null,
+     "url": "https://www.govinfo.gov/content/pkg/STATUTE-92/pdf/STATUTE-92-Pg1824.pdf",
+     "pin": "bytes",
+     "retrieved": "2026-12-03",
+     "sha256": "d4b52ad5480295022e54d99f4198346f420daa0396b1371857c60400c78f550c",
+     "bytes": 10274106,
+     "wayback": null
+    }
+   ],
+   "items": 1,
+   "native_schema": [
+    {
+     "field": "section number and heading",
+     "how_given": "heading",
+     "coverage": "always"
+    },
+    {
+     "field": "who is bound",
+     "how_given": "definitions",
+     "coverage": "always"
+    },
+    {
+     "field": "enacting law and date",
+     "how_given": "statute header or source credit",
+     "coverage": "always"
+    }
+   ],
+   "notes": "The text as enacted, a scan. It has since been amended and recodified."
+  },
+  {
+   "id": "usc-3-15",
+   "class": "law",
+   "branch": "elections",
+   "title": "Counting electoral votes in Congress",
+   "authors": "Congress",
+   "date": "2022-12-29",
+   "citation": "3 U.S.C. 15 (2023 ed.), as amended by Pub. L. 117-328, div. P (Electoral Count Reform Act)",
+   "identifiers": {
+    "govinfo": "USCODE-2023-title3"
+   },
+   "files": [
+    {
+     "key": "pdf",
+     "role": null,
+     "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title3/pdf/USCODE-2023-title3-chap1-sec15.pdf",
+     "pin": "bytes",
+     "retrieved": "2026-12-03",
+     "sha256": "082f3aa404f28ff644afb376a8b3596754f006aede4e97c83333f790e92806b3",
+     "bytes": 124500,
+     "wayback": null
+    }
+   ],
+   "items": 1,
+   "native_schema": [
+    {
+     "field": "section number and heading",
+     "how_given": "heading",
+     "coverage": "always"
+    },
+    {
+     "field": "who is bound",
+     "how_given": "definitions",
+     "coverage": "always"
+    },
+    {
+     "field": "enacting law and date",
+     "how_given": "statute header or source credit",
+     "coverage": "always"
+    }
+   ],
+   "notes": "The enactment date is from memory; the source credit names Pub. L. 117-328, div. P."
+  }
+ ]
+}
