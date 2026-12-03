@@ -1,6 +1,7 @@
 {
  "canonical": {
   "accept-election-results": "Accepting the results of fair elections",
+  "accountable-officer-liability": "Officials entrusted with public funds are personally liable for their loss",
   "adherence-to-rules": "Adherence to settled rules of proceeding",
   "agency-design-removal": "Removal protection: one layer, multimember heads",
   "agency-independence": "Insulated agencies and adjudicators",
@@ -25,6 +26,7 @@
   "foreign-affairs-and-war-powers": "Allocation of foreign-affairs and war powers",
   "gao-authority": "Deference to GAO's appropriations decisions",
   "gift-restrictions": "No gifts from interested sources or because of office",
+  "grant-conditions-enforced": "Statutory conditions on federal grants are applied as written",
   "house-gag-rule": "House gag rule on antislavery petitions (historical)",
   "institutional-forbearance": "Institutional forbearance",
   "judicial-confirmations-bipartisan": "Bipartisan safeguards in judicial confirmations",
@@ -40,6 +42,7 @@
   "mutual-toleration": "Mutual toleration",
   "never-admit-unconstitutionality": "Never admit to violating the Constitution",
   "no-acting-end-run": "No end run around the Senate through acting officials",
+  "no-advance-payments": "No payment of public money in advance of goods or services, unless authorised by law",
   "no-bribery": "No official act in return for anything of value",
   "no-court-packing": "No court packing",
   "no-debt-ceiling-brinksmanship": "No brinksmanship over default",
@@ -52,6 +55,7 @@
   "no-official-action-for-political-support": "Official action not conditioned on contributions or party",
   "no-official-resources-for-campaigns": "Official resources not used for campaigns",
   "no-partisan-electorate-shaping": "No shaping the electorate for partisan advantage",
+  "no-public-property-or-entities-without-law": "No disposal of public property and no government corporation except under a law",
   "no-publicity-propaganda-lobbying": "No appropriated funds for publicity, propaganda or lobbying",
   "no-racist-rhetoric": "No racist rhetoric from the President",
   "no-spending-without-appropriation": "No money spent except under an appropriation made by law",
@@ -9931,6 +9935,2125 @@
    "proposal": null,
    "editor_note": null,
    "canonical": "no-impoundment"
+  },
+  {
+   "id": "gao-red-book-3e:01",
+   "source": "gao-red-book-3e",
+   "locator": {
+    "file": "v1",
+    "pdf_page": 559,
+    "printed_page": "5-4",
+    "section": "ch. 5, sec. A.1"
+   },
+   "label": "Fixed-period balances only for that period's expenses",
+   "statement": "The balance of an appropriation limited for obligation to a definite period is available only to pay expenses properly incurred, or to complete contracts properly made, within that period.",
+   "quote": "The balance of an appropriation or fund limited for obligation to a definite period is available only for payment of expenses properly incurred during the period of availability or to complete contracts properly made within that period of availability",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "federal agencies"
+   ],
+   "native_category": "Introduction",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "31 U.S.C. 1502(a), originally enacted 1870 (16 Stat. 251)",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "31 U.S.C. 1502(a)",
+    "31 U.S.C. 1501"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "appropriations-purpose-time-amount"
+  },
+  {
+   "id": "gao-red-book-3e:02",
+   "source": "gao-red-book-3e",
+   "locator": {
+    "file": "v1",
+    "pdf_page": 561,
+    "printed_page": "5-6",
+    "section": "ch. 5, sec. A.2.a"
+   },
+   "label": "No new obligations after funds expire",
+   "statement": "Annual funds not obligated by the end of their fiscal year expire and cease to be available for incurring and recording new obligations.",
+   "quote": "If an agency fails to obligate its annual funds by the end of the fiscal year for which they were appropriated, they cease to be available for incurring and recording new obligations and are said to have “expired.”",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "an agency"
+   ],
+   "native_category": "Annual Appropriations",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": null,
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "31 U.S.C. 1553(a)",
+    "31 U.S.C. 1301(c)",
+    "1 U.S.C. 105"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "appropriations-purpose-time-amount"
+  },
+  {
+   "id": "gao-red-book-3e:03",
+   "source": "gao-red-book-3e",
+   "locator": {
+    "file": "v1",
+    "pdf_page": 563,
+    "printed_page": "5-8",
+    "section": "ch. 5, sec. A.2.c"
+   },
+   "label": "No-year funds available until expended",
+   "statement": "Unless cancelled under 31 U.S.C. 1555 or rescinded by another law, no-year funds may be obligated and expended without time limit and stay available for their original purposes.",
+   "quote": "Unless canceled in accordance with 31 U.S.C. § 1555 or rescinded by another law, there are no time limits as to when no-year funds may be obligated and expended and the funds remain available for their original purposes until expended.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "federal agencies"
+   ],
+   "native_category": "No-Year Appropriations",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": null,
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "31 U.S.C. 1555",
+    "31 U.S.C. 1301(c)",
+    "43 Comp. Gen. 657 (1964)",
+    "40 Comp. Gen. 694 (1961)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "appropriations-purpose-time-amount"
+  },
+  {
+   "id": "gao-red-book-3e:04",
+   "source": "gao-red-book-3e",
+   "locator": {
+    "file": "v1",
+    "pdf_page": 566,
+    "printed_page": "5-11",
+    "section": "ch. 5, sec. B.1.a"
+   },
+   "label": "Bona fide needs rule",
+   "statement": "A fiscal year appropriation may be obligated only to meet a legitimate need arising in, or arising earlier but continuing to exist in, the fiscal year for which it was made.",
+   "quote": "A fiscal year appropriation may be obligated only to meet a legitimate, or bona fide, need arising in, or in some cases arising prior to but continuing to exist in, the fiscal year for which the appropriation was made.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "federal agencies"
+   ],
+   "native_category": "The Bona Fide Needs Rule",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "Comptroller of the Treasury, 8 Comp. Dec. 346, 348 (1901); statutory basis 31 U.S.C. 1502(a), enacted 1870",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "31 U.S.C. 1502(a)",
+    "31 U.S.C. 1341(a)",
+    "41 U.S.C. 11",
+    "33 Comp. Gen. 57, 61 (1953)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "appropriations-purpose-time-amount"
+  },
+  {
+   "id": "gao-red-book-3e:05",
+   "source": "gao-red-book-3e",
+   "locator": {
+    "file": "v1",
+    "pdf_page": 570,
+    "printed_page": "5-15",
+    "section": "ch. 5, sec. B.2"
+   },
+   "label": "No use for future years' needs",
+   "statement": "An appropriation may not be used for the needs of a period after its period of availability has expired; a given fiscal year's appropriation is not available for a future fiscal year's needs.",
+   "quote": "An appropriation may not be used for the needs of some time period subsequent to the expiration of its period of availability.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "federal agencies"
+   ],
+   "native_category": "Future Years’ Needs",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": null,
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "31 U.S.C. 1502(a)",
+    "18 Op. Att'y Gen. 412 (1886)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "appropriations-purpose-time-amount"
+  },
+  {
+   "id": "gao-red-book-3e:06",
+   "source": "gao-red-book-3e",
+   "locator": {
+    "file": "v1",
+    "pdf_page": 605,
+    "printed_page": "5-50",
+    "section": "ch. 5, sec. C.1"
+   },
+   "label": "No advance payments without statutory authority",
+   "statement": "A contract payment may not exceed the value of the service already provided or article already delivered, and an advance of public money needs authorisation by a specific appropriation or other law.",
+   "quote": "a payment under a contract to provide a service or deliver an article for the United States Government may not be more than the value of the service already provided or the article already delivered.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "the government"
+   ],
+   "native_category": "The Statutory Prohibition",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "31 U.S.C. 3324, derived from legislation originally enacted in 1823 (3 Stat. 723)",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "31 U.S.C. 3324(a)",
+    "31 U.S.C. 3324(b)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-advance-payments"
+  },
+  {
+   "id": "gao-red-book-3e:07",
+   "source": "gao-red-book-3e",
+   "locator": {
+    "file": "v1",
+    "pdf_page": 626,
+    "printed_page": "5-71",
+    "section": "ch. 5, sec. D.3"
+   },
+   "label": "Closed accounts cancelled after five years",
+   "statement": "On September 30 of the fifth fiscal year after a fixed appropriation's period of availability ends, the account is closed and any remaining balance is cancelled and unavailable for obligation or expenditure for any purpose.",
+   "quote": "the account shall be closed and any remaining balance (whether obligated or unobligated) in the account shall be canceled and thereafter shall not be available for obligation or expenditure for any purpose.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "federal agencies"
+   ],
+   "native_category": "Expired Appropriation Accounts",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "31 U.S.C. 1552(a), as changed by section 1405 of the National Defense Authorization Act for Fiscal Year 1991, Pub. L. No. 101-510 (Nov. 5, 1990)",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "31 U.S.C. 1551-1558",
+    "31 U.S.C. 1552(a)",
+    "OMB Cir. No. A-11"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "appropriations-purpose-time-amount"
+  },
+  {
+   "id": "gao-red-book-3e:08",
+   "source": "gao-red-book-3e",
+   "locator": {
+    "file": "v1",
+    "pdf_page": 626,
+    "printed_page": "5-71",
+    "section": "ch. 5, sec. D.3"
+   },
+   "label": "Expired accounts only for adjusting and liquidating",
+   "statement": "Between expiry and closing, a fixed appropriation account keeps its fiscal-year identity and is available only for recording, adjusting and liquidating obligations properly chargeable to it.",
+   "quote": "the account shall retain its fiscal-year identity and remain available for recording, adjusting, and liquidating obligations properly chargeable to that account.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "federal agencies"
+   ],
+   "native_category": "Expired Appropriation Accounts",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "31 U.S.C. 1553(a), as amended by Pub. L. No. 101-510, section 1405(a) (Nov. 5, 1990)",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "31 U.S.C. 1553(a)",
+    "31 U.S.C. 1554(a)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "appropriations-purpose-time-amount"
+  },
+  {
+   "id": "gao-red-book-3e:09",
+   "source": "gao-red-book-3e",
+   "locator": {
+    "file": "v2",
+    "pdf_page": 53,
+    "printed_page": "6-39",
+    "section": "ch. 6, sec. C.2"
+   },
+   "label": "No obligation in excess or advance of appropriations",
+   "statement": "Unless otherwise authorized by law, no federal officer or employee may spend or obligate more than the available appropriation, or spend or obligate before an appropriation is made; the text says the bar extends to all branches.",
+   "quote": "Unless otherwise authorized by law, no officer or employee of the United States may (1) make any expenditure or incur an obligation in excess of available appropriations, or (2) make an expenditure or incur an obligation in advance of appropriations.",
+   "quote_check": "exact",
+   "branch": "cross-branch",
+   "actors": [
+    "officer or employee of the United States Government or of the District of Columbia government"
+   ],
+   "native_category": "Obligation/Expenditure in Excess or Advance of Appropriations",
+   "function": null,
+   "enforcement": "Administrative discipline (31 U.S.C. 1349(a)) and criminal penalties for knowing and willful violations (31 U.S.C. 1350); report to the President and Congress (31 U.S.C. 1351)",
+   "mode_of_change": null,
+   "origin": "Antideficiency Act, 31 U.S.C. 1341(a)(1); derived from legislation enacted in 1870 (16 Stat. 251), amended 1905 and 1906",
+   "breaches": [
+    {
+     "actor": "Office of Management and Budget and Air Transportation Stabilization Board",
+     "year": "2002",
+     "what": "B-290600, July 10, 2002: OMB apportioned and ATSB obligated loan-guarantee subsidy funds before the budget authority was available, violating the Antideficiency Act"
+    },
+    {
+     "actor": "Corporation for National and Community Service",
+     "year": null,
+     "what": "obligated funds in excess of the amount available in the National Service Trust; it suspended AmeriCorps enrollment and requested a deficiency appropriation"
+    }
+   ],
+   "status": null,
+   "written_basis": [
+    "31 U.S.C. 1341(a)(1)(A)",
+    "31 U.S.C. 1341(a)(1)(B)",
+    "U.S. Const. (congressional control of the public purse)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-spending-without-appropriation"
+  },
+  {
+   "id": "gao-red-book-3e:10",
+   "source": "gao-red-book-3e",
+   "locator": {
+    "file": "v2",
+    "pdf_page": 107,
+    "printed_page": "6-93",
+    "section": "ch. 6, sec. C.3.a"
+   },
+   "label": "No voluntary services",
+   "statement": "A federal officer or employee may not accept voluntary services for the government, or employ personal services beyond those authorized by law, except in emergencies involving the safety of human life or the protection of property.",
+   "quote": "may not accept voluntary services for either government or employ personal services exceeding that authorized by law except for emergencies involving the safety of human life or the protection of property.",
+   "quote_check": "exact",
+   "branch": "cross-branch",
+   "actors": [
+    "officer or employee of the United States Government or of the District of Columbia government"
+   ],
+   "native_category": "Voluntary Services Prohibition",
+   "function": null,
+   "enforcement": "Administrative discipline (31 U.S.C. 1349(a)) and criminal penalties for knowing and willful violations (31 U.S.C. 1350)",
+   "mode_of_change": null,
+   "origin": "31 U.S.C. 1342; first appeared in a deficiency appropriation act of 1884 (23 Stat. 17), reenacted as part of the Antideficiency Act in 1905 and 1906",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "31 U.S.C. 1342"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-spending-without-appropriation"
+  },
+  {
+   "id": "gao-red-book-3e:11",
+   "source": "gao-red-book-3e",
+   "locator": {
+    "file": "v2",
+    "pdf_page": 132,
+    "printed_page": "6-118",
+    "section": "ch. 6, sec. C.4.a"
+   },
+   "label": "Appropriations must be apportioned",
+   "statement": "Every appropriation must be administratively apportioned so that it is obligated and spent at a controlled rate that prevents a deficiency before the fiscal year ends.",
+   "quote": "Section 1512(a) requires that all appropriations be administratively apportioned so as to ensure their obligation and expenditure at a controlled rate which will prevent deficiencies from arising before the end of a fiscal year.",
+   "quote_check": "exact",
+   "branch": "cross-branch",
+   "actors": [
+    "apportioning officials: the President, by delegation the Director of OMB, for most executive agencies; officials of the legislative and judicial branches for their appropriations"
+   ],
+   "native_category": "Statutory Requirement for Apportionment",
+   "function": null,
+   "enforcement": "None under the Act: the text says the administrative and penal sanctions do not apply to violations of 31 U.S.C. 1512",
+   "mode_of_change": null,
+   "origin": "31 U.S.C. 1512(a); apportionment first required in 1905 (33 Stat. 1257), current form from section 1211 of the General Appropriation Act, 1951",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "31 U.S.C. 1512(a)",
+    "31 U.S.C. 1513",
+    "Exec. Order No. 6166 (1933)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-spending-without-appropriation"
+  },
+  {
+   "id": "gao-red-book-3e:12",
+   "source": "gao-red-book-3e",
+   "locator": {
+    "file": "v2",
+    "pdf_page": 137,
+    "printed_page": "6-123",
+    "section": "ch. 6, sec. C.4.b"
+   },
+   "label": "Reserves only for contingencies or savings",
+   "statement": "In apportioning, an official may hold funds in reserve only to provide for contingencies or to effect savings, unless a statute specifically authorizes the reserve; the provision is not authority for policy impoundments.",
+   "quote": "Under this provision, the apportioning official is authorized to establish reserves only to provide for contingencies or to effect savings, unless the reserve is specifically authorized by statute.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "the apportioning official"
+   ],
+   "native_category": "Establishing Reserves",
+   "function": null,
+   "enforcement": "Reserves must be reported to Congress as provided in the Impoundment Control Act",
+   "mode_of_change": null,
+   "origin": "31 U.S.C. 1512(c), as amended by the Impoundment Control Act of 1974, Pub. L. No. 93-344, title X, sec. 1002",
+   "breaches": [
+    {
+     "actor": "the executive branch",
+     "year": "before 1974",
+     "what": "relied on the reserve provision of the Antideficiency Act to impound funds for general fiscal or economic policy reasons (\"policy impoundments\")"
+    },
+    {
+     "actor": "the executive branch",
+     "year": "1974-1987",
+     "what": "continued to defer funds for policy reasons under section 1013 of the Impoundment Control Act, which the D.C. Circuit invalidated in City of New Haven v. United States (1987)"
+    }
+   ],
+   "status": "Congress reenacted section 1013(b) in September 1987 without the legislative veto, reiterating that the limits in 31 U.S.C. 1512(c) are the sole justifications for deferrals",
+   "written_basis": [
+    "31 U.S.C. 1512(c)",
+    "Impoundment Control Act of 1974, 2 U.S.C. 681 et seq.",
+    "2 U.S.C. 684(b)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-impoundment"
+  },
+  {
+   "id": "gao-red-book-3e:13",
+   "source": "gao-red-book-3e",
+   "locator": {
+    "file": "v2",
+    "pdf_page": 131,
+    "printed_page": "6-117",
+    "section": "ch. 6, sec. C.4"
+   },
+   "label": "No spending beyond an apportionment",
+   "statement": "Federal officers and employees may not make or authorize an expenditure or obligation that exceeds an apportionment or the amount permitted under certain other administrative subdivisions of funds.",
+   "quote": "Section 1517(a) of title 31 prohibits officers and employees of the federal and District of Columbia governments from making or authorizing an expenditure or obligation that exceeds an apportionment",
+   "quote_check": "exact",
+   "branch": "cross-branch",
+   "actors": [
+    "officers and employees of the federal and District of Columbia governments"
+   ],
+   "native_category": "Apportionment of Appropriations",
+   "function": null,
+   "enforcement": "Report to Congress and the President; administrative discipline; criminal penalties for willful violations (31 U.S.C. 1517(b), 1518, 1519)",
+   "mode_of_change": null,
+   "origin": "31 U.S.C. 1517(a)",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "31 U.S.C. 1517(a)",
+    "31 U.S.C. 1514",
+    "OMB Circular No. A-11, sec. 145.2"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-spending-without-appropriation"
+  },
+  {
+   "id": "gao-red-book-3e:14",
+   "source": "gao-red-book-3e",
+   "locator": {
+    "file": "v2",
+    "pdf_page": 157,
+    "printed_page": "6-143",
+    "section": "ch. 6, sec. C.5.a"
+   },
+   "label": "Penalties for Antideficiency Act violations",
+   "statement": "An officer or employee who violates 31 U.S.C. 1341(a), 1342 or 1517(a) is subject to administrative discipline up to suspension without pay or removal, and, if the violation is knowing and willful, to a fine of up to $5,000, up to 2 years in prison, or both.",
+   "quote": "“shall be subject to appropriate administrative discipline including, when circumstances warrant, suspension from duty without pay or removal from office.”",
+   "quote_check": "exact",
+   "branch": "cross-branch",
+   "actors": [
+    "an officer or employee who violates 31 U.S.C. 1341(a), 1342 or 1517(a)"
+   ],
+   "native_category": "Administrative and Penal Sanctions",
+   "function": null,
+   "enforcement": "Administrative discipline by the agency; fine of not more than $5,000, imprisonment for not more than 2 years, or both, for knowing and willful violations",
+   "mode_of_change": null,
+   "origin": "31 U.S.C. 1349(a), 1350, 1518, 1519",
+   "breaches": [],
+   "status": "The text says that, as far as GAO is aware, no officer or employee has ever been prosecuted, much less convicted, for a violation of the Antideficiency Act as of its writing",
+   "written_basis": [
+    "31 U.S.C. 1349(a)",
+    "31 U.S.C. 1350",
+    "31 U.S.C. 1518",
+    "31 U.S.C. 1519"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-spending-without-appropriation"
+  },
+  {
+   "id": "gao-red-book-3e:15",
+   "source": "gao-red-book-3e",
+   "locator": {
+    "file": "v2",
+    "pdf_page": 158,
+    "printed_page": "6-144",
+    "section": "ch. 6, sec. C.5.b"
+   },
+   "label": "Violations reported to President and Congress",
+   "statement": "Once a violation of 31 U.S.C. 1341(a), 1342 or 1517(a) is determined, the agency head must immediately report all relevant facts and the actions taken to the President and Congress, with a copy to the Comptroller General; mistake, lack of intent or disagreement with GAO does not remove the duty.",
+   "quote": "the agency head “shall report immediately to the President and Congress all relevant facts and a statement of actions taken.”",
+   "quote_check": "exact",
+   "branch": "cross-branch",
+   "actors": [
+    "the agency head",
+    "heads of executive branch agencies and the Mayor of the District of Columbia (copy to the Comptroller General)"
+   ],
+   "native_category": "Reporting Requirements",
+   "function": null,
+   "enforcement": "Report signed by the agency head, to the President through the Director of OMB, to Congress and to the Comptroller General; no private right of action under the Act",
+   "mode_of_change": null,
+   "origin": "31 U.S.C. 1351, 1517(b), as amended by the Consolidated Appropriations Act, 2005, Pub. L. No. 108-447 (copy to the Comptroller General)",
+   "breaches": [
+    {
+     "actor": "Office of Management and Budget and Air Transportation Stabilization Board",
+     "year": "2002",
+     "what": "B-290600: required to report the violation arising from OMB apportioning, and ATSB obligating, loan-guarantee subsidy funds before budget authority was available"
+    },
+    {
+     "actor": "Fish and Wildlife Service, Department of the Interior",
+     "year": "2002",
+     "what": "B-290005, July 1, 2002: improperly entered into contracts for legal services, an Antideficiency Act violation the Department had to correct"
+    },
+    {
+     "actor": "Department of Agriculture, Food and Nutrition Service",
+     "year": "1987",
+     "what": "GAO report GAO/AFMD-87-20, 'Agriculture's Food and Nutrition Service Violates the Anti-Deficiency Act'"
+    }
+   ],
+   "status": null,
+   "written_basis": [
+    "31 U.S.C. 1351",
+    "31 U.S.C. 1517(b)",
+    "OMB Circular No. A-11, sec. 145"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-spending-without-appropriation"
+  },
+  {
+   "id": "gao-red-book-3e:16",
+   "source": "gao-red-book-3e",
+   "locator": {
+    "file": "v2",
+    "pdf_page": 161,
+    "printed_page": "6-147",
+    "section": "ch. 6, sec. C.6"
+   },
+   "label": "Funding gap: operations must be suspended",
+   "statement": "When appropriations have expired and none has been enacted, letting employees work incurs an obligation in advance of appropriations, so the agency head can avoid a violation only by suspending operations, apart from obligations authorized by law and the emergency exception.",
+   "quote": "the only way the head of an agency can avoid violating the Antideficiency Act is to suspend the operations of the agency and instruct employees not to report to work until an appropriation is enacted.",
+   "quote_check": "exact",
+   "branch": "cross-branch",
+   "actors": [
+    "the head of an agency",
+    "federal agencies"
+   ],
+   "native_category": "Funding Gaps",
+   "function": null,
+   "enforcement": "The Attorney General stated that the Department of Justice will take actions to enforce the criminal provisions of the Act in appropriate cases",
+   "mode_of_change": null,
+   "origin": "Comptroller General opinion B-197841, Mar. 3, 1980; Attorney General opinions 43 Op. Att'y Gen. 224 (1980) and 43 Op. Att'y Gen. 293 (1981)",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "31 U.S.C. 1341(a)",
+    "31 U.S.C. 1342",
+    "4A Op. Off. Legal Counsel 16 (1980)",
+    "5 Op. Off. Legal Counsel 1 (1981)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-spending-without-appropriation"
+  },
+  {
+   "id": "gao-red-book-3e:17",
+   "source": "gao-red-book-3e",
+   "locator": {
+    "file": "v2",
+    "pdf_page": 165,
+    "printed_page": "6-151",
+    "section": "ch. 6, sec. C.6"
+   },
+   "label": "Emergency exception excludes regular functions",
+   "statement": "The exception for emergencies involving the safety of human life or the protection of property does not cover ongoing, regular government functions whose suspension would not imminently threaten life or property.",
+   "quote": "does not include ongoing, regular functions of government the suspension of which would not imminently threaten the safety of human life or the protection of property.",
+   "quote_check": "exact",
+   "branch": "cross-branch",
+   "actors": [
+    "federal agencies during a lapse in appropriations"
+   ],
+   "native_category": "Funding Gaps",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "Sentence added to 31 U.S.C. 1342 by the Omnibus Budget Reconciliation Act of 1990, Pub. L. No. 101-508, sec. 13213(b)",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "31 U.S.C. 1342",
+    "31 U.S.C. 1515",
+    "H.R. Conf. Rep. No. 101-964 (1990)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-spending-without-appropriation"
+  },
+  {
+   "id": "gao-red-book-3e:18",
+   "source": "gao-red-book-3e",
+   "locator": {
+    "file": "v2",
+    "pdf_page": 176,
+    "printed_page": "6-162",
+    "section": "ch. 6, sec. E.1"
+   },
+   "label": "No augmenting appropriations from outside sources",
+   "statement": "An agency may not add to its appropriations from outside sources, or by unauthorized transfers between appropriations, without specific statutory authority, because an appropriation sets the maximum authorized program level.",
+   "quote": "As a general proposition, an agency may not augment its appropriations from outside sources without specific statutory authority.",
+   "quote_check": "exact",
+   "branch": "cross-branch",
+   "actors": [
+    "a government agency"
+   ],
+   "native_category": "The Augmentation Concept",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "No statute in those terms; the text derives the rule from 31 U.S.C. 3302(b), 31 U.S.C. 1301(a) and 18 U.S.C. 209",
+   "breaches": [
+    {
+     "actor": "Department of Labor",
+     "year": "1991",
+     "what": "70 Comp. Gen. 592: illegally augmented its departmental management account by pooling funds from component appropriations to buy computer equipment"
+    },
+    {
+     "actor": "an unnamed department",
+     "year": "1982",
+     "what": "B-206668: unauthorized transfer of funds from bureau appropriations to the General Administration appropriation held an improper augmentation"
+    }
+   ],
+   "status": null,
+   "written_basis": [
+    "31 U.S.C. 3302(b)",
+    "31 U.S.C. 1301(a)",
+    "18 U.S.C. 209"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "appropriations-purpose-time-amount"
+  },
+  {
+   "id": "gao-red-book-3e:19",
+   "source": "gao-red-book-3e",
+   "locator": {
+    "file": "v2",
+    "pdf_page": 180,
+    "printed_page": "6-166",
+    "section": "ch. 6, sec. E.2.a(1)"
+   },
+   "label": "Money received goes to the Treasury",
+   "statement": "An official or agent who receives money for the government from any source must deposit it in the general fund of the Treasury as soon as practicable, without deduction, and may not add it to the agency's own appropriations.",
+   "quote": "an official or agent of the Government receiving money for the Government from any source shall deposit the money in the Treasury as soon as practicable without deduction for any charge or claim.",
+   "quote_check": "exact",
+   "branch": "cross-branch",
+   "actors": [
+    "an official or agent of the Government receiving money for the Government"
+   ],
+   "native_category": "The “miscellaneous receipts” statute",
+   "function": null,
+   "enforcement": "Penalties in 31 U.S.C. 3302(d), including the possibility of removal from office; possible personal liability if undeposited funds are lost or stolen",
+   "mode_of_change": null,
+   "origin": "31 U.S.C. 3302(b), the \"miscellaneous receipts\" statute, originally enacted March 3, 1849 (ch. 110, 9 Stat. 398)",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "31 U.S.C. 3302(b)",
+    "31 U.S.C. 3718"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "appropriations-purpose-time-amount"
+  },
+  {
+   "id": "gao-red-book-3e:20",
+   "source": "gao-red-book-3e",
+   "locator": {
+    "file": "v2",
+    "pdf_page": 262,
+    "printed_page": "7-8",
+    "section": "ch. 7, sec. B"
+   },
+   "label": "Obligations recorded when criteria are met",
+   "statement": "An amount may be recorded as an obligation only when supported by documentary evidence meeting one of the nine statutory criteria, and once a criterion is met the agency must record it; over-recording and under-recording are equally improper.",
+   "quote": "Once one of the criteria is met, however, the agency not only may but must at that point record the transaction as an obligation.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "agencies"
+   ],
+   "native_category": "Criteria for Recording Obligations (31 U.S.C. § 1501)",
+   "function": null,
+   "enforcement": "Under-recording may result in violating the Antideficiency Act; knowing and willful failure to record an overobligation to conceal a violation is a criminal offense (ch. 6, sec. C.5.a)",
+   "mode_of_change": null,
+   "origin": "31 U.S.C. 1501(a), originally section 1311 of the Supplemental Appropriation Act, 1955, Pub. L. No. 83-663 (Aug. 26, 1954)",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "31 U.S.C. 1501(a)",
+    "31 U.S.C. 1341"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-spending-without-appropriation"
+  },
+  {
+   "id": "gao-red-book-3e:21",
+   "source": "gao-red-book-3e",
+   "locator": {
+    "file": "v2",
+    "pdf_page": 331,
+    "printed_page": "8-15",
+    "section": "ch. 8, sec. B.3.a"
+   },
+   "label": "Obligation pattern under a continuing resolution",
+   "statement": "Under a continuing resolution an agency may set the pattern of its obligations only under a plan that keeps it within the rate for operations the resolution fixes, generally following its pattern of prior years.",
+   "quote": "An agency may determine the pattern of its obligations under a continuing resolution so long as it operates under a plan which will keep it within the rate for operations limit set by the resolution.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "an agency operating under a continuing resolution"
+   ],
+   "native_category": "Pattern of Obligations",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "Comptroller General decisions, e.g., B-152554, Dec. 6, 1963; B-152554, Feb. 17, 1972",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "the continuing resolution itself (e.g., Pub. L. No. 108-309)",
+    "31 U.S.C. 1512 (apportionment)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "appropriations-purpose-time-amount"
+  },
+  {
+   "id": "gao-red-book-3e:22",
+   "source": "gao-red-book-3e",
+   "locator": {
+    "file": "v2",
+    "pdf_page": 361,
+    "printed_page": "9-7",
+    "section": "ch. 9, sec. B.1.a"
+   },
+   "label": "Strict personal liability of accountable officers",
+   "statement": "An officer or employee responsible for or having custody of government funds is strictly and personally liable for any physical loss or erroneous payment, automatically and regardless of fault or of orders from superiors.",
+   "quote": "The liability is automatic and arises by operation of law at the moment a physical loss occurs or an erroneous payment is made.",
+   "quote_check": "exact",
+   "branch": "cross-branch",
+   "actors": [
+    "accountable officers: any government officer or employee who by reason of his or her employment is responsible for or has custody of government funds"
+   ],
+   "native_category": "Liability",
+   "function": null,
+   "enforcement": "Personal financial liability to restore the loss; criminal provisions at 18 U.S.C. 643, 648, 649, 653",
+   "mode_of_change": null,
+   "origin": "Statutes from 1789, 1795, 1846 (now 31 U.S.C. 3302(a)) and 1866 (now 18 U.S.C. 653); United States v. Prescott, 44 U.S. (3 How.) 578 (1845)",
+   "breaches": [
+    {
+     "actor": "an accountable officer of the Equal Employment Opportunity Commission (Mr. Guthrie)",
+     "year": "1996",
+     "what": "B-271021, Sept. 18, 1996: issued an unauthorized travel advance for a nongovernment witness on a superior's instruction and was held liable for the deficiency in his account"
+    }
+   ],
+   "status": null,
+   "written_basis": [
+    "31 U.S.C. 3302(a)",
+    "18 U.S.C. 653",
+    "31 U.S.C. 9302"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "accountable-officer-liability"
+  },
+  {
+   "id": "gao-red-book-3e:23",
+   "source": "gao-red-book-3e",
+   "locator": {
+    "file": "v2",
+    "pdf_page": 390,
+    "printed_page": "9-36",
+    "section": "ch. 9, sec. C.1.a"
+   },
+   "label": "Comptroller General grants relief from liability",
+   "statement": "An accountable officer liable for a physical loss or deficiency may be relieved by the Comptroller General if the agency head makes the two required determinations and the Comptroller General agrees with them.",
+   "quote": "the statute authorizes the Comptroller General to grant relief from that liability if the head of the agency involved makes two administrative determinations",
+   "quote_check": "exact",
+   "branch": "cross-branch",
+   "actors": [
+    "the Comptroller General",
+    "the head of the agency involved",
+    "accountable officers"
+   ],
+   "native_category": "Civilian Agencies",
+   "function": null,
+   "enforcement": "The Comptroller General (GAO) grants or denies relief",
+   "mode_of_change": null,
+   "origin": "31 U.S.C. 3527(a), originally enacted in 1947, Pub. L. No. 321, ch. 441, 61 Stat. 720 (Aug. 1, 1947)",
+   "breaches": [],
+   "status": "The text notes that the Department of Justice has opined that 31 U.S.C. 3527 and 3528 are unconstitutional insofar as they authorize the Comptroller General to relieve executive branch officials (15 Op. Off. Legal Counsel 80 (1991)), and that no judicial opinion has addressed the question; GAO has delegated relief authority to agencies for losses below $3,000",
+   "written_basis": [
+    "31 U.S.C. 3527(a)",
+    "31 U.S.C. 3527(b)",
+    "31 U.S.C. 3528(b)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "gao-authority"
+  },
+  {
+   "id": "gao-red-book-3e:24",
+   "source": "gao-red-book-3e",
+   "locator": {
+    "file": "v2",
+    "pdf_page": 535,
+    "printed_page": "10-35",
+    "section": "ch. 10, sec. C.1.b"
+   },
+   "label": "Statutory grant conditions may not be waived",
+   "statement": "A valid condition Congress has attached to the receipt of grant funds may not be waived or omitted by the agency unless the program legislation permits, even if a state cannot comply under its own law.",
+   "quote": "Unless permitted under the program legislation, the condition may not be waived or omitted even though a given state may not be able to participate because state law or the state constitution precludes compliance.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "grantor agencies",
+    "recipients of federal grants"
+   ],
+   "native_category": "Effect of Grant Conditions",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "North Carolina ex rel. Morrow v. Califano, 445 F. Supp. 532 (E.D.N.C. 1977), aff'd mem., 435 U.S. 962 (1978); 43 Comp. Gen. 174 (1963)",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "U.S. Const. art. I, sec. 8, cl. 1 (spending power)",
+    "the program legislation"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "grant-conditions-enforced"
+  },
+  {
+   "id": "gao-red-book-3e:25",
+   "source": "gao-red-book-3e",
+   "locator": {
+    "file": "v3",
+    "pdf_page": 72,
+    "printed_page": "12-56",
+    "section": "ch. 12, sec. B.1.d(1) (31 U.S.C. § 1535; 31 U.S.C. § 1301(a))"
+   },
+   "label": "No unreimbursed interagency details of personnel",
+   "statement": "Absent specific statutory authority, personnel may not be detailed between agencies or separately funded components without reimbursement; the detail must follow the Economy Act, which requires full reimbursement of actual costs, or it augments the receiving appropriation and violates the purpose statute.",
+   "quote": "details of personnel between agencies or between separately funded components of the same agency may not be done on a nonreimbursable basis, but must be done in accordance with the Economy Act, which requires full reimbursement of actual costs",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "agencies",
+    "separately funded components of the same agency"
+   ],
+   "native_category": "Details of personnel",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "Economy Act, Act of June 30, 1932, ch. 314, 47 Stat. 382; rule as stated in 64 Comp. Gen. 370 (1985)",
+   "breaches": [],
+   "status": "Volume III's cover states that chapters 4 through 15 of the third edition, read with the March 2015 Annual Update (GAO-15-303SP), remain the most currently available material on their topics",
+   "written_basis": [
+    "31 U.S.C. § 1535",
+    "31 U.S.C. § 1301(a)",
+    "64 Comp. Gen. 370 (1985)",
+    "B-247348, June 22, 1992"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "appropriations-purpose-time-amount"
+  },
+  {
+   "id": "gao-red-book-3e:26",
+   "source": "gao-red-book-3e",
+   "locator": {
+    "file": "v3",
+    "pdf_page": 105,
+    "printed_page": "12-89",
+    "section": "ch. 12, sec. C.1.b (31 U.S.C. § 3302(b))"
+   },
+   "label": "No revolving fund without statutory authority",
+   "statement": "A federal agency may not establish a revolving fund unless a statute specifically authorises it, because the miscellaneous receipts statute requires money received from outside its appropriations to go to the general fund of the Treasury.",
+   "quote": "federal agency may not establish a revolving fund unless it has specific statutory authority to do so",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "a federal agency"
+   ],
+   "native_category": "Creation/Establishment",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": null,
+   "breaches": [],
+   "status": "Volume III's cover states that chapters 4 through 15 of the third edition, read with the March 2015 Annual Update (GAO-15-303SP), remain the most currently available material on their topics",
+   "written_basis": [
+    "31 U.S.C. § 3302(b)",
+    "44 Comp. Gen. 87, 88 (1964)",
+    "A-68410, Jan. 20, 1936",
+    "A-65286, Oct. 1, 1935"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-spending-without-appropriation"
+  },
+  {
+   "id": "gao-red-book-3e:27",
+   "source": "gao-red-book-3e",
+   "locator": {
+    "file": "v3",
+    "pdf_page": 141,
+    "printed_page": "12-125",
+    "section": "ch. 12, sec. C.5 (31 U.S.C. § 3302(b))"
+   },
+   "label": "No augmentation of appropriations",
+   "statement": "An agency may not augment its appropriations without authority of law: it may not keep for credit to its own appropriations anything Congress has not expressly authorised.",
+   "quote": "that an agency may not augment its appropriations without authority of law, or, in other words, may not retain for credit to its own appropriations anything Congress has not expressly authorized",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "an agency"
+   ],
+   "native_category": "Augmentation and Impairment",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": null,
+   "breaches": [],
+   "status": "Volume III's cover states that chapters 4 through 15 of the third edition, read with the March 2015 Annual Update (GAO-15-303SP), remain the most currently available material on their topics",
+   "written_basis": [
+    "31 U.S.C. § 3302(b)",
+    "B-149858-O.M., Aug. 15, 1968"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "appropriations-purpose-time-amount"
+  },
+  {
+   "id": "gao-red-book-3e:28",
+   "source": "gao-red-book-3e",
+   "locator": {
+    "file": "v3",
+    "pdf_page": 157,
+    "printed_page": "12-141",
+    "section": "ch. 12, sec. D.1 (28 Comp. Gen. 38, 40 (1948))"
+   },
+   "label": "No goods or services for private parties",
+   "statement": "Federal agencies cannot use appropriated funds to make products for, or supply services to, private parties without specific authority.",
+   "quote": "cannot make use of appropriated funds to manufacture products or materials for, or otherwise supply services to, private parties, in the absence of specific authority therefor.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "Federal agencies"
+   ],
+   "native_category": "Providing Goods or Services to Private Parties",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "28 Comp. Gen. 38, 40 (1948)",
+   "breaches": [],
+   "status": "Volume III's cover states that chapters 4 through 15 of the third edition, read with the March 2015 Annual Update (GAO-15-303SP), remain the most currently available material on their topics",
+   "written_basis": [
+    "31 U.S.C. § 1301(a)",
+    "31 U.S.C. § 3302(b)",
+    "B-300218, Mar. 17, 2003",
+    "62 Comp. Gen. 323, 335 (1983)",
+    "31 Comp. Gen. 624, 626 (1952)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "appropriations-purpose-time-amount"
+  },
+  {
+   "id": "gao-red-book-3e:29",
+   "source": "gao-red-book-3e",
+   "locator": {
+    "file": "v3",
+    "pdf_page": 264,
+    "printed_page": "13-24",
+    "section": "ch. 13, sec. B.3 (41 U.S.C. § 14)"
+   },
+   "label": "No land purchase without authorising law",
+   "statement": "No land may be purchased on account of the United States except under a law authorising the purchase; an agency must have statutory authority before buying real property.",
+   "quote": "purchased on account of the United States, except under a law authorizing such purchase.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "any federal agency",
+    "the Executive"
+   ],
+   "native_category": "Need for Statutory Authority",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "Enacted 1820; found unchanged in 41 U.S.C. § 14",
+   "breaches": [],
+   "status": "Volume III's cover states that chapters 4 through 15 of the third edition, read with the March 2015 Annual Update (GAO-15-303SP), remain the most currently available material on their topics",
+   "written_basis": [
+    "41 U.S.C. § 14",
+    "10 U.S.C. § 2664(a)",
+    "11 Op. Att'y Gen. 201, 203 (1865)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-spending-without-appropriation"
+  },
+  {
+   "id": "gao-red-book-3e:30",
+   "source": "gao-red-book-3e",
+   "locator": {
+    "file": "v3",
+    "pdf_page": 468,
+    "printed_page": "13-228",
+    "section": "ch. 13, sec. H.1 (U.S. Const. art. IV, § 3, cl. 2)"
+   },
+   "label": "No disposal of government property without statute",
+   "statement": "By virtue of the Property Clause, no agency or official may sell, lease, give away or otherwise dispose of government property without statutory authority, explicit or by necessary implication.",
+   "quote": "no agency or official of the government is authorized to sell, lease, give away, or otherwise dispose of government property without statutory authority, either explicit or by necessary implication.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "agency or official of the government",
+    "subordinate officers of the United States"
+   ],
+   "native_category": "The Property Clause",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "U.S. Const. art. IV, § 3, cl. 2",
+   "breaches": [],
+   "status": "Volume III's cover states that chapters 4 through 15 of the third edition, read with the March 2015 Annual Update (GAO-15-303SP), remain the most currently available material on their topics",
+   "written_basis": [
+    "U.S. Const. art. IV, § 3, cl. 2",
+    "Royal Indemnity Co. v. United States, 313 U.S. 289, 294 (1941)",
+    "34 Op. Att'y Gen. 320 (1924)",
+    "65 Comp. Gen. 339 (1986)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-public-property-or-entities-without-law"
+  },
+  {
+   "id": "gao-red-book-3e:31",
+   "source": "gao-red-book-3e",
+   "locator": {
+    "file": "v3",
+    "pdf_page": 528,
+    "printed_page": "14-30",
+    "section": "ch. 14, sec. C.2.b (U.S. Const. art. I, § 9, cl. 7; 31 U.S.C. § 1304)"
+   },
+   "label": "Court judgments need an appropriation",
+   "statement": "A court award against the government cannot be paid without more: the Appropriations Clause applies with equal force to payments directed by a court, so payment must be prescribed by statute (since 1956 mostly the Judgment Fund, a permanent, indefinite appropriation).",
+   "quote": "Without more, however, it cannot be paid. The Appropriations Clause of the United States Constitution (art. I, § 9, cl. 7) applies with equal force to payments directed by a court.",
+   "quote_check": "exact",
+   "branch": "cross-branch",
+   "actors": [
+    "the government",
+    "federal courts"
+   ],
+   "native_category": "Judicially Settled Claims: the Judgment Fund",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "U.S. Const. art. I, § 9, cl. 7; Judgment Fund enacted 1956",
+   "breaches": [],
+   "status": "Volume III's cover states that chapters 4 through 15 of the third edition, read with the March 2015 Annual Update (GAO-15-303SP), remain the most currently available material on their topics",
+   "written_basis": [
+    "U.S. Const. art. I, § 9, cl. 7",
+    "OPM v. Richmond, 496 U.S. 414, 424–26 (1990)",
+    "31 U.S.C. § 1304"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-spending-without-appropriation"
+  },
+  {
+   "id": "gao-red-book-3e:32",
+   "source": "gao-red-book-3e",
+   "locator": {
+    "file": "v3",
+    "pdf_page": 677,
+    "printed_page": "15-97",
+    "section": "ch. 15, sec. B.3.b (31 U.S.C. § 9102)"
+   },
+   "label": "No government corporation without specific law",
+   "statement": "An agency may establish or acquire a corporation to act as an agency only by or under a federal law specifically authorising it; it may not cause one to be created, directly or indirectly, to carry out government functions.",
+   "quote": "“An agency may establish or acquire a corporation to act as an agency only by or under a law of the United States specifically authorizing the action.”",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "an agency"
+   ],
+   "native_category": "Need for Statutory Authority",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "Section 304(a) of the Government Corporation Control Act, Pub. L. No. 79-248, 59 Stat. 597, 602 (Dec. 6, 1945)",
+   "breaches": [
+    {
+     "actor": "Federal Communications Commission",
+     "year": "1998",
+     "what": "in B-278820, Feb. 10, 1998, GAO concluded that the FCC exceeded its authority and violated 31 U.S.C. § 9102 by causing two not-for-profit corporations to be established without specific statutory authority"
+    }
+   ],
+   "status": "Volume III's cover states that chapters 4 through 15 of the third edition, read with the March 2015 Annual Update (GAO-15-303SP), remain the most currently available material on their topics",
+   "written_basis": [
+    "31 U.S.C. § 9102"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-public-property-or-entities-without-law"
+  },
+  {
+   "id": "gao-red-book-3e:33",
+   "source": "gao-red-book-3e",
+   "locator": {
+    "file": "update",
+    "pdf_page": 9,
+    "printed_page": "1-5",
+    "section": "ch. 1, sec. A, update to third-edition p. 1-12 (31 U.S.C. § 1341; B-303961, Dec. 6, 2004)"
+   },
+   "label": "No implied waiver of the Antideficiency Act",
+   "statement": "Agencies may not spend or commit to spend in advance of or in excess of appropriations, and GAO will not read general language in another statute (such as 'notwithstanding any other provision of law') as waiving the Antideficiency Act without an affirmative expression of congressional intent.",
+   "quote": "Agencies may not spend, or commit themselves to spend, in advance of or in excess of appropriations.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "agencies"
+   ],
+   "native_category": "The Congressional “Power of the Purse”",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "31 U.S.C. § 1341 (Antideficiency Act)",
+   "breaches": [],
+   "status": "Replacement text for the second bullet on third-edition p. 1-12; chapter 1 of the third edition was superseded by the fourth edition in March 2016",
+   "written_basis": [
+    "31 U.S.C. § 1341",
+    "B-303961, Dec. 6, 2004"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-spending-without-appropriation"
+  },
+  {
+   "id": "gao-red-book-3e:34",
+   "source": "gao-red-book-3e",
+   "locator": {
+    "file": "update",
+    "pdf_page": 11,
+    "printed_page": "1-7",
+    "section": "ch. 1, sec. D.3, update to third-edition p. 1-33 (2 U.S.C. §§ 682(3), 683, 688)"
+   },
+   "label": "Proposed rescissions: funds released after 45 days",
+   "statement": "A rescission can be accomplished only through legislation; the President may withhold budget authority proposed for rescission for 45 days of continuous session, and unless Congress approves the rescission in that time the budget authority must be made available for obligation.",
+   "quote": "Unless Congress acts to approve the proposed rescission within that time, the budget authority must be made available for obligation.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "the President",
+    "executive agencies"
+   ],
+   "native_category": "Budget Execution and Control",
+   "function": null,
+   "enforcement": "GAO inquiry and report to Congress",
+   "mode_of_change": null,
+   "origin": "Impoundment Control Act of 1974",
+   "breaches": [
+    {
+     "actor": "executive agencies",
+     "year": "2006",
+     "what": "GAO reported to Congress that in 13 instances agencies had impounded funds the President had proposed for cancellation, without reports under the Impoundment Control Act; the agencies released the funds as a result of GAO's inquiries (B-308011, Aug. 4, 2006; B-307122.2, Mar. 2, 2006)"
+    }
+   ],
+   "status": "Replacement text for third-edition p. 1-33; chapter 1 of the third edition was superseded by the fourth edition in March 2016",
+   "written_basis": [
+    "2 U.S.C. §§ 682(3), 683, 688",
+    "B-322906, July 19, 2012"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-impoundment"
+  },
+  {
+   "id": "gao-red-book-3e:35",
+   "source": "gao-red-book-3e",
+   "locator": {
+    "file": "update",
+    "pdf_page": 155,
+    "printed_page": "6-19",
+    "section": "ch. 6, sec. C.3, update to third-edition p. 6-113 (31 U.S.C. § 1342; B-262069, Aug. 1, 1995)"
+   },
+   "label": "Emergency exception excludes regular government functions",
+   "statement": "Under the emergency exception to the voluntary-services bar of the Antideficiency Act, an 'emergency' does not include ongoing, regular functions of government whose suspension would not imminently threaten the safety of human life or the protection of property.",
+   "quote": "of which would not imminently threaten the safety of human life or the protection of property.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "agencies",
+    "the District of Columbia"
+   ],
+   "native_category": "Voluntary Services Prohibition",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "31 U.S.C. § 1342, including its 1990 amendment",
+   "breaches": [],
+   "status": "Replacement text for third-edition p. 6-113; the update says recent decisions consider the exception in a context other than a funding gap",
+   "written_basis": [
+    "31 U.S.C. § 1342",
+    "31 U.S.C. § 1341(a)(1)(A)",
+    "B-262069, Aug. 1, 1995",
+    "B-310108, Feb. 6, 2008",
+    "5 Op. Off. O.L.C. 1, 7–11 (1981)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-spending-without-appropriation"
+  },
+  {
+   "id": "gao-red-book-3e:36",
+   "source": "gao-red-book-3e",
+   "locator": {
+    "file": "update",
+    "pdf_page": 158,
+    "printed_page": "6-22",
+    "section": "ch. 6, sec. C.5, update to third-edition p. 6-146 (OMB Cir. No. A-11, § 145; B-308715, Nov. 13, 2007)"
+   },
+   "label": "Antideficiency violations reported despite disagreement with GAO",
+   "statement": "When GAO finds an Antideficiency Act violation and the agency disagrees, the agency must still make the required reports and explain its disagreement; if it does not report within a reasonable time, GAO will tell Congress of the violation and the failure to report.",
+   "quote": "The agency must still make the required reports, and must include an explanation of its disagreement.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "the agency"
+   ],
+   "native_category": "Penalties and Reporting Requirements",
+   "function": null,
+   "enforcement": "GAO will advise Congress that the agency violated the Antideficiency Act but has not yet reported the violation",
+   "mode_of_change": null,
+   "origin": "OMB Cir. No. A-11, § 145",
+   "breaches": [
+    {
+     "actor": "Department of Energy",
+     "year": "2006-2007",
+     "what": "violated the Antideficiency Act in fiscal years 2006 and 2007 and had not reported the violations to Congress more than six months after GAO found them; it reported two months after GAO notified Congress"
+    }
+   ],
+   "status": "Replacement text for third-edition p. 6-146",
+   "written_basis": [
+    "OMB Cir. No. A-11, § 145",
+    "B-308715, Nov. 13, 2007",
+    "GAO/AFMD-87-20 (Mar. 17, 1987)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "gao-authority"
+  },
+  {
+   "id": "oge-advisories:01",
+   "source": "oge-advisories",
+   "locator": {
+    "file": "83x16",
+    "pdf_page": 1,
+    "printed_page": null,
+    "section": "OGE informal advisory letter 83 x 16"
+   },
+   "label": "President, Vice President not legally bound",
+   "statement": "OGE agrees with the Department of Justice that the President and the Vice President are not legally subject to the criminal conflict-of-interest statutes or to the executive-branch standards of conduct.",
+   "quote": "the President and the Vice President are not legally subject to the restrictions of (1) the conflict of interest laws, Title 18 U.S.C. §§ 202-209, and (2) the standards of conduct as set forth in Executive Order No. 11222",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "the President",
+    "the Vice President"
+   ],
+   "native_category": "Letter to a Deputy DAEO dated October 20, 1983",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "OGE letter of October 20, 1983, confirming oral advice of October 18, 1983",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "18 U.S.C. 202-209",
+    "Executive Order 11222 (May 8, 1965)",
+    "5 C.F.R. Part 735",
+    "3 C.F.R. Part 100",
+    "Letter opinion of Acting Attorney General Laurence H. Silberman to Senator Howard W. Cannon, September 20, 1974"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "public-ethics-conflicts"
+  },
+  {
+   "id": "oge-advisories:02",
+   "source": "oge-advisories",
+   "locator": {
+    "file": "83x16",
+    "pdf_page": 1,
+    "printed_page": null,
+    "section": "OGE informal advisory letter 83 x 16"
+   },
+   "label": "President should act as if bound",
+   "statement": "As a matter of policy, the President and the Vice President should conduct themselves as if the conflict-of-interest laws and standards of conduct bound them.",
+   "quote": "but as a matter of policy, the President and the Vice President should conduct themselves as if they were so bound.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "the President",
+    "the Vice President"
+   ],
+   "native_category": "Letter to a Deputy DAEO dated October 20, 1983",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "OGE letter of October 20, 1983, stating the Department of Justice's views, with which OGE agrees",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "18 U.S.C. 202-209",
+    "Executive Order 11222 (May 8, 1965)",
+    "Letter opinion of Acting Attorney General Laurence H. Silberman to Senator Howard W. Cannon, September 20, 1974"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "public-ethics-conflicts"
+  },
+  {
+   "id": "oge-advisories:03",
+   "source": "oge-advisories",
+   "locator": {
+    "file": "warren-2025",
+    "pdf_page": 1,
+    "printed_page": null,
+    "section": "OGE letter of February 7, 2025, third paragraph"
+   },
+   "label": "President urged to act \"as if\" bound",
+   "statement": "OGE's long-standing policy recommendation is that Presidents conduct themselves as if bound by the conflict-of-interest laws and standards of conduct, although the primary conflict statute and most of the Standards of Conduct do not apply to the President; the President must still file public financial disclosure reports and is subject to the STOCK Act.",
+   "quote": "As a matter of long-standing policy, OGE has recommended that Presidents should conduct themselves “as if” they were bound by the same conflict of interest laws and standards of conduct applicable to executive branch employees",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "the President"
+   ],
+   "native_category": null,
+   "function": null,
+   "enforcement": "Congress and ultimately the American people, as the letter puts it",
+   "mode_of_change": null,
+   "origin": "OGE Advisory 83 x 16 (Oct. 20, 1983)",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "OGE Advisory 83 x 16 (Oct. 20, 1983)",
+    "Ethics Reform Act of 1989, Pub. L. No. 101-194, sec. 401",
+    "18 U.S.C. 202(c)",
+    "5 C.F.R. 2635.102(h)",
+    "5 U.S.C. 13103(f)(1), 13105(b), 13108",
+    "STOCK Act, Pub. L. No. 112-105, sec. 2(3)(B)(i)",
+    "Memorandum from Antonin Scalia, Assistant Attorney General, OLC (Dec. 16, 1974)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "public-ethics-conflicts"
+  },
+  {
+   "id": "oge-advisories:04",
+   "source": "oge-advisories",
+   "locator": {
+    "file": "warren-2025",
+    "pdf_page": 2,
+    "printed_page": "Page 2",
+    "section": "OGE letter of February 7, 2025, penultimate paragraph"
+   },
+   "label": "Oversight of President's ethics rests with Congress",
+   "statement": "OGE states that under the Constitution the primary authority to oversee the President's ethics lies with Congress and ultimately the American people, not with OGE.",
+   "quote": "under the Constitution, the primary authority to oversee the President’s ethics rests with Congress and ultimately, with the American people.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "the President",
+    "Congress"
+   ],
+   "native_category": null,
+   "function": null,
+   "enforcement": "Congress and ultimately the American people",
+   "mode_of_change": null,
+   "origin": null,
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "the Constitution (no clause cited)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "oge-authority"
+  },
+  {
+   "id": "oge-advisories:05",
+   "source": "oge-advisories",
+   "locator": {
+    "file": "pa-17-02",
+    "pdf_page": 1,
+    "printed_page": null,
+    "section": "PA-17-02, part I (Background)"
+   },
+   "label": "OGE's authority for the waiver data call",
+   "statement": "OGE grounds the data call in its Ethics in Government Act responsibility for overall direction of executive-branch conflict-of-interest policy, its role as supervising ethics office, and its power to review agency ethics programs.",
+   "quote": "The Ethics in Government Act vests OGE with responsibility for providing \"overall direction of executive branch policies related to preventing conflicts of interest.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "Office of Government Ethics"
+   ],
+   "native_category": "I. Background",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "Ethics in Government Act",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "5 U.S.C. app. 402(a)",
+    "5 U.S.C. app. 109(18)(D)",
+    "5 U.S.C. app. 402(b)(10), 403(a)(2)",
+    "5 C.F.R. 2638.108(a)(9)",
+    "5 C.F.R. 2638.202",
+    "Executive Order 13770, sec. 4(c)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "oge-authority"
+  },
+  {
+   "id": "oge-advisories:06",
+   "source": "oge-advisories",
+   "locator": {
+    "file": "pa-17-02",
+    "pdf_page": 2,
+    "printed_page": "2",
+    "section": "PA-17-02, part III (Documents)"
+   },
+   "label": "All agencies, White House included, must produce",
+   "statement": "Every agency, expressly including the White House, is required to give OGE the covered waivers and authorizations issued to appointees between May 1, 2016 and April 30, 2017.",
+   "quote": "All agencies, including the White House, are required to produce the documents described in this section.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "Chief of Staff to the President",
+    "Agency Heads",
+    "Designated Agency Ethics Officials",
+    "Inspectors General",
+    "Appointees"
+   ],
+   "native_category": "III. Documents",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "Program Advisory of April 28, 2017",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "5 U.S.C. app. 402(b)(10), 403(a)(2)",
+    "5 C.F.R. 2638.202",
+    "Executive Order 13770, sec. 3",
+    "Executive Order 13490, sec. 3",
+    "18 U.S.C. 208(b)(1)",
+    "5 C.F.R. 2635.502(d)",
+    "5 C.F.R. 2635.503(c)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "oge-authority"
+  },
+  {
+   "id": "oge-advisories:07",
+   "source": "oge-advisories",
+   "locator": {
+    "file": "waivers-review-2017",
+    "pdf_page": 3,
+    "printed_page": "1",
+    "section": "Part III.a (Waivers under 18 U.S.C. 208(b)(1))"
+   },
+   "label": "Conflict waivers written, prior, with OGE consulted",
+   "statement": "A waiver of the criminal financial conflict statute must be issued in writing by the appointing official before the employee acts in the matter, and the agency must consult OGE beforehand when practicable.",
+   "quote": "Waivers must be issued in writing by the employee’s appointing official (or an official delegated authority to issue the waiver) prior to the employee taking any action in the particular matter.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "executive branch employees",
+    "appointing officials",
+    "agencies"
+   ],
+   "native_category": "a. Waivers under 18 U.S.C. § 208(b)(1)",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": null,
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "18 U.S.C. 208(a), 208(b)(1)",
+    "5 C.F.R. 2640.303",
+    "OGE advisory DO-10-005 (April 22, 2010)",
+    "OGE advisory DO-07-006 (February 23, 2007)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "public-ethics-conflicts"
+  },
+  {
+   "id": "oge-advisories:08",
+   "source": "oge-advisories",
+   "locator": {
+    "file": "waivers-review-2017",
+    "pdf_page": 4,
+    "printed_page": "2",
+    "section": "Part III.e (Waivers under Executive Order 13770)"
+   },
+   "label": "Pledge waivers take effect when signed",
+   "statement": "A waiver of the Executive Order 13770 ethics pledge may be granted only by the President or his designee and takes effect when signed; OGE found ten White House pledge waivers posted without signature or date.",
+   "quote": "The President or his designee has authority to grant a waiver, which, per the Executive Order, takes effect when it is signed by the President or his designee.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "the President or his designee",
+    "full-time political appointees"
+   ],
+   "native_category": "e. Waivers under Executive Order 13770 (Trump Ethics Pledge)",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "Executive Order 13770, sec. 3",
+   "breaches": [
+    {
+     "actor": "the White House",
+     "year": "2017",
+     "what": "\"the White House never provided OGE or made available to the public signed or dated copies of 10 waivers it issued under Executive Order 13770 and 4 authorizations issued under 5 C.F.R. § 2635.502 in response to the data call\" (pdf page 11)"
+    },
+    {
+     "actor": "the White House",
+     "year": "2017",
+     "what": "\"The White House did not provide OGE signed and dated copies of the 10 waivers in question nor did the White House provide the date on which each of the waivers was finalized\" (pdf page 10)"
+    }
+   ],
+   "status": "The review says Executive Order 13770 \"revoked and superseded Executive Order 13490\".",
+   "written_basis": [
+    "Executive Order 13770, sec. 3",
+    "Executive Order 13490, sec. 3"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "revolving-door-limits"
+  },
+  {
+   "id": "oge-advisories:09",
+   "source": "oge-advisories",
+   "locator": {
+    "file": "waivers-review-2017",
+    "pdf_page": 11,
+    "printed_page": "9",
+    "section": "Part VI (Conclusions)"
+   },
+   "label": "White House did not answer OGE fully",
+   "statement": "OGE found most agencies forthcoming, but the White House's first reply to its follow-up questions was entirely unresponsive and its supplemental reply incomplete, which OGE says hampers transparency.",
+   "quote": "Moreover, the original White House reply to OGE’s follow-up questions was entirely unresponsive. After being provided additional time to supplement its response, the White House did provide additional information, but did not fully respond to OGE’s follow-up questions.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "executive branch agencies",
+    "the White House"
+   ],
+   "native_category": "VI. Conclusions",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "OGE data call of April 28, 2017 (PA-17-02)",
+   "breaches": [
+    {
+     "actor": "the White House",
+     "year": "2017",
+     "what": "\"the current White House did not provide copies of its waivers and authorizations to OGE in response to the data call; rather, copies of White House waivers and authorizations were posted on the White House website\" (pdf page 9)"
+    },
+    {
+     "actor": "the White House",
+     "year": "2017",
+     "what": "\"the White House did not answer any of OGE’s specific follow-up questions\" in its first response (pdf page 9)"
+    },
+    {
+     "actor": "the White House",
+     "year": "2017",
+     "what": "\"The failure of the White House to provide a complete response hampers transparency and could undermine public confidence in its decision-making processes.\" (pdf page 11)"
+    }
+   ],
+   "status": null,
+   "written_basis": [
+    "Title IV of the Ethics in Government Act, 5 U.S.C. app. 402",
+    "5 C.F.R. part 2638"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "oge-authority"
+  },
+  {
+   "id": "oge-advisories:10",
+   "source": "oge-advisories",
+   "locator": {
+    "file": "la-21-03",
+    "pdf_page": 1,
+    "printed_page": null,
+    "section": "LA-21-03, second paragraph"
+   },
+   "label": "Appointees must sign the ethics pledge",
+   "statement": "Every appointee in an executive agency appointed on or after January 20, 2021 must sign the Ethics Pledge set by President Biden's executive order, a copy of which OGE distributes to agency ethics officials.",
+   "quote": "this Executive Order requires every “appointee” in each executive agency appointed on or after January 20, 2021, to sign the Ethics Pledge established therein.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "every full-time non-career Presidential or Vice-Presidential appointee, non-career SES appointee and Schedule C or comparable appointee in an executive agency"
+   ],
+   "native_category": "Executive Orders on Ethics Commitments by Executive Branch Personnel",
+   "function": null,
+   "enforcement": "The pledge form says its obligations \"are binding on me and are enforceable under law\" by the methods the Executive Order sets",
+   "mode_of_change": null,
+   "origin": "Executive Order signed January 20, 2021 (Ethics Commitments by Executive Branch Personnel), sec. 2(b), 4(c)(i)",
+   "breaches": [],
+   "status": "Header note on the document: \"Note: Executive Order 13989 has been revoked. Employees and former employees who signed the ethics pledge in Executive Order 13989 are no longer subject to the commitments within. See Exec. Order No. 14,148, 90 Fed. Reg. 8237 (Jan. 20, 2025).\"",
+   "written_basis": [
+    "Executive Order 13989, sec. 2(b), sec. 4(c)(i)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "revolving-door-limits"
+  },
+  {
+   "id": "oge-advisories:11",
+   "source": "oge-advisories",
+   "locator": {
+    "file": "la-21-03",
+    "pdf_page": 1,
+    "printed_page": null,
+    "section": "LA-21-03, third paragraph"
+   },
+   "label": "Prior OGE pledge guidance still relied on",
+   "statement": "Ethics officials and employees may keep relying on OGE's guidance on the two earlier pledge orders wherever the new order uses the same language, and OGE will issue further interpretive guidance on new language.",
+   "quote": "ethics officials and employees may continue to rely on OGE’s prior guidance regarding Executive Orders 13490 and 13770 to the extent that such guidance addresses language common to either of these Executive Orders and the new Executive Order.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "agency ethics officials",
+    "employees"
+   ],
+   "native_category": "Executive Orders on Ethics Commitments by Executive Branch Personnel",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "Legal Advisory of January 22, 2021",
+   "breaches": [],
+   "status": "Header note on the document: \"Note: Executive Order 13989 has been revoked. Employees and former employees who signed the ethics pledge in Executive Order 13989 are no longer subject to the commitments within. See Exec. Order No. 14,148, 90 Fed. Reg. 8237 (Jan. 20, 2025).\" The advisory itself also records that Executive Order 13770 was revoked on January 20, 2021.",
+   "written_basis": [
+    "Executive Order 13490",
+    "Executive Order 13770",
+    "Executive Order 13989, sec. 4(c)(i)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "oge-authority"
+  },
+  {
+   "id": "oge-advisories:12",
+   "source": "oge-advisories",
+   "locator": {
+    "file": "la-23-15",
+    "pdf_page": 2,
+    "printed_page": "2",
+    "section": "LA-23-15, part II (Ethics Agreements)"
+   },
+   "label": "Nominee signs ethics agreement before nomination",
+   "statement": "As part of the pre-nomination ethics review, in which OGE preclears the nominee's financial disclosure report and ethics agreement, a nominee to a Senate-confirmed post enters an agreement setting out how conflicts will be resolved if confirmed.",
+   "quote": "The agreement outlines the steps that the nominee will take if they are confirmed to resolve any conflicts of interest and appearance concerns that stem from their reported financial interests, outside positions, and employment agreements and arrangements.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "nominees for Presidentially appointed, Senate-confirmed positions",
+    "agency ethics officials",
+    "OGE"
+   ],
+   "native_category": "II. Ethics Agreements",
+   "function": null,
+   "enforcement": "OGE preclearance: without required information OGE \"will not be able to preclear the report\" (pdf page 11)",
+   "mode_of_change": null,
+   "origin": "OGE Guide to Drafting Nominee Ethics Agreements (first issued 2008; most recent version 2020)",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "5 C.F.R. 2634.104(a)",
+    "5 C.F.R. 2640.103(a)(3)",
+    "OGE Ethics Agreement Guide (2020)",
+    "18 U.S.C. 208",
+    "5 C.F.R. 2635.502"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "public-ethics-conflicts"
+  },
+  {
+   "id": "oge-advisories:13",
+   "source": "oge-advisories",
+   "locator": {
+    "file": "la-23-15",
+    "pdf_page": 3,
+    "printed_page": "3",
+    "section": "LA-23-15, part II (Ethics Agreements)"
+   },
+   "label": "Senate committee receives the ethics agreement",
+   "statement": "Once a person is nominated, the Senate committee with jurisdiction gets a copy of the ethics agreement so Senators can understand the nominee's potential conflicts, and the agreement of a public filer is posted online.",
+   "quote": "Once the individual is nominated, the Senate committee with jurisdiction over the nomination receives a copy of this agreement so that Senators can understand the nominee’s potential conflicts of interest or other ethics concerns.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "nominees for Presidentially appointed, Senate-confirmed positions",
+    "Senate committees",
+    "OGE"
+   ],
+   "native_category": "II. Ethics Agreements",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": null,
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "OGE Ethics Agreement Guide (2020)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "appointments-advice-and-consent"
+  },
+  {
+   "id": "oge-advisories:14",
+   "source": "oge-advisories",
+   "locator": {
+    "file": "la-23-15",
+    "pdf_page": 3,
+    "printed_page": "3",
+    "section": "LA-23-15, part II (Ethics Agreements)"
+   },
+   "label": "Agreement changes need OGE approval",
+   "statement": "Any change to a nominee's ethics agreement, even after nomination or confirmation, must be approved by both the agency and OGE, is sent to the Senate and is posted on OGE's website.",
+   "quote": "must be approved by both the agency and OGE, and will be sent to the Senate and posted on OGE’s website",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "nominees and confirmed officials in Presidentially appointed, Senate-confirmed positions",
+    "agencies",
+    "OGE"
+   ],
+   "native_category": "II. Ethics Agreements",
+   "function": null,
+   "enforcement": "Approval by both the agency and OGE; OGE \"generally will not permit an amendment\" absent a change in law or material change in circumstances",
+   "mode_of_change": null,
+   "origin": null,
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "5 C.F.R. 2634.803(a)(4)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "oge-authority"
+  },
+  {
+   "id": "oge-advisories:15",
+   "source": "oge-advisories",
+   "locator": {
+    "file": "la-24-16",
+    "pdf_page": 1,
+    "printed_page": null,
+    "section": "LA-24-16, part I"
+   },
+   "label": "Gift rule applies to inaugural events",
+   "statement": "An executive branch employee generally may not solicit or accept a gift from a prohibited source or one given because of official position, though free attendance at inaugural events may fall within an exclusion or exception.",
+   "quote": "generally an executive branch employee may not solicit or accept a gift from a prohibited source or a gift given because of the employee’s official position",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "executive branch employees"
+   ],
+   "native_category": "I. Gifts of Free Attendance to Inaugural Events",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "Legal Advisory of December 2, 2024",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "5 C.F.R. 2635.202(a), (b)",
+    "5 C.F.R. 2635.203, 2635.204",
+    "5 C.F.R. 2635.201(b)",
+    "Executive Order 13989, sec. 1, para. 1"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "gift-restrictions"
+  },
+  {
+   "id": "oge-advisories:16",
+   "source": "oge-advisories",
+   "locator": {
+    "file": "la-24-16",
+    "pdf_page": 4,
+    "printed_page": "4",
+    "section": "LA-24-16, part II.A"
+   },
+   "label": "No use of title at inaugural events",
+   "statement": "Employees attending inaugural events in a personal capacity may not use their Government position, title or authority in a way that implies official sanction or endorsement, nor use official time or Government property.",
+   "quote": "may not use or permit the use of their Government position or title, or any authority associated with their public office, in a manner that could reasonably be construed to imply that their agency or the Government sanctions or endorses",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "executive branch employees"
+   ],
+   "native_category": "II. Misuse of Position Considerations for Inaugural Events",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "Legal Advisory of December 2, 2024",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "5 C.F.R. 2635.702(b)",
+    "5 C.F.R. 2635.705(a)-(b)",
+    "5 C.F.R. 2635.704"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-misuse-of-office"
+  },
+  {
+   "id": "oge-advisories:17",
+   "source": "oge-advisories",
+   "locator": {
+    "file": "la-25-02",
+    "pdf_page": 1,
+    "printed_page": null,
+    "section": "LA-25-02, introduction (detailed in parts II.A and II.B.4)"
+   },
+   "label": "Presidential appointees barred from outside compensation",
+   "statement": "Most full-time Presidential appointees, including those confirmed by the Senate, may receive no outside compensation at all, and covered noncareer employees who are not such appointees are capped at 15 percent of Executive Schedule level II pay.",
+   "quote": "most full-time PA and PAS are subject to a total prohibition on receipt of any outside compensation. CNC who are not full-time PA and PAS are subject to a cap on their total outside compensation.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "full-time Presidential appointees (PA), including those requiring Senate confirmation (PAS)",
+    "covered noncareer employees (CNC)"
+   ],
+   "native_category": "SUBJECT: Limitations on Outside Compensation and Affiliation Applicable to Presidential Appointees and Covered Noncareer Employees",
+   "function": null,
+   "enforcement": "Civil penalty under 5 U.S.C. 13145(a)(1) and 5 C.F.R. 2636.104(a) for the statutory limits; maximum $25,132 as of January 15, 2025",
+   "mode_of_change": null,
+   "origin": "Executive Order 12674 (Apr. 14, 1989), as modified by Executive Order 12731 (Oct. 19, 1990); 5 U.S.C. 13143",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "5 C.F.R. 2635.804",
+    "Executive Order 12674, sec. 102, as modified by Executive Order 12731",
+    "5 U.S.C. 13143(a)(1)-(2)",
+    "5 C.F.R. part 2636, subpart C"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "outside-income-limits"
+  },
+  {
+   "id": "oge-advisories:18",
+   "source": "oge-advisories",
+   "locator": {
+    "file": "la-25-02",
+    "pdf_page": 4,
+    "printed_page": "4",
+    "section": "LA-25-02, part II.C"
+   },
+   "label": "No lending name to fiduciary firms",
+   "statement": "A covered noncareer employee may not let any outside entity that provides professional services involving a fiduciary relationship use the employee's name, whether or not compensated, and may not be paid for practising such a profession.",
+   "quote": "all CNC are also prohibited from permitting their name to be used by any outside entity that provides professional services involving a fiduciary relationship",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "covered noncareer employees (CNC)"
+   ],
+   "native_category": "C. Outside Affiliation Limitations Applicable to all CNC",
+   "function": null,
+   "enforcement": "Civil penalty under 5 U.S.C. 13145(a)(1) and 5 C.F.R. 2636.104(a); maximum $25,132 as of January 15, 2025",
+   "mode_of_change": null,
+   "origin": null,
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "5 U.S.C. 13144(a)(1)-(5)",
+    "5 C.F.R. 2636.305(a)",
+    "5 C.F.R. 2636.306(a)",
+    "5 C.F.R. 2636.307"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "outside-income-limits"
+  },
+  {
+   "id": "oge-advisories:19",
+   "source": "oge-advisories",
+   "locator": {
+    "file": "la-26-02",
+    "pdf_page": 1,
+    "printed_page": null,
+    "section": "LA-26-02, introduction; cases 2-7 under 18 U.S.C. 208"
+   },
+   "label": "Annual survey of conflict-of-interest prosecutions",
+   "statement": "OGE's annual survey reports how the Department of Justice enforced the criminal conflict-of-interest statutes in 2025, listing 13 new prosecutions and civil settlements, including convictions and settlements under 18 U.S.C. 208.",
+   "quote": "The survey highlights how the Department of Justice enforces the criminal conflict of interest laws, and is a useful resource ethics officials can use to educate employees about how these laws apply in real-world situations.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "executive branch employees"
+   ],
+   "native_category": "18 U.S.C. § 208 (Acts Affecting a Personal Financial Interest)",
+   "function": null,
+   "enforcement": "Prosecution and civil action by the U.S. Attorneys' offices and the Civil Division and Public Integrity Section of the Department of Justice",
+   "mode_of_change": null,
+   "origin": "Legal Advisory of November 30, 2026, for calendar year 2025",
+   "breaches": [
+    {
+     "actor": "Francisco Isaias, U.S. Forest Service Fleet Maintenance Inspector",
+     "year": "2025",
+     "what": "Pleaded guilty on February 5, 2025 to seven counts of wire fraud and twelve counts of conflicts of interest under 18 U.S.C. 208(a) for steering vehicle repair work in exchange for bribes and kickbacks; sentenced to six months of imprisonment."
+    },
+    {
+     "actor": "Michael Henry, Department of Defense research analyst",
+     "year": "2025",
+     "what": "Pleaded guilty to conflict of interest under 18 U.S.C. 208 for consulting for a company pursuing a contract his office sponsored; sentenced on May 13, 2025 to two years of probation and a $100,000 fine."
+    },
+    {
+     "actor": "a Senior Advisor at the Department of Energy",
+     "year": "2025",
+     "what": "June 2025 civil settlement of $59,000 resolving allegations of drafting letters of official interest to a company while negotiating employment with it."
+    },
+    {
+     "actor": "a former high-level official at the Environmental Protection Agency",
+     "year": "2025",
+     "what": "October 2025 civil settlement of $21,773.95 resolving allegations of negotiating employment with a university while detailed to it, despite agency warnings."
+    },
+    {
+     "actor": "a patent examiner for the U.S. Patent and Trademark Office",
+     "year": "2026",
+     "what": "March 2026 civil settlement with a $122,480 civil penalty resolving allegations of working on a patent application from a company in which the examiner had a disqualifying financial interest."
+    },
+    {
+     "actor": "a patent examiner for the U.S. Patent and Trademark Office",
+     "year": "2026",
+     "what": "February 2026 civil settlement with a $500,000 civil penalty resolving allegations of working on at least nine patent applications from companies in which the examiner had a financial interest."
+    }
+   ],
+   "status": null,
+   "written_basis": [
+    "18 U.S.C. 202-209",
+    "18 U.S.C. 208(a)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "public-ethics-conflicts"
+  },
+  {
+   "id": "oge-advisories:20",
+   "source": "oge-advisories",
+   "locator": {
+    "file": "la-26-02",
+    "pdf_page": 2,
+    "printed_page": "2",
+    "section": "LA-26-02, case 1 (United States v. Robert P. Burke et al.); case 8 (United States v. Robert Menendez et al.)"
+   },
+   "label": "Bribery convictions reported in the survey",
+   "statement": "The survey reports bribery prosecutions, including a retired four-star admiral convicted of taking a promise of employment in exchange for steering a Navy contract.",
+   "quote": "a jury found Mr. Burke guilty of conspiracy to accept a bribe in violation of 18 U.S.C. § 371, bribery in violation of 18 U.S.C. § 201(b)(2), conflict of interest in violation of 18 U.S.C. § 208(a)",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "public officials"
+   ],
+   "native_category": "18 U.S.C. § 201 (Bribery), 18 U.S.C. § 208 (Acts Affecting a Personal Financial Interest), and 18 U.S.C. § 1001 (Concealment of a Material Fact)",
+   "function": null,
+   "enforcement": "Prosecution by the U.S. Attorney's Office for the District of Columbia and the Public Integrity Section of the Department of Justice",
+   "mode_of_change": null,
+   "origin": null,
+   "breaches": [
+    {
+     "actor": "Robert P. Burke, four-star Admiral, Commander of U.S. Naval Forces Europe and Africa",
+     "year": "2025",
+     "what": "Found guilty by a jury on May 19, 2025 of conspiracy to accept a bribe, bribery, conflict of interest and concealment of a material fact; sentenced to 72 months of imprisonment; conviction upheld on appeal on September 18, 2026. The company's co-CEOs were acquitted."
+    },
+    {
+     "actor": "Robert Menendez, United States Senator",
+     "year": "2024",
+     "what": "Convicted by a jury on July 16, 2024 of conspiracy to commit bribery, two counts of bribery under 18 U.S.C. 201 and other offenses; sentenced on January 29, 2025 to eleven years of imprisonment."
+    }
+   ],
+   "status": null,
+   "written_basis": [
+    "18 U.S.C. 201(b)(2)",
+    "18 U.S.C. 371",
+    "18 U.S.C. 208(a)",
+    "18 U.S.C. 1001(a)(1)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-bribery"
+  },
+  {
+   "id": "oge-advisories:21",
+   "source": "oge-advisories",
+   "locator": {
+    "file": "la-26-02",
+    "pdf_page": 11,
+    "printed_page": "11",
+    "section": "LA-26-02, case 13 (United States v. James T. Abbott)"
+   },
+   "label": "Civil penalty for failing to file disclosure",
+   "statement": "The survey reports a civil action under the Ethics in Government Act against a former agency member who did not file required public financial disclosure reports, ending in a $40,000 penalty affirmed on appeal.",
+   "quote": "Accordingly, the court granted the Government’s motion for summary judgment and determined it would impose the $40,000 penalty sought by the Government.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "officials required to file public financial disclosure reports"
+   ],
+   "native_category": "5 U.S.C. § 13106 (Ethics in Government Act, Failure to File)",
+   "function": null,
+   "enforcement": "Agency referral to the Department of Justice; civil action by the Civil Division; civil penalty imposed by the court",
+   "mode_of_change": null,
+   "origin": "Ethics in Government Act (EIGA)",
+   "breaches": [
+    {
+     "actor": "James T. Abbott, former Member of the Federal Labor Relations Authority",
+     "year": "2022-2025",
+     "what": "Failed to file his annual report for 2021 and his termination report; on September 15, 2025 the district court found he violated EIGA and imposed a $40,000 civil penalty, affirmed by the D.C. Circuit on June 8, 2026."
+    }
+   ],
+   "status": null,
+   "written_basis": [
+    "5 U.S.C. 13106"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "financial-disclosure"
   }
  ]
 }

@@ -1724,6 +1724,244 @@
    ],
    "notes": "The Impoundment Control Act as codified. The source impoundment-control-act-1974 is the same act as enacted.",
    "structure": "Seven pages of the United States Code, Title 2 (The Congress), printed pages 216 to 222, carrying chapter 17B, Impoundment Control: subchapter I (§ 681, Disclaimer), subchapter II (§§ 682 to 688: definitions, rescission, deferrals, transmission of messages, reports and suits by the Comptroller General, procedure in each House) and subchapter III (Line Item Veto, §§ 691 to 692, shown as omitted). The pages do not print the edition year of the Code on themselves (the brief gives it as the 2023 edition). The chapter is title X of Pub. L. 93-344 (July 12, 1974), the Impoundment Control Act of 1974, effective that date and amended in 1987 by Pub. L. 100-119. It binds the President, the Director of the Office of Management and Budget, department and agency heads and any officer or employee of the United States, and assigns duties to the Comptroller General. Section 681 disclaims any assertion or concession about the constitutional powers of Congress or the President; a note records that Pub. L. 100-119, § 206(c) reaffirmed sections 686 and 687."
+  },
+  {
+   "id": "gao-red-book-3e",
+   "class": "self-rule",
+   "branch": "legislative",
+   "title": "Principles of Federal Appropriations Law (the Red Book), Third Edition, volumes I-III, and the Annual Update of the Third Edition",
+   "authors": "Government Accountability Office, Office of the General Counsel",
+   "date": "2004-2015",
+   "citation": "GAO-04-261SP (vol. I, 2004), GAO-06-382SP (vol. II, 2006), GAO-08-978SP (vol. III, 2008), GAO-15-303SP (annual update, 2015)",
+   "identifiers": {},
+   "files": [
+    {
+     "key": "v1",
+     "role": "volume I, chapters 1-5; Internet Archive capture of 2026-11-13, raw bytes (gao.gov refuses scripted downloads)",
+     "url": "https://web.archive.org/web/20261113233134id_/https://www.gao.gov/assets/2019-11/202437.pdf",
+     "publisher_url": "https://www.gao.gov/assets/2019-11/202437.pdf",
+     "pin": "bytes",
+     "retrieved": "2026-12-03",
+     "sha256": "71d102bf47e162e0b4cc1f558223d925f4a4f67f3ed5a67528fe0060101302a8",
+     "bytes": 3569467,
+     "wayback": null
+    },
+    {
+     "key": "v2",
+     "role": "volume II, chapters 6-11; Internet Archive capture of 2026-11-13, raw bytes (gao.gov refuses scripted downloads)",
+     "url": "https://web.archive.org/web/20261113233134id_/https://www.gao.gov/assets/2019-11/202819.pdf",
+     "publisher_url": "https://www.gao.gov/assets/2019-11/202819.pdf",
+     "pin": "bytes",
+     "retrieved": "2026-12-03",
+     "sha256": "98693817988d88b5f98adf6cf04a98c1e8edb2f3fd41200d3fa34360818425cc",
+     "bytes": 3514676,
+     "wayback": null
+    },
+    {
+     "key": "v3",
+     "role": "volume III, chapters 12-15; Internet Archive capture of 2026-11-05, raw bytes (gao.gov refuses scripted downloads)",
+     "url": "https://web.archive.org/web/20261105212900id_/https://www.gao.gov/assets/2019-11/203470.pdf",
+     "publisher_url": "https://www.gao.gov/assets/2019-11/203470.pdf",
+     "pin": "bytes",
+     "retrieved": "2026-12-03",
+     "sha256": "dd9ce054f3fda1ac72b05a58959d262309c84ae1c5ab30291622920928279b35",
+     "bytes": 4504819,
+     "wayback": null
+    },
+    {
+     "key": "update",
+     "role": "Annual Update of the Third Edition, March 2015; Internet Archive capture of 2026-11-07, raw bytes (gao.gov refuses scripted downloads)",
+     "url": "https://web.archive.org/web/20261107002035id_/https://www.gao.gov/assets/2019-11/668991.pdf",
+     "publisher_url": "https://www.gao.gov/assets/2019-11/668991.pdf",
+     "pin": "bytes",
+     "retrieved": "2026-12-03",
+     "sha256": "aae8a0aa2a462b8fb3f7db1234211ea0c253630d61c981b65e5e24c405d666db",
+     "bytes": 1296489,
+     "wayback": null
+    }
+   ],
+   "items": 36,
+   "native_schema": [
+    {
+     "field": "topic heading (chapter, lettered section, numbered and lettered subsection)",
+     "how_given": "heading in the margin, mirrored in the chapter's table of contents",
+     "coverage": "always"
+    },
+    {
+     "field": "governing statute, quoted",
+     "how_given": "indented block quotation followed by its U.S.C. citation",
+     "coverage": "usually"
+    },
+    {
+     "field": "statement of the general rule",
+     "how_given": "narrative sentence in the body text, often introduced as 'the general rule' or 'the rule'",
+     "coverage": "usually"
+    },
+    {
+     "field": "supporting Comptroller General and court decisions",
+     "how_given": "inline citations (Comp. Gen. volume/page, B-numbers, Comp. Dec., Op. Att'y Gen., reported cases)",
+     "coverage": "always"
+    },
+    {
+     "field": "illustrative applications and exceptions",
+     "how_given": "bulleted or narrative case summaries after the rule",
+     "coverage": "usually"
+    },
+    {
+     "field": "legislative history / derivation of the statute",
+     "how_given": "narrative sentence or footnote giving the original enactment and amendments",
+     "coverage": "sometimes"
+    }
+   ],
+   "notes": "Pinned to Internet Archive captures only. The three volumes are PDFs encrypted with an empty user password, which any reader opens; reading them with pypdf needs pycryptodome. Volume I's cover says chapters 1 to 4 are superseded by the fourth edition, so only chapter 5 is inventoried from it.",
+   "structure": "GAO Office of the General Counsel, Principles of Federal Appropriations Law (the Red Book), Third Edition, Volume I, January 2004, GAO-04-261SP; it is a treatise that states the rules of appropriations law for federal agencies by quoting Title 31 provisions and summarising Comptroller General decisions. Volume I holds chapters 1 through 5; each chapter opens with its own table of contents and is divided into lettered sections with numbered and lettered subsections, pages numbered chapter-page (e.g. 5-11). The cover notice on pdf page 1 says, verbatim: \"As of September 14, 2017, chapters 1, 2, and 3 of the Fourth Edition of Principles of Federal Appropriations Law supersede chapters 1 through 4 of the Third Edition of Principles of Federal Appropriations Law. Chapters 5 through 15 of the Third Edition of Principles of Federal Appropriations Law, in conjunction with GAO, Principles of Federal Appropriations Law: Annual Update to the Third Edition, remain the most currently available material on the topics discussed therein.\" So within this volume chapters 1-4 are superseded and only chapter 5 (Availability of Appropriations: Time, pdf pages 556-644, printed 5-1 to 5-89) remains current, to be read with the Annual Update; all items here are drawn from chapter 5 alone. The cover also says this volume supersedes Volume I of the Second Edition (1991). | Principles of Federal Appropriations Law (the GAO \"Red Book\"), Third Edition, Volume II, GAO-06-382SP, issued by the Office of the General Counsel, United States Government Accountability Office, February 2006; it supersedes Volume II of the Second Edition (1992). It covers chapters 6 to 11 (Availability of Appropriations: Amount; Obligation of Appropriations; Continuing Resolutions; Liability and Relief of Accountable Officers; Grants and Cooperative Agreements; Guaranteed and Insured Loans), each with its own contents page and lettered sections, printed pages numbered by chapter (e.g. 6-34). It is a treatise, not a binding rulebook: the Foreword says it is \"a basic reference work covering those areas of law in which the Comptroller General issues decisions\" and \"should be used as a general guide and starting point, not as a substitute for original legal research\"; the binding force lies in the statutes and decisions it cites, which reach federal officers and employees in all branches. A cover note dated March 10, 2016 says chapters 4 through 15 of the third edition, with the Annual Update to the Third Edition (GAO-15-303SP, March 2015), \"remain the most currently available material on the topics discussed therein\", while chapters 1 to 3 are superseded by the fourth edition. | Principles of Federal Appropriations Law (the Red Book), Third Edition, Volume III, GAO-08-978SP, dated September 2008 and issued by the Office of the General Counsel of GAO (the cover prints 'United States General Accounting Office'); it supersedes Volume IV of the second edition (2001). It holds chapters 12 (Acquisition of Goods and Services), 13 (Real Property), 14 (Claims against and by the Government, a new chapter) and 15 (Miscellaneous Topics), each paged separately as chapter-page (e.g. 12-89) and organised into lettered sections with numbered subsections, preceded by a detailed table of contents. The foreword says its objective is a basic reference work on the areas of law in which the Comptroller General issues decisions, and that it 'should be used as a general guide and starting point, not as a substitute for original legal research'; it binds no one by itself and restates statutes, court cases and GAO decisions addressed to federal agencies and officials. A note on the cover says that as of March 10, 2016 the fourth edition supersedes chapters 1 to 3 of the third edition, and that chapters 4 through 15 of the third edition, in conjunction with the Annual Update to the Third Edition (GAO-15-303SP, March 2015), remain the most currently available material on their topics. The foreword adds that Volume III of the second edition (claims, debt collection, judgments) was not updated and should not be viewed as a statement of current law. | Principles of Federal Appropriations Law, Annual Update of the Third Edition, GAO-15-303SP, March 2015, Office of the General Counsel, United States Government Accountability Office. Its preface calls it 'a cumulative supplement to the published third edition text' that 'adds all relevant decisions from January 1 to December 31, 2014'; it is posted only electronically, and users 'should retain hard copies of the third edition volumes and refer to the cumulative updates for newer material'. Its contents page lists the Forward and chapters 1 to 5 (Volume 1), 6 to 10 (Volume 2) and 12 to 15 (Volume 3); chapter 11 is not listed and has no entries. It is organised by third-edition chapter and section heading, each entry naming the hard-copy page of the third edition and directing that text be replaced or inserted, with new information in bold; it is not readable on its own and carries no rule that is not a change to the volumes. The update's own pages are numbered chapter-page (e.g. 1-5), which differ from the third-edition pages its entries cite; in chapter 6 some page footers still read 'GAO-14-163SP ... AU14' (the previous year's update). It claims no legal force of its own; like the volumes it reports statutes, court cases and Comptroller General decisions (its chapter 1 entries note that decisions carry precedential weight but may be modified or overruled, and that one court treated GAO's view as 'an expert opinion')."
+  },
+  {
+   "id": "oge-advisories",
+   "class": "self-rule",
+   "branch": "executive",
+   "title": "Office of Government Ethics advisories, letters and one special review, 1983-2026",
+   "authors": "Office of Government Ethics",
+   "date": "1983-2026",
+   "citation": "OGE 83 x 16 (1983); PA-17-02 and Special Review of Waivers and Authorizations (2017); LA-21-03; LA-23-15; LA-24-16; LA-25-02; letter to Sen. Warren and Rep. Auchincloss (Feb. 7, 2025); LA-26-02",
+   "identifiers": {},
+   "files": [
+    {
+     "key": "83x16",
+     "role": "informal advisory letter 83 x 16, October 20, 1983",
+     "url": "https://www.oge.gov/web/oge.nsf/0/7C412A858FF0CF9B852585BA005BEF6D/$FILE/64ed9ad9bd294b45a88ac8729a97968a3.pdf",
+     "pin": "bytes",
+     "retrieved": "2026-12-03",
+     "sha256": "16d52758e61a73a192eda33bb6cd183be0bcf96ee9e2e60c40efe62637df7d83",
+     "bytes": 4228,
+     "wayback": null
+    },
+    {
+     "key": "warren-2025",
+     "role": "letter to Senator Warren and Representative Auchincloss, February 7, 2025",
+     "url": "https://www2.oge.gov/web/oge.nsf/Congressional%20Correspondence/7261B4ADAC11672D85258C2D00606C30/$FILE/Letter%20to%20Ranking%20Member%20Warren%20and%20Representative%20Auchincloss%20in%20response%20to%20their%20letter%20dated%20January%2022,%202025.pdf",
+     "pin": "bytes",
+     "retrieved": "2026-12-03",
+     "sha256": "1a7681d6a4984da6ffd5a1294664efe827fd500d0498d31b2cbe14f782e20aac",
+     "bytes": 291822,
+     "wayback": null
+    },
+    {
+     "key": "pa-17-02",
+     "role": "Program Advisory PA-17-02, April 28, 2017",
+     "url": "https://www2.oge.gov/web/oge.nsf/News+Releases/0FBCBBA2F3949979852585BA005BEC45/$FILE/PA-17-02.pdf",
+     "pin": "bytes",
+     "retrieved": "2026-12-03",
+     "sha256": "0ff423a8900f36616121f9701485366ade9c35629d70c93e1efaf6383233aad4",
+     "bytes": 547910,
+     "wayback": null
+    },
+    {
+     "key": "waivers-review-2017",
+     "role": "Special Review of Executive Branch Agency Waivers and Authorizations, 2017",
+     "url": "https://www2.oge.gov/web/oge.nsf/resources/Special%20Review%20of%20Executive%20Branch%20Agency%20Waivers%20and%20Authorizations/$FILE/Final%20Report%20Package%20.pdf",
+     "pin": "bytes",
+     "retrieved": "2026-12-03",
+     "sha256": "cc31c8b40f86e1bdfd2b1d841ba73c497167f5956263cb8ed84f42502c2f6fac",
+     "bytes": 8752921,
+     "wayback": null
+    },
+    {
+     "key": "la-21-03",
+     "role": "Legal Advisory LA-21-03, January 22, 2021",
+     "url": "https://www.oge.gov/Web/oge.nsf/Legal%20Docs/4EAB053F755BE5968525866500599F75/$FILE/LA-21-03.pdf",
+     "pin": "bytes",
+     "retrieved": "2026-12-03",
+     "sha256": "0cb64d790d2267dbc35d82dc33d369a19569acb662749a8d968374b663bc3a00",
+     "bytes": 200422,
+     "wayback": null
+    },
+    {
+     "key": "la-23-15",
+     "role": "Legal Advisory LA-23-15",
+     "url": "https://www.oge.gov/web/OGE.nsf/Legal%20Advisories/2190D2188533B35185258A8B0073A5ED/$FILE/LA-23-15%20-%20U.S.%20Office%20of%20Government%20Ethics%20Review%20of%20Nominees%20for%20Presidentially%20Appointed,%20Senate-Confirmed%20Positions.pdf",
+     "pin": "bytes",
+     "retrieved": "2026-12-03",
+     "sha256": "bea8b9f6c5ec9c70079f4c5a6c248a0e74f5ce30c1dbb06655869582dc1eb289",
+     "bytes": 284602,
+     "wayback": null
+    },
+    {
+     "key": "la-24-16",
+     "role": "Legal Advisory LA-24-16",
+     "url": "https://www.oge.gov/web/oge.nsf/Legal%20Advisories/0908EB02D365DA3285258BE800530795/$FILE/LA-24-16%20Application%20of%20the%20Standards%20of%20Conduct%20to%20Presidential%20Inaugural%20Events.pdf",
+     "pin": "bytes",
+     "retrieved": "2026-12-03",
+     "sha256": "4384a01be14abc0c02da4822c8b8a502c60a01b64e71d8ea98ce240a96c30f14",
+     "bytes": 179940,
+     "wayback": null
+    },
+    {
+     "key": "la-25-02",
+     "role": "Legal Advisory LA-25-02, February 5, 2025",
+     "url": "https://www.oge.gov/web/oge.nsf/Legal%20Advisories/60AD5197AEB963B285258C280075156A/$FILE/OGE%20Legal%20Advisory%20LA-25-02.pdf",
+     "pin": "bytes",
+     "retrieved": "2026-12-03",
+     "sha256": "ff9ff6bc42ad932ef5add6b40d72916330a201266efef5c170555b414219c814",
+     "bytes": 247456,
+     "wayback": null
+    },
+    {
+     "key": "la-26-02",
+     "role": "Legal Advisory LA-26-02, 2025 Conflict of Interest Prosecution Survey",
+     "url": "https://www.oge.gov/Web/OGE.nsf/Legal%20Advisories/CF2AF074A7AD6DBD85258EC000538FA3/$FILE/LA-26-02-2025%20Prosecution%20Survey.pdf",
+     "pin": "bytes",
+     "retrieved": "2026-12-03",
+     "sha256": "39aa0df191d0581420c8a01f43d16e46f9bf0d30a14bc56989a9b5da58190ab8",
+     "bytes": 225719,
+     "wayback": null
+    }
+   ],
+   "items": 21,
+   "native_schema": [
+    {
+     "field": "advisory number and date",
+     "how_given": "header line (e.g. 'LA-25-02', '83 x 16 -- 10/20/83')",
+     "coverage": "usually"
+    },
+    {
+     "field": "addressee, author and subject",
+     "how_given": "TO / FROM / SUBJECT memorandum block or letter salutation",
+     "coverage": "always"
+    },
+    {
+     "field": "legal basis for each stated rule",
+     "how_given": "footnote citing U.S.C., C.F.R., executive order or earlier OGE advisory",
+     "coverage": "usually"
+    },
+    {
+     "field": "topic of each rule",
+     "how_given": "roman-numeral and lettered headings",
+     "coverage": "usually"
+    },
+    {
+     "field": "worked example",
+     "how_given": "'For example' sentence after the rule",
+     "coverage": "sometimes"
+    },
+    {
+     "field": "case summary with statute, facts, disposition and handling office",
+     "how_given": "numbered case under a statute heading (prosecution survey only)",
+     "coverage": "sometimes"
+    },
+    {
+     "field": "agency-by-agency finding",
+     "how_given": "subsection per agency and a conclusions section (special review only)",
+     "coverage": "sometimes"
+    },
+    {
+     "field": "contact for further advice",
+     "how_given": "closing sentence naming the OGE Desk Officer",
+     "coverage": "usually"
+    }
+   ],
+   "notes": "Nine documents chosen because a norm already in the inventory touches them; OGE has issued many hundreds of advisories since 1979, and the rest were not read. OGE annotates older advisories in place (LA-21-03 carries a later note on the order's revocation), so a pinned file may change.",
+   "structure": "83 x 16, dated October 20, 1983, is an OGE informal advisory letter from Director David H. Martin 'to a Deputy DAEO' on whether the conflict of interest laws and standards of conduct bind the President, printed with a citation and its final paragraph deleted. The letter of February 7, 2025 from Director David Huitema to Ranking Member Elizabeth Warren and Representative Jake Auchincloss carries no advisory number and answers questions about meme coins affiliated with President Trump. PA-17-02, dated April 28, 2017, is a Program Advisory from Director Walter M. Shaub, Jr. to the Chief of Staff to the President, Agency Heads, Designated Agency Ethics Officials, Inspectors General, and Appointees, subject 'Data Call for Certain Waivers and Authorizations'. The 'Special Review of Executive Branch Agency Waivers & Authorizations' is an unnumbered OGE report whose cover prints only 'September' and '17' as its date, addressed to no one, reporting findings on the PA-17-02 data call with appendices of correspondence (pdf pages 12-40; pages 17-38 carry almost no extracted text). LA-21-03, dated January 22, 2021, is a Legal Advisory from Director Emory A. Rounds, III to Designated Agency Ethics Officials, subject 'Executive Orders on Ethics Commitments by Executive Branch Personnel', with the pledge form attached and a later note that Executive Order 13989 has been revoked. LA-23-15, dated December 20, 2023, is a Legal Advisory from Acting Director Shelley K. Finlayson to Designated Agency Ethics Officials, subject 'U.S. Office of Government Ethics Review of Nominees for Presidentially Appointed, Senate-Confirmed Positions'. LA-24-16, dated December 2, 2024, is a Legal Advisory from Acting Director Shelley K. Finlayson to Designated Agency Ethics Officials, subject 'Application of the Standards of Conduct to Presidential Inaugural Events'. LA-25-02, dated February 5, 2025, is a Legal Advisory from Director David Huitema to Designated Agency Ethics Officials, subject 'Limitations on Outside Compensation and Affiliation Applicable to Presidential Appointees and Covered Noncareer Employees'. LA-26-02, dated November 30, 2026, is a Legal Advisory from Ethics Counsel Scott A. de la Vega to Designated Agency Ethics Officials, subject '2025 Conflict of Interest Prosecution Survey'."
   }
  ]
 }
