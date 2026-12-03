@@ -55,6 +55,10 @@ that differed are the Lawfare article and the Georgetown repository record; thei
 `wayback` holds the nearest existing Internet Archive capture of an address, for 13 files. It was looked up, not
 created, and its content was not compared with the pinned bytes.
 
+One file is fetched from its capture, not its publisher: Renan's article. harvardlawreview.org answers 403 to a
+GitHub runner, so `url` is the capture's raw bytes (the `id_` form of the address) and `publisher_url` keeps the
+original. The capture is byte for byte the file downloaded from the publisher on 2026-12-03: same sha256.
+
 Three things could not be pinned by content:
 
 - **The two books.** Named by ISBN, confirmed against Open Library.
