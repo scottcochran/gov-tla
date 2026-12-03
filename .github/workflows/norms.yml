@@ -2,7 +2,7 @@
 #
 # structure: every pull request and push to main. No network: ids resolve, every item has the merged schema's
 #            fields in order, each source's item count is the inventory's, every canonical norm is used.
-# pins:      weekly, and on a manual run. Downloads every pinned file again (about 45 MB, from the publishers),
+# pins:      weekly, and on a manual run. Downloads every pinned file again (about 58 MB, from the publishers and the Internet Archive),
 #            compares its sha256 with norms/sources.json, and looks for every quote on the page it is cited to.
 #            It is not run on a pull request: a publisher that refuses a runner, or is down, would fail a change
 #            that touched nothing. A file whose pin is "snapshot" may hash differently; that is reported, not failed.

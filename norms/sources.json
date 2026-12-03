@@ -1035,6 +1035,695 @@
     }
    ],
    "notes": "The enactment date is from memory; the source credit names Pub. L. 117-328, div. P."
+  },
+  {
+   "id": "cfr-5-2635",
+   "class": "regulation",
+   "branch": "executive",
+   "title": "Standards of Ethical Conduct for Employees of the Executive Branch",
+   "authors": "Office of Government Ethics",
+   "date": "2026-01-01",
+   "citation": "5 C.F.R. part 2635 (1-1-26 edition)",
+   "identifiers": {
+    "govinfo": "CFR-2026-title5-vol3"
+   },
+   "files": [
+    {
+     "key": "pdf",
+     "role": null,
+     "url": "https://www.govinfo.gov/content/pkg/CFR-2026-title5-vol3/pdf/CFR-2026-title5-vol3-part2635.pdf",
+     "pin": "bytes",
+     "retrieved": "2026-12-03",
+     "sha256": "43ab3bdc7e28b789f790feb2a6ac0590eb608c16c04d96df3fa14933629c6bb6",
+     "bytes": 420087,
+     "wayback": null
+    }
+   ],
+   "items": 14,
+   "native_schema": [
+    {
+     "field": "section number and catchline",
+     "how_given": "bold section heading (§ 2635.nnn) under a lettered subpart heading",
+     "coverage": "always"
+    },
+    {
+     "field": "operative rule or prohibition",
+     "how_given": "lettered and numbered paragraphs of the section",
+     "coverage": "always"
+    },
+    {
+     "field": "definitions of terms",
+     "how_given": "a Definitions section per subpart, plus part-wide definitions in 2635.102",
+     "coverage": "usually"
+    },
+    {
+     "field": "exceptions, waivers and authorizations",
+     "how_given": "separate \"Exceptions\" sections or paragraphs",
+     "coverage": "usually"
+    },
+    {
+     "field": "worked examples",
+     "how_given": "\"Example n to paragraph (x)\" following the paragraph",
+     "coverage": "usually"
+    },
+    {
+     "field": "related criminal statute",
+     "how_given": "cross-reference in the text or a \"Statutory prohibition\" paragraph; subpart I lists related statutes",
+     "coverage": "sometimes"
+    },
+    {
+     "field": "authority and Federal Register source",
+     "how_given": "AUTHORITY and SOURCE notes at the head of the part and of subparts",
+     "coverage": "always"
+    }
+   ],
+   "notes": null,
+   "structure": "Part 2635 of title 5, Code of Federal Regulations, the Office of Government Ethics' Standards of Ethical Conduct for Employees of the Executive Branch, as printed in 5 CFR Ch. XVI (1-1-26 Edition), printed pages 624 onward (the file opens with the tail of part 2634). It is organised in subparts A to J: general provisions, gifts from outside sources, gifts between employees, conflicting financial interests, impartiality, seeking other employment, misuse of position, outside activities, related statutory authorities, and legal expense funds. Authority is given as 5 U.S.C. 7301, 7351, 7353, 5 U.S.C. ch. 131, and E.O. 12674 as modified by E.O. 12731; the part source is 57 FR 35042 (Aug. 7, 1992), with subpart A sourced to 89 FR 43695 (May 17, 2024). It binds every \"employee\" of an executive agency, but 2635.102(h) says the term does not include the President or Vice President except for subparts B and C (gifts), and 2635.204(j) lets them accept any gift short of bribery, gratuity or a constitutional violation. Section 2635.106(c) says a violation creates no right enforceable at law by any person against the United States; enforcement is by agency disciplinary or corrective action, with OGE able to order corrective action."
+  },
+  {
+   "id": "usc-18-ch11",
+   "class": "law",
+   "branch": "cross-branch",
+   "title": "Bribery, Graft, and Conflicts of Interest",
+   "authors": "Congress",
+   "date": null,
+   "citation": "18 U.S.C. ch. 11 (2023 ed.)",
+   "identifiers": {
+    "govinfo": "USCODE-2023-title18"
+   },
+   "files": [
+    {
+     "key": "pdf",
+     "role": null,
+     "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title18/pdf/USCODE-2023-title18-partI-chap11.pdf",
+     "pin": "bytes",
+     "retrieved": "2026-12-03",
+     "sha256": "15bb739397aa873fcc119fcab76b51c43d50e9705124ebcd32c3fea8d4ecd833",
+     "bytes": 290264,
+     "wayback": null
+    }
+   ],
+   "items": 8,
+   "native_schema": [
+    {
+     "field": "section number and catchline",
+     "how_given": "bold heading \"§ nnn. ...\"",
+     "coverage": "always"
+    },
+    {
+     "field": "offence or rule text, with who is covered",
+     "how_given": "lettered subsections beginning \"Whoever...\" or \"Any person who...\"",
+     "coverage": "always"
+    },
+    {
+     "field": "penalty",
+     "how_given": "closing words of the subsection, usually a cross-reference to section 216",
+     "coverage": "usually"
+    },
+    {
+     "field": "exceptions and waivers",
+     "how_given": "later subsections of the same section",
+     "coverage": "usually"
+    },
+    {
+     "field": "source credit (enacting and amending public laws, dates, Statutes at Large cites)",
+     "how_given": "parenthetical after the section text",
+     "coverage": "always"
+    },
+    {
+     "field": "amendment history, effective dates, delegations, related executive orders",
+     "how_given": "Editorial Notes and Statutory Notes after the source credit",
+     "coverage": "usually"
+    }
+   ],
+   "notes": null,
+   "structure": "Chapter 11 of title 18, United States Code (Bribery, Graft, and Conflicts of Interest), sections 201 to 227, as printed in the United States Code under the running head \"TITLE 18—CRIMES AND CRIMINAL PROCEDURE\", printed pages 51 onward; the file opens with the tail of section 178 and ends as chapter 11A begins, and the extracted pages do not themselves print the edition year. Each section gives the offence, then a source credit and editorial and statutory notes. Most of the core sections were added by Pub. L. 87-849 (Oct. 23, 1962) and later amended. Sections 203 and 205 reach all three branches; 207, 208 and 209 reach the executive branch (207 also has subsections for Congress), but section 202(c) says \"officer\" and \"employee\" in sections 203, 205, 207 through 209 and 218 do not include the President, Vice President, a Member of Congress or a Federal judge except as those sections otherwise provide (203 names Members and judges expressly; 207(d) names the Vice President). Penalties for 203 to 209 are in section 216: criminal (one year, five if willful) and civil action by the Attorney General."
+  },
+  {
+   "id": "stock-act-2012",
+   "class": "law",
+   "branch": "cross-branch",
+   "title": "Stop Trading on Congressional Knowledge Act of 2012 (STOCK Act)",
+   "authors": "Congress",
+   "date": "2012-04-04",
+   "citation": "Pub. L. 112-105, 126 Stat. 291",
+   "identifiers": {
+    "govinfo": "PLAW-112publ105"
+   },
+   "files": [
+    {
+     "key": "pdf",
+     "role": null,
+     "url": "https://www.govinfo.gov/content/pkg/PLAW-112publ105/pdf/PLAW-112publ105.pdf",
+     "pin": "bytes",
+     "retrieved": "2026-12-03",
+     "sha256": "a4370985791a8c44950e34461ad6f65090fbc15a86414687a3d833f1a39a59e6",
+     "bytes": 157255,
+     "wayback": null
+    }
+   ],
+   "items": 5,
+   "native_schema": [
+    {
+     "field": "section number and heading",
+     "how_given": "\"SEC. n.\" heading in capitals",
+     "coverage": "always"
+    },
+    {
+     "field": "operative text or amendment to another statute",
+     "how_given": "lettered subsections; amendments quote the inserted text",
+     "coverage": "always"
+    },
+    {
+     "field": "who is covered",
+     "how_given": "definitions in section 2 and lists within sections",
+     "coverage": "usually"
+    },
+    {
+     "field": "deadlines and effective dates",
+     "how_given": "\"EFFECTIVE DATE\" subsections and marginal notes (\"Deadline.\", \"Applicability.\")",
+     "coverage": "sometimes"
+    },
+    {
+     "field": "United States Code classification",
+     "how_given": "marginal notes (e.g. \"5 USC app. 101 note\")",
+     "coverage": "usually"
+    }
+   ],
+   "notes": "The text as enacted; later amendments are not in it.",
+   "structure": "Public Law 112-105, the Stop Trading on Congressional Knowledge Act of 2012 (STOCK Act), approved Apr. 4, 2012, printed as a slip law at 126 Stat. 291 to 305 (S. 2038). It has 19 sections: definitions, a nonpublic-information rule and insider-trading duty for Congress, transaction reporting and online disclosure, extension to executive and judicial officials, and assorted amendments (initial public offerings, mortgage disclosure, pension forfeiture, post-employment negotiation, section 227 of title 18). It binds Members and employees of Congress, executive branch employees (defined in section 2(3) to include the President and Vice President), and judicial officers and employees. Much of it operates by amending the Ethics in Government Act of 1978 and the Securities Exchange Act of 1934. The text is as enacted; it does not show later amendments."
+  },
+  {
+   "id": "eo-ethics-pledges",
+   "class": "self-rule",
+   "branch": "executive",
+   "title": "Ethics-pledge executive orders: 13490, 13770, 13989, and the order revoking 13989",
+   "authors": "Presidents Obama, Trump and Biden",
+   "date": "2009-2025",
+   "citation": "Exec. Order Nos. 13490 (2009), 13770 (2017), 13989 (2021), 14148 (2025)",
+   "identifiers": {},
+   "files": [
+    {
+     "key": "eo13490",
+     "role": "Ethics Commitments by Executive Branch Personnel, 74 Fed. Reg., January 26, 2009",
+     "url": "https://www.govinfo.gov/content/pkg/FR-2009-01-26/pdf/E9-1719.pdf",
+     "pin": "bytes",
+     "retrieved": "2026-12-03",
+     "sha256": "9d095e333c0853e44968b27b86d0f9c50858c2a8b48c748f975ee81298a8cd76",
+     "bytes": 157830,
+     "wayback": null
+    },
+    {
+     "key": "eo13770",
+     "role": "Ethics Commitments by Executive Branch Appointees, 82 Fed. Reg., February 3, 2017",
+     "url": "https://www.govinfo.gov/content/pkg/FR-2017-02-03/pdf/2017-02450.pdf",
+     "pin": "bytes",
+     "retrieved": "2026-12-03",
+     "sha256": "11e55b5888403e05dc687ab3f66e8666c63f3887a628117d331ee4bb90f0e3f7",
+     "bytes": 188711,
+     "wayback": null
+    },
+    {
+     "key": "eo13989",
+     "role": "Ethics Commitments by Executive Branch Personnel, 86 Fed. Reg., January 25, 2021",
+     "url": "https://www.govinfo.gov/content/pkg/FR-2021-01-25/pdf/2021-01762.pdf",
+     "pin": "bytes",
+     "retrieved": "2026-12-03",
+     "sha256": "84d3854abc5165254d1af2871f8f2bfa7e2217fb61ed9b893796414744959012",
+     "bytes": 202991,
+     "wayback": null
+    },
+    {
+     "key": "eo14148",
+     "role": "Initial Rescissions of Harmful Executive Orders and Actions, 90 Fed. Reg., January 28, 2025",
+     "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-28/pdf/2025-01901.pdf",
+     "pin": "bytes",
+     "retrieved": "2026-12-03",
+     "sha256": "d658f5158a27f6d4a220ce2ec854bdbd596ecc841fb16884954a2e2ee39ab072",
+     "bytes": 202383,
+     "wayback": null
+    }
+   ],
+   "items": 10,
+   "native_schema": [
+    {
+     "field": "the pledge, as numbered commitments in the first person",
+     "how_given": "quoted numbered paragraphs within section 1 (titled paragraphs in 13490 and 13989, untitled in 13770)",
+     "coverage": "always"
+    },
+    {
+     "field": "who must sign",
+     "how_given": "opening sentence of section 1 and the definition of \"Appointee\" in section 2",
+     "coverage": "always"
+    },
+    {
+     "field": "definitions of pledge terms",
+     "how_given": "lettered paragraphs of section 2",
+     "coverage": "always"
+    },
+    {
+     "field": "waiver",
+     "how_given": "section 3",
+     "coverage": "always"
+    },
+    {
+     "field": "administration and enforcement",
+     "how_given": "sections 4 and 5",
+     "coverage": "always"
+    },
+    {
+     "field": "legal authority",
+     "how_given": "opening recital citing the Constitution and statutes",
+     "coverage": "always"
+    },
+    {
+     "field": "relation to earlier orders",
+     "how_given": "General Provisions (13770 sec. 6 revokes 13490)",
+     "coverage": "sometimes"
+    }
+   ],
+   "notes": "Each order binds only the appointees of the administration that issued it. Order 14148 revokes 13989. A Federal Register search for one phrase found no later pledge order; that search was not exhaustive.",
+   "structure": "Three executive orders, each as printed in the Federal Register's Presidential Documents: Executive Order 13490 of January 21, 2009 (74 FR 4673, Jan. 26, 2009), Executive Order 13770 of January 28, 2017 (82 FR 9333, Feb. 3, 2017) and Executive Order 13989 of January 20, 2021 (86 FR 7029, Jan. 25, 2021). Each requires every non-career appointee in every executive agency to sign an ethics pledge set out in section 1 and said to be contractually binding, followed by definitions, waiver, administration, enforcement and general provisions. They bind appointees only, not the President or career staff. Each says the pledge is enforceable solely by the United States, by debarment or civil proceedings, and the general provisions disclaim any right enforceable by others. Order 13770 states in section 6 that it supersedes and revokes Order 13490; the texts of 13770 and 13989 do not record their own later revocation. | Executive Order 14148 of January 20, 2025, \"Initial Rescissions of Harmful Executive Orders and Actions\", as printed in the Federal Register, 90 FR 8237 (Jan. 28, 2025). After a purpose and policy section, section 2 states \"The following executive actions are hereby revoked\" and lists them by letter, (a) to (yyy), each by number, date and title; section 3 covers implementation and section 4 general provisions. Item (e) is Executive Order 13989 (Ethics Commitments by Executive Branch Personnel). The order gives no reason specific to that item and puts no replacement pledge in its place."
+  },
+  {
+   "id": "house-ethics-manual-2022",
+   "class": "self-rule",
+   "branch": "legislative",
+   "title": "House Ethics Manual, December 2022 Print",
+   "authors": "House Committee on Ethics",
+   "date": "2022-12",
+   "citation": null,
+   "identifiers": {},
+   "files": [
+    {
+     "key": "pdf",
+     "role": null,
+     "url": "https://ethics.house.gov/wp-content/uploads/2023/12/Dec-2022-House-Ethics-Manual-website-version.pdf",
+     "pin": "bytes",
+     "retrieved": "2026-12-03",
+     "sha256": "a192bebd1fdbb7b5ef92d309115930c11bed2a24943e17d57454d325a74746a5",
+     "bytes": 3830889,
+     "wayback": null
+    }
+   ],
+   "items": 14,
+   "native_schema": [
+    {
+     "field": "Rule text (House rule clause or statute quoted as an indented block)",
+     "how_given": "indented block quotation, often opening a section, with bracketed or inline rule citation",
+     "coverage": "usually"
+    },
+    {
+     "field": "Topic heading",
+     "how_given": "chapter title and bold section/subsection headings listed in the Contents",
+     "coverage": "always"
+    },
+    {
+     "field": "Legal source of the rule (House rule clause, U.S. Code section, Constitution, committee regulation)",
+     "how_given": "inline citation and numbered footnotes",
+     "coverage": "usually"
+    },
+    {
+     "field": "History and purpose of the provision (adopting Congress, resolution, floor debate, committee report)",
+     "how_given": "narrative commentary and footnotes",
+     "coverage": "usually"
+    },
+    {
+     "field": "Committee interpretation and advice",
+     "how_given": "commentary paragraphs, references to advisory opinions reprinted in the appendices",
+     "coverage": "usually"
+    },
+    {
+     "field": "Worked examples (permissible / impermissible)",
+     "how_given": "numbered or labelled indented examples",
+     "coverage": "sometimes"
+    },
+    {
+     "field": "Disciplinary precedents (named Members, House reports)",
+     "how_given": "commentary with footnote citations to H. Rep. numbers",
+     "coverage": "sometimes"
+    },
+    {
+     "field": "Penalties and enforcing body",
+     "how_given": "commentary, dedicated 'Penalties' or 'Violations' subsections",
+     "coverage": "sometimes"
+    }
+   ],
+   "notes": null,
+   "structure": "The House Ethics Manual, 'December 2022 Print', issued by the House Committee on Ethics (the body text mostly still calls it the Committee on Standards of Official Conduct), is the Committee's guidance to Members, officers and employees of the House. It has ten chapters (General Ethical Standards; Gifts; Travel; Campaign Activity; Outside Employment and Income; Financial Disclosure; Staff Rights and Duties; Casework; Official Allowances; Official and Outside Organizations) followed by appendices that reproduce the Code of Ethics for Government Service (H. Con. Res. 175, 1958), advisory opinions and statutes. The prefatory page states that this Print supersedes all prior print editions, that the most current version is online at ethics.house.gov/house-ethics-manual, that 'The Gifts and Travel sections of the House Ethics Manual were updated on December 31, 2020, and September 19, 2022', and that the Financial Disclosure instructions are updated annually with current guidance (salary thresholds, outside employment requirements) kept online; the gifts and travel chapters are thus maintained and revised separately from the rest. The other chapters are visibly older text: a footnote says all citations are to the House rules for the 110th Congress unless stated otherwise, and dollar figures are given for 2008. The manual is commentary, not the rules themselves: it quotes House Rules 23 (Code of Official Conduct), 24, 25 and 3 and the relevant statutes, says the standards the Committee enforces are a 'floor' of minimally acceptable behavior, and tells readers that following Committee guidance can protect them from future investigations."
+  },
+  {
+   "id": "senate-ethics-manual-2003",
+   "class": "self-rule",
+   "branch": "legislative",
+   "title": "Senate Ethics Manual, 2003 Edition",
+   "authors": "Senate Select Committee on Ethics",
+   "date": "2003",
+   "citation": "S. Pub. 108-1",
+   "identifiers": {},
+   "files": [
+    {
+     "key": "pdf",
+     "role": null,
+     "url": "https://www.ethics.senate.gov/downloads/pdffiles/manual.pdf",
+     "pin": "bytes",
+     "retrieved": "2026-12-03",
+     "sha256": "a39be88e85c01f8738ec99806cd797139280fbd94f09bbd38c07fdf95445c004",
+     "bytes": 2968130,
+     "wayback": null
+    }
+   ],
+   "items": 14,
+   "native_schema": [
+    {
+     "field": "Text of the governing Senate Rule or statute",
+     "how_given": "Block quotation at the head of each chapter section, and reproduced in full in Appendix B (Code of Official Conduct) and Appendix D (statutes)",
+     "coverage": "always"
+    },
+    {
+     "field": "Legislative history and purpose of the rule",
+     "how_given": "Narrative under 'Background' or 'Introduction' headings, quoting committee reports (e.g. the Nelson Committee, S. Rep. No. 95-49) and floor debate",
+     "coverage": "usually"
+    },
+    {
+     "field": "Committee interpretation",
+     "how_given": "Narrative citing numbered Interpretative Rulings and dated unnumbered rulings, with footnotes; the rulings themselves are reprinted in an appendix",
+     "coverage": "usually"
+    },
+    {
+     "field": "Worked examples",
+     "how_given": "Numbered 'Example N' hypotheticals in indented paragraphs, with named Senators and staff by letter",
+     "coverage": "usually"
+    },
+    {
+     "field": "Who is covered (Members, officers, employees, pay thresholds)",
+     "how_given": "Parenthetical in section headings (e.g. 'Affecting Members and Senior Staff') and in the rule text",
+     "coverage": "usually"
+    },
+    {
+     "field": "Related criminal or civil statutes and their penalties",
+     "how_given": "Separate sections within chapters and footnotes; statute text in Appendix D with a table of joint jurisdiction",
+     "coverage": "sometimes"
+    },
+    {
+     "field": "Past disciplinary cases",
+     "how_given": "Narrative with footnoted committee reports, chiefly in chapter 1 and Appendix E",
+     "coverage": "sometimes"
+    },
+    {
+     "field": "Amendment history of each rule",
+     "how_given": "Parenthetical note under each rule heading in Appendix B (resolution, public law, effective date)",
+     "coverage": "always"
+    }
+   ],
+   "notes": "The 2003 print. Whether a later edition has replaced it was not established.",
+   "structure": "The Senate Ethics Manual, S. Pub. 108-1, is printed as the '2003 Edition (Supersedes All Prior Editions)', 108th Congress, 1st Session, issued by the Senate Select Committee on Ethics. Nine chapters (history and jurisdiction of the Committee; gifts; conflicts of interest and outside earned income; unofficial office accounts; financial disclosure; political activity; the frank, stationery and Senate facilities; constituent service; employment practices) are followed by appendices that reprint the Senate Code of Official Conduct (Rules 34 through 43 of the Standing Rules, in a July 2002 print), the Ethics in Government Act, the Committee's rules of procedure, federal ethics statutes, a discussion of improper conduct reflecting upon the Senate and general principles of public service, the franking regulations, and the Committee's interpretative rulings. The rules bind Members, officers, and employees of the Senate, with several provisions limited by pay threshold. The preface says the manual 'attempts to consolidate all forms of the Committee's previously issued advice and rulings', and warns that the statutes and Senate Rules it discusses 'are but a part of a wider body of ethical standards', pointing to Appendix E for the Senate's unwritten standards. Dollar figures and thresholds are those in force in 2002-2003."
+  },
+  {
+   "id": "gao-red-book-4e",
+   "class": "self-rule",
+   "branch": "legislative",
+   "title": "Principles of Federal Appropriations Law (the Red Book), Fourth Edition, chapters 1-3",
+   "authors": "Government Accountability Office, Office of the General Counsel",
+   "date": "2016-2017",
+   "citation": "GAO-16-463SP (ch. 1), GAO-16-464SP (ch. 2), GAO-17-797SP (ch. 3)",
+   "identifiers": {},
+   "files": [
+    {
+     "key": "ch1",
+     "role": "chapter 1, Introduction; Internet Archive capture of 2026-11-07, raw bytes (gao.gov refuses scripted downloads)",
+     "url": "https://web.archive.org/web/20261107002035id_/https://www.gao.gov/assets/2019-11/675699.pdf",
+     "publisher_url": "https://www.gao.gov/assets/2019-11/675699.pdf",
+     "pin": "bytes",
+     "retrieved": "2026-12-03",
+     "sha256": "eb009d8209e5e3619b0e7de62e7ca42a119c829443884a71c195b2f6cdd16466",
+     "bytes": 537070,
+     "wayback": null
+    },
+    {
+     "key": "ch2",
+     "role": "chapter 2, The Legal Framework; Internet Archive capture of 2026-11-16, raw bytes (gao.gov refuses scripted downloads)",
+     "url": "https://web.archive.org/web/20261116225400id_/https://www.gao.gov/assets/2019-11/675709.pdf",
+     "publisher_url": "https://www.gao.gov/assets/2019-11/675709.pdf",
+     "pin": "bytes",
+     "retrieved": "2026-12-03",
+     "sha256": "77802181223eaca8887e2eea9964d05fe87db85cc472198ef2f5e8492ee7feda",
+     "bytes": 608353,
+     "wayback": null
+    },
+    {
+     "key": "ch3",
+     "role": "chapter 3, Availability of Appropriations: Purpose; Internet Archive capture of 2026-11-12, raw bytes (gao.gov refuses scripted downloads)",
+     "url": "https://web.archive.org/web/20261112164909id_/https://www.gao.gov/assets/2019-11/687162.pdf",
+     "publisher_url": "https://www.gao.gov/assets/2019-11/687162.pdf",
+     "pin": "bytes",
+     "retrieved": "2026-12-03",
+     "sha256": "55e2834be0208e84a43670c517e3d42ad73f85c373db3157a056969d2d636492",
+     "bytes": 1883814,
+     "wayback": null
+    }
+   ],
+   "items": 24,
+   "native_schema": [
+    {
+     "field": "Topic heading (lettered section, numbered and lettered subsections)",
+     "how_given": "margin heading and table of contents",
+     "coverage": "always"
+    },
+    {
+     "field": "Statement of the principle or rule in GAO's own words",
+     "how_given": "text discussion",
+     "coverage": "always"
+    },
+    {
+     "field": "Statutory or constitutional basis (U.S.C. section, clause, public law)",
+     "how_given": "inline citation, sometimes block quotation of the statute",
+     "coverage": "usually"
+    },
+    {
+     "field": "Supporting Comptroller General decisions and opinions (B-number or Comp. Gen. volume and page, with date)",
+     "how_given": "inline citation, often with a one-sentence parenthetical or paragraph summary of the facts and result",
+     "coverage": "usually"
+    },
+    {
+     "field": "Supporting judicial decisions",
+     "how_given": "inline citation and block quotation",
+     "coverage": "usually"
+    },
+    {
+     "field": "Illustrative applications, including cases where a violation was or was not found",
+     "how_given": "worked examples and bulleted case digests",
+     "coverage": "usually"
+    },
+    {
+     "field": "Exceptions and agency-specific variations",
+     "how_given": "text discussion",
+     "coverage": "sometimes"
+    },
+    {
+     "field": "History and enactment date of the underlying statute",
+     "how_given": "text and footnotes",
+     "coverage": "sometimes"
+    },
+    {
+     "field": "Cross-reference to the chapter where a topic is treated in full",
+     "how_given": "inline cross-reference",
+     "coverage": "sometimes"
+    }
+   ],
+   "notes": "Pinned to Internet Archive captures only: no copy from gao.gov was obtained to compare. Chapters 4 to 15 were not retrieved; the third-edition volume II is an encrypted PDF and was dropped.",
+   "structure": "GAO, Office of the General Counsel, Principles of Federal Appropriations Law (the \"Red Book\"), Chapter 1, Introduction; it prints on itself \"Fourth Edition, 2016 Revision\", GAO-16-463SP, with a preface dated March 2016 signed by the General Counsel; the text file was made from an Internet Archive capture of gao.gov. The chapter is organised in lettered sections (A. Congress and the Constitutional Power of the Purse; B. The Role of GAO and its Predecessors; C. An Analytical Framework; D. Statutory Interpretation; E. Agency Administrative Interpretations) with numbered subsections, and pages are numbered 1-1 to 1-74. It is a reference treatise, not a rule: the preface says its purpose is to describe existing authorities, that it should not be regarded as an independent source of legal authority, and that it is subject to changes in statute and case law and is a starting point, not a substitute for original research. The authorities it describes bind federal agencies, officers and employees; it says a Comptroller General decision regarding an account is binding on the executive branch but that the Comptroller General has no power to enforce decisions. It says it, with chapter 2, supersedes chapters 1 to 3 of the third edition (2004), and that fourth edition chapters are revised annually. | GAO, Office of the General Counsel, Principles of Federal Appropriations Law (the \"Red Book\"), Chapter 2, The Legal Framework; it prints on itself \"Fourth Edition, 2016 Revision\", GAO-16-464SP, and its cover note cites both chapters as issued March 2016; the text file was made from an Internet Archive capture of gao.gov. The chapter is organised in lettered sections (A. Appropriations and Related Terminology; B. The Budget and Appropriations Process; C. Authorizations versus Appropriations; D. Constitutional Limitations upon the Power of the Purse; E. General Provisions: When Construed as Permanent Legislation), with pages numbered 2-1 to 2-92. Like chapter 1 it is descriptive: it restates statutes, court decisions and Comptroller General decisions that bind federal agencies, officers and employees, and does not claim legal force of its own. With chapter 1 it supersedes chapters 1 to 3 of the third edition (2004). It does not treat the Antideficiency Act in its own section (that is left to the chapter on amount); the Act appears here only in passing, in the transfer and impoundment discussions. | GAO, Office of the General Counsel, Principles of Federal Appropriations Law (the \"Red Book\"), Chapter 3, Availability of Appropriations: Purpose; it prints on itself \"Fourth Edition, 2017 Revision\", GAO-17-797SP, and says it supersedes chapter 4 of the third edition (2004); the text file was made from an Internet Archive capture of gao.gov. It is organised around the purpose statute (sec. A) and the three-step necessary expense analysis (sec. B): Step 1, logical relationship to the appropriation (sec. C, with categories of expenditure); Step 2, expenditure must not be prohibited (sec. D, including lobbying, publicity or propaganda, and employee communications with Congress); Step 3, not provided for in another appropriation (sec. E); pages are numbered 3-1 to 3-411, matching the PDF page index. It is a descriptive treatise of statutes and Comptroller General case law binding federal agencies and their officers; it claims no legal force of its own. It notes that the publicity or propaganda and employee-communication restrictions are not permanent law but provisions re-enacted in annual appropriations acts. Only the table of contents and the sections on the purpose statute, the necessary expense rule and agency communications were read for this extract."
+  },
+  {
+   "id": "gao-b-331564",
+   "class": "self-rule",
+   "branch": "cross-branch",
+   "title": "Office of Management and Budget - Withholding of Ukraine Security Assistance",
+   "authors": "Government Accountability Office",
+   "date": "2020-01-16",
+   "citation": "B-331564 (Comp. Gen. Jan. 16, 2020)",
+   "identifiers": {},
+   "files": [
+    {
+     "key": "pdf",
+     "role": "the decision; Internet Archive capture of 2026-11-15, raw bytes (gao.gov refuses scripted downloads)",
+     "url": "https://web.archive.org/web/20261115084518id_/https://www.gao.gov/assets/b-331564.pdf",
+     "publisher_url": "https://www.gao.gov/assets/b-331564.pdf",
+     "pin": "bytes",
+     "retrieved": "2026-12-03",
+     "sha256": "0f763171efc2f6be94a00ab1584e4f8c83494fe9a23c408809e2838124bc8b36",
+     "bytes": 153065,
+     "wayback": null
+    }
+   ],
+   "items": 4,
+   "native_schema": [
+    {
+     "field": "Matter, file number and date",
+     "how_given": "caption (Matter of / File / Date)",
+     "coverage": "always"
+    },
+    {
+     "field": "Summary of facts and holding",
+     "how_given": "DIGEST paragraph",
+     "coverage": "always"
+    },
+    {
+     "field": "Facts, including the agency's own account and the appropriation involved",
+     "how_given": "BACKGROUND section with citations to public laws and agency letters",
+     "coverage": "always"
+    },
+    {
+     "field": "Legal rule and its constitutional and statutory basis",
+     "how_given": "DISCUSSION section with citations to the Constitution, U.S.C., cases and prior GAO decisions",
+     "coverage": "always"
+    },
+    {
+     "field": "The agency's legal position and GAO's answer to it",
+     "how_given": "DISCUSSION section",
+     "coverage": "always"
+    },
+    {
+     "field": "Holding: whether a violation occurred and by whom",
+     "how_given": "CONCLUSION section",
+     "coverage": "always"
+    },
+    {
+     "field": "Open matters and agency cooperation with GAO's inquiry",
+     "how_given": "separate headed subsection and conclusion",
+     "coverage": "sometimes"
+    }
+   ],
+   "notes": "Pinned to an Internet Archive capture only. GAO's 2025 impoundment decisions were not retrieved.",
+   "structure": "A decision of the U.S. Government Accountability Office, Matter of: Office of Management and Budget—Withholding of Ukraine Security Assistance, File B-331564, dated January 16, 2020 as printed on it, signed by the General Counsel; the text file was made from an Internet Archive capture of gao.gov. It is organised as Digest, Decision, Background, Discussion (with a subsection on Foreign Military Financing) and Conclusion, over 9 pages. GAO says it issues the decision pursuant to its role under the Impoundment Control Act, 2 U.S.C. § 686, and that the decision is provided to Congress as information and legal analysis for its oversight; the decision does not itself say whether it binds the executive branch. It concludes that OMB violated the Act and leaves open, pending information from State and OMB, whether Foreign Military Financing funds were also impounded."
+  },
+  {
+   "id": "usc-31-1341",
+   "class": "law",
+   "branch": "cross-branch",
+   "title": "Limitations on expending and obligating amounts (Antideficiency Act)",
+   "authors": "Congress",
+   "date": null,
+   "citation": "31 U.S.C. 1341 (2023 ed.)",
+   "identifiers": {
+    "govinfo": "USCODE-2023-title31"
+   },
+   "files": [
+    {
+     "key": "pdf",
+     "role": null,
+     "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title31/pdf/USCODE-2023-title31-subtitleII-chap13-subchapIII-sec1341.pdf",
+     "pin": "bytes",
+     "retrieved": "2026-12-03",
+     "sha256": "8efaceafd23c25059de6d9484540d70d9be0afca19744656760d5914b63323a0",
+     "bytes": 136462,
+     "wayback": null
+    }
+   ],
+   "items": 2,
+   "native_schema": [
+    {
+     "field": "Section number and catchline",
+     "how_given": "section heading",
+     "coverage": "always"
+    },
+    {
+     "field": "Operative text, in lettered subsections and numbered paragraphs",
+     "how_given": "statutory text",
+     "coverage": "always"
+    },
+    {
+     "field": "Source credit (enacting public law, date, Statutes at Large page, and each amending law)",
+     "how_given": "parenthetical after the section text",
+     "coverage": "always"
+    },
+    {
+     "field": "Derivation from earlier law",
+     "how_given": "Historical and Revision Notes table, or Codification note",
+     "coverage": "usually"
+    },
+    {
+     "field": "Amendments by year",
+     "how_given": "Editorial Notes, Amendments",
+     "coverage": "usually"
+    },
+    {
+     "field": "Effective dates, short titles, reaffirmations and related provisions",
+     "how_given": "Statutory Notes and Related Subsidiaries",
+     "coverage": "sometimes"
+    },
+    {
+     "field": "Related executive orders",
+     "how_given": "Executive Documents note",
+     "coverage": "sometimes"
+    }
+   ],
+   "notes": null,
+   "structure": "Two pages of the United States Code, Title 31 (Money and Finance), printed pages 172 and 173, carrying the end of the notes to the preceding section, the heading of chapter 13, subchapter III (Limitations, Exceptions, and Penalties), all of 31 U.S.C. § 1341 and the start of § 1342. The pages do not print the edition year of the Code on themselves (the brief gives it as the 2023 edition); the latest amendment they record to § 1341 is Pub. L. 116-5 of January 25, 2019. A short-title note says these provisions were originally section 3679 of the Revised Statutes, popularly known as the Anti-Deficiency Act, restated in sections 1341, 1342, 1349 to 1351 and 1511 to 1519. The section binds officers and employees of the United States Government and of the District of Columbia government. The penalty sections (1349 to 1351) are not in this extract."
+  },
+  {
+   "id": "usc-2-ch17b",
+   "class": "law",
+   "branch": "cross-branch",
+   "title": "Impoundment Control",
+   "authors": "Congress",
+   "date": null,
+   "citation": "2 U.S.C. ch. 17B (2023 ed.)",
+   "identifiers": {
+    "govinfo": "USCODE-2023-title2"
+   },
+   "files": [
+    {
+     "key": "pdf",
+     "role": null,
+     "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title2/pdf/USCODE-2023-title2-chap17B.pdf",
+     "pin": "bytes",
+     "retrieved": "2026-12-03",
+     "sha256": "6778f74f545a254dc6868b633977b9e6c775d34f93d313d9119076a5e20b2a3c",
+     "bytes": 143075,
+     "wayback": null
+    }
+   ],
+   "items": 5,
+   "native_schema": [
+    {
+     "field": "Section number and catchline",
+     "how_given": "section heading",
+     "coverage": "always"
+    },
+    {
+     "field": "Operative text, in lettered subsections and numbered paragraphs",
+     "how_given": "statutory text",
+     "coverage": "always"
+    },
+    {
+     "field": "Source credit (enacting public law, date, Statutes at Large page, and each amending law)",
+     "how_given": "parenthetical after the section text",
+     "coverage": "always"
+    },
+    {
+     "field": "Derivation from earlier law",
+     "how_given": "Historical and Revision Notes table, or Codification note",
+     "coverage": "usually"
+    },
+    {
+     "field": "Amendments by year",
+     "how_given": "Editorial Notes, Amendments",
+     "coverage": "usually"
+    },
+    {
+     "field": "Effective dates, short titles, reaffirmations and related provisions",
+     "how_given": "Statutory Notes and Related Subsidiaries",
+     "coverage": "sometimes"
+    },
+    {
+     "field": "Related executive orders",
+     "how_given": "Executive Documents note",
+     "coverage": "sometimes"
+    }
+   ],
+   "notes": "The Impoundment Control Act as codified. The source impoundment-control-act-1974 is the same act as enacted.",
+   "structure": "Seven pages of the United States Code, Title 2 (The Congress), printed pages 216 to 222, carrying chapter 17B, Impoundment Control: subchapter I (§ 681, Disclaimer), subchapter II (§§ 682 to 688: definitions, rescission, deferrals, transmission of messages, reports and suits by the Comptroller General, procedure in each House) and subchapter III (Line Item Veto, §§ 691 to 692, shown as omitted). The pages do not print the edition year of the Code on themselves (the brief gives it as the 2023 edition). The chapter is title X of Pub. L. 93-344 (July 12, 1974), the Impoundment Control Act of 1974, effective that date and amended in 1987 by Pub. L. 100-119. It binds the President, the Director of the Office of Management and Budget, department and agency heads and any officer or employee of the United States, and assigns duties to the Comptroller General. Section 681 disclaims any assertion or concession about the constitutional powers of Congress or the President; a note records that Pub. L. 100-119, § 206(c) reaffirmed sections 686 and 687."
   }
  ]
 }

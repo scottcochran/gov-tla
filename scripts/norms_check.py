@@ -19,12 +19,14 @@ import os
 import pathlib
 import re
 import sys
+import time
+import urllib.error
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "norms"
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15"
 
-SOURCE_CLASSES = ("catalog", "self-rule", "law")
+SOURCE_CLASSES = ("catalog", "self-rule", "regulation", "law")
 PINS = ("bytes", "snapshot", "identifier")
 BRANCHES = ("executive", "legislative", "judicial", "cross-branch", "elections")
 QUOTE_CHECKS = ("exact", "dehyphenated", "none")
@@ -39,10 +41,19 @@ def sha256(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def fetch(url):
+def fetch(url, waits=(20, 45, 90)):
+    """The bytes at url. The Internet Archive answers 429 to several requests in a row, so a 429 or 503 is waited
+    out and tried again, for the server's Retry-After if it names one under two minutes, else for each of waits."""
     req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=180) as r:
-        return r.read()
+    for wait in tuple(waits) + (None,):
+        try:
+            with urllib.request.urlopen(req, timeout=180) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if wait is None or e.code not in (429, 503):
+                raise
+            after = e.headers.get("Retry-After", "")
+            time.sleep(int(after) if after.isdigit() and int(after) <= 120 else wait)
 
 
 def pdf_pages(data):
@@ -68,16 +79,21 @@ def dehyphenate(s):
     return re.sub(r"(?<=[A-Za-z])[-­] (?=[a-z])", "", squash(s)).replace("­", "")
 
 
-def find_quote(quote, pages):
+def find_quote(quote, pages, page=None):
     """(check, page): how the quote was found in the pages, and the 1-based page it starts on; ("none", None) if
-    it was not. A quote on no single page is looked for across each page break."""
+    it was not. A quote on no single page is looked for across each page break. The words of a rule may be printed
+    more than once in a document, so the page an item records is tried first; without one, the first page wins."""
+    order = list(range(len(pages)))
+    if page is not None and 1 <= page <= len(pages):
+        order.remove(page - 1)
+        order.insert(0, page - 1)
     for check, f in (("exact", squash), ("dehyphenated", dehyphenate)):
         q = f(quote)
-        for i, p in enumerate(pages):
-            if q in f(p):
+        for i in order:
+            if q in f(pages[i]):
                 return check, i + 1
-        for i in range(len(pages) - 1):
-            if q in f(pages[i] + " " + pages[i + 1]):
+        for i in order:
+            if i + 1 < len(pages) and q in f(pages[i] + " " + pages[i + 1]):
                 return check, i + 1
     return "none", None
 
@@ -161,7 +177,7 @@ def refetch(sources, inventory):
                 continue
             pages = pdf_pages(data) if data[:5] == b"%PDF-" else [html_text(data)]
             for it in mine:
-                check, page = find_quote(it["quote"], pages)
+                check, page = find_quote(it["quote"], pages, it["locator"].get("pdf_page"))
                 if check != it["quote_check"]:
                     errs.append("%s: quote found as %r, recorded as %r" % (it["id"], check, it["quote_check"]))
                 elif it["locator"].get("pdf_page") not in (None, page):

@@ -5,6 +5,7 @@
   "agency-design-removal": "Removal protection: one layer, multimember heads",
   "agency-independence": "Insulated agencies and adjudicators",
   "appointments-advice-and-consent": "Timely, scrutinised nomination and confirmation",
+  "appropriations-purpose-time-amount": "Appropriations used only for the purpose, time and amount Congress set",
   "bounded-delegation": "Bounded delegation by Congress",
   "candidate-civility": "Civility among presidential candidates",
   "checks-and-balances": "Checks and balances, respect for independent institutions",
@@ -22,6 +23,8 @@
   "financial-disclosure": "Officials disclose their finances",
   "first-lady-role": "The first lady's traditional role",
   "foreign-affairs-and-war-powers": "Allocation of foreign-affairs and war powers",
+  "gao-authority": "Deference to GAO's appropriations decisions",
+  "gift-restrictions": "No gifts from interested sources or because of office",
   "house-gag-rule": "House gag rule on antislavery petitions (historical)",
   "institutional-forbearance": "Institutional forbearance",
   "judicial-confirmations-bipartisan": "Bipartisan safeguards in judicial confirmations",
@@ -37,16 +40,25 @@
   "mutual-toleration": "Mutual toleration",
   "never-admit-unconstitutionality": "Never admit to violating the Constitution",
   "no-acting-end-run": "No end run around the Senate through acting officials",
+  "no-bribery": "No official act in return for anything of value",
   "no-court-packing": "No court packing",
   "no-debt-ceiling-brinksmanship": "No brinksmanship over default",
   "no-election-eve-prosecution": "No indictments or public investigative steps before an election",
   "no-foreign-election-interference": "Not inviting foreign electoral interference",
   "no-impoundment": "No unilateral impoundment of appropriations",
   "no-jailing-opponents": "No threats to prosecute political opponents",
+  "no-misuse-of-office": "Office and nonpublic information not used for private gain",
   "no-nepotism": "No appointing relatives",
+  "no-official-action-for-political-support": "Official action not conditioned on contributions or party",
+  "no-official-resources-for-campaigns": "Official resources not used for campaigns",
   "no-partisan-electorate-shaping": "No shaping the electorate for partisan advantage",
+  "no-publicity-propaganda-lobbying": "No appropriated funds for publicity, propaganda or lobbying",
   "no-racist-rhetoric": "No racist rhetoric from the President",
+  "no-spending-without-appropriation": "No money spent except under an appropriation made by law",
+  "nondiscrimination-in-employment": "No discrimination in congressional employment",
+  "official-impartiality": "Executive officials act impartially and step aside when impartiality is in question",
   "oge-authority": "Deference to the Office of Government Ethics",
+  "outside-income-limits": "Limits on officials' outside earned income",
   "pardon-restraint": "Restraint and process in pardons",
   "partisanship-norms": "Party government and coalition norms",
   "passport-discretion": "Passport denial only on settled grounds",
@@ -58,6 +70,7 @@
   "prosecutorial-discretion-limits": "Limits on categorical prosecutorial discretion",
   "public-ethics-conflicts": "No financial conflicts of interest in office",
   "recess-appointments": "Recess appointments and pro forma sessions",
+  "revolving-door-limits": "Limits on moving between government and private interests",
   "rhetorical-presidency": "The President's public rhetoric",
   "scientific-integrity": "Government science and expertise free of political manipulation",
   "security-clearance": "Security clearances follow career standards",
@@ -3336,7 +3349,7 @@
    "proposal_id": null,
    "proposal": null,
    "editor_note": null,
-   "canonical": "congressional-ethics"
+   "canonical": "nondiscrimination-in-employment"
   },
   {
    "id": "renan-2018:17",
@@ -6483,6 +6496,3441 @@
    "proposal": null,
    "editor_note": "Not from this source: enacted after January 6, 2021.",
    "canonical": "electoral-count-ministerial"
+  },
+  {
+   "id": "cfr-5-2635:01",
+   "source": "cfr-5-2635",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 4,
+    "printed_page": "625",
+    "section": "5 C.F.R. 2635.101(a)"
+   },
+   "label": "Public service is a public trust",
+   "statement": "Each employee owes the Government and its citizens a duty to place loyalty to the Constitution, the laws and ethical principles above private gain.",
+   "quote": "Each employee has a responsibility to the United States Government and its citi- zens to place loyalty to the Constitu- tion, laws, and ethical principles above private gain.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "employees of executive agencies, including special Government employees and uniformed-service officers (not enlisted members)"
+   ],
+   "native_category": "Basic obligation of public service",
+   "function": null,
+   "enforcement": "Corrective or disciplinary action by the employing agency; the Director of the Office of Government Ethics may order corrective action or recommend discipline (2635.106)",
+   "mode_of_change": null,
+   "origin": "89 FR 43695, May 17, 2024 (part source: 57 FR 35042, Aug. 7, 1992)",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "5 U.S.C. 7301, 7351, 7353",
+    "5 U.S.C. ch. 131",
+    "E.O. 12674, as modified by E.O. 12731"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "public-ethics-conflicts"
+  },
+  {
+   "id": "cfr-5-2635:02",
+   "source": "cfr-5-2635",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 4,
+    "printed_page": "625",
+    "section": "5 C.F.R. 2635.101(b)(2)"
+   },
+   "label": "No conflicting financial interests (principle)",
+   "statement": "Employees shall not hold financial interests that conflict with the conscientious performance of duty.",
+   "quote": "(2) Employees shall not hold finan- cial interests that conflict with the conscientious performance of duty.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "employees of executive agencies, including special Government employees and uniformed-service officers (not enlisted members)"
+   ],
+   "native_category": "General principles",
+   "function": null,
+   "enforcement": "Corrective or disciplinary action by the employing agency; the Director of the Office of Government Ethics may order corrective action or recommend discipline (2635.106)",
+   "mode_of_change": null,
+   "origin": "89 FR 43695, May 17, 2024 (part source: 57 FR 35042, Aug. 7, 1992)",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "5 U.S.C. 7301, 7351, 7353",
+    "5 U.S.C. ch. 131",
+    "E.O. 12674, as modified by E.O. 12731"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "public-ethics-conflicts"
+  },
+  {
+   "id": "cfr-5-2635:03",
+   "source": "cfr-5-2635",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 4,
+    "printed_page": "625",
+    "section": "5 C.F.R. 2635.101(b)(7)"
+   },
+   "label": "No public office for private gain (principle)",
+   "statement": "Employees shall not use public office for private gain.",
+   "quote": "(7) Employees shall not use public of- fice for private gain. (8) Employees shall act impartially",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "employees of executive agencies, including special Government employees and uniformed-service officers (not enlisted members)"
+   ],
+   "native_category": "General principles",
+   "function": null,
+   "enforcement": "Corrective or disciplinary action by the employing agency; the Director of the Office of Government Ethics may order corrective action or recommend discipline (2635.106)",
+   "mode_of_change": null,
+   "origin": "89 FR 43695, May 17, 2024 (part source: 57 FR 35042, Aug. 7, 1992)",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "5 U.S.C. 7301, 7351, 7353",
+    "5 U.S.C. ch. 131",
+    "E.O. 12674, as modified by E.O. 12731"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-misuse-of-office"
+  },
+  {
+   "id": "cfr-5-2635:04",
+   "source": "cfr-5-2635",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 4,
+    "printed_page": "625",
+    "section": "5 C.F.R. 2635.101(b)(8)"
+   },
+   "label": "Act impartially, no preferential treatment",
+   "statement": "Employees shall act impartially and not give preferential treatment to any private organization or individual.",
+   "quote": "Employees shall act impartially and not give preferential treatment to any private organization or individual.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "employees of executive agencies, including special Government employees and uniformed-service officers (not enlisted members)"
+   ],
+   "native_category": "General principles",
+   "function": null,
+   "enforcement": "Corrective or disciplinary action by the employing agency; the Director of the Office of Government Ethics may order corrective action or recommend discipline (2635.106)",
+   "mode_of_change": null,
+   "origin": "89 FR 43695, May 17, 2024 (part source: 57 FR 35042, Aug. 7, 1992)",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "5 U.S.C. 7301, 7351, 7353",
+    "5 U.S.C. ch. 131",
+    "E.O. 12674, as modified by E.O. 12731"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "official-impartiality"
+  },
+  {
+   "id": "cfr-5-2635:05",
+   "source": "cfr-5-2635",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 4,
+    "printed_page": "625",
+    "section": "5 C.F.R. 2635.101(b)(14)"
+   },
+   "label": "Avoid appearance of violating law or standards",
+   "statement": "Employees shall endeavor to avoid actions creating the appearance that they are violating the law or the ethical standards, judged from the perspective of a reasonable person who knows the relevant facts.",
+   "quote": "Employees shall endeavor to avoid any actions creating the appear- ance that they are violating the law or the ethical standards set forth in this part.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "employees of executive agencies, including special Government employees and uniformed-service officers (not enlisted members)"
+   ],
+   "native_category": "General principles",
+   "function": null,
+   "enforcement": "Corrective or disciplinary action by the employing agency; the Director of the Office of Government Ethics may order corrective action or recommend discipline (2635.106)",
+   "mode_of_change": null,
+   "origin": "89 FR 43695, May 17, 2024 (part source: 57 FR 35042, Aug. 7, 1992)",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "5 U.S.C. 7301, 7351, 7353",
+    "5 U.S.C. ch. 131",
+    "E.O. 12674, as modified by E.O. 12731"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "public-ethics-conflicts"
+  },
+  {
+   "id": "cfr-5-2635:06",
+   "source": "cfr-5-2635",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 5,
+    "printed_page": "626",
+    "section": "5 C.F.R. 2635.102(h)"
+   },
+   "label": "President and Vice President mostly outside part",
+   "statement": "The definition of \"employee\" excludes the President and Vice President for all purposes other than subparts B and C (the gift rules).",
+   "quote": "For purposes other than subparts B and C of this part, it does not include the President or Vice President.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "the President",
+    "the Vice President"
+   ],
+   "native_category": "Definitions",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "89 FR 43695, May 17, 2024 (part source: 57 FR 35042, Aug. 7, 1992)",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "5 U.S.C. 7301, 7351, 7353",
+    "5 U.S.C. ch. 131",
+    "E.O. 12674, as modified by E.O. 12731"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "public-ethics-conflicts"
+  },
+  {
+   "id": "cfr-5-2635:07",
+   "source": "cfr-5-2635",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 7,
+    "printed_page": "628",
+    "section": "5 C.F.R. 2635.106(b)"
+   },
+   "label": "OGE Director may order corrective action",
+   "statement": "The employing agency is responsible for initiating discipline or corrective action, but the Director of the Office of Government Ethics may order corrective action or recommend disciplinary action under part 2638.",
+   "quote": "tion may be ordered or disciplinary ac- tion recommended by the Director of the Office of Government Ethics under the procedures at part 2638 of this chapter.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "employing agencies",
+    "the Director of the Office of Government Ethics"
+   ],
+   "native_category": "Disciplinary and corrective action",
+   "function": null,
+   "enforcement": "Corrective or disciplinary action by the employing agency; the Director of the Office of Government Ethics may order corrective action or recommend discipline (2635.106)",
+   "mode_of_change": null,
+   "origin": "89 FR 43695, May 17, 2024 (part source: 57 FR 35042, Aug. 7, 1992)",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "5 C.F.R. part 2638"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "oge-authority"
+  },
+  {
+   "id": "cfr-5-2635:08",
+   "source": "cfr-5-2635",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 9,
+    "printed_page": "630",
+    "section": "5 C.F.R. 2635.202(b)"
+   },
+   "label": "No gifts from prohibited sources",
+   "statement": "Except as the subpart provides, an employee may not accept, directly or indirectly, a gift from a prohibited source or a gift given because of the employee's official position.",
+   "quote": "an em- ployee may not, directly or indirectly: (1) Accept a gift from a prohibited source; or (2) Accept a gift given because of the employee’s official position.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "employees of executive agencies, including special Government employees and uniformed-service officers (not enlisted members)"
+   ],
+   "native_category": "General prohibition on solicitation or acceptance of gifts",
+   "function": null,
+   "enforcement": "Corrective or disciplinary action by the employing agency; the Director of the Office of Government Ethics may order corrective action or recommend discipline (2635.106)",
+   "mode_of_change": null,
+   "origin": null,
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "18 U.S.C. 201(b)",
+    "18 U.S.C. 201(c)(1)(B)",
+    "5 U.S.C. 7301, 7351, 7353",
+    "5 U.S.C. ch. 131",
+    "E.O. 12674, as modified by E.O. 12731"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "gift-restrictions"
+  },
+  {
+   "id": "cfr-5-2635:09",
+   "source": "cfr-5-2635",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 20,
+    "printed_page": "641",
+    "section": "5 C.F.R. 2635.204(j)"
+   },
+   "label": "Gifts to the President or Vice President",
+   "statement": "The President or Vice President may accept any gift for themselves or a family member, provided acceptance does not violate 2635.205(a) or (b), the bribery and gratuity statute, or the Constitution.",
+   "quote": "may accept any gift on their own be- half or on behalf of any family mem- ber, provided that such acceptance does not violate § 2635.205(a) or (b), 18 U.S.C. 201(b) or 201(c)(3), or the Constitution",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "the President",
+    "the Vice President"
+   ],
+   "native_category": "Exceptions to the prohibition for acceptance of certain gifts",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": null,
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "5 C.F.R. 2635.205(a), (b)",
+    "18 U.S.C. 201(b), 201(c)(3)",
+    "the Constitution of the United States"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "gift-restrictions"
+  },
+  {
+   "id": "cfr-5-2635:10",
+   "source": "cfr-5-2635",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 23,
+    "printed_page": "644",
+    "section": "5 C.F.R. 2635.302(a)(1)"
+   },
+   "label": "No gifts to official superiors",
+   "statement": "Except as the subpart provides, employees may not give or contribute toward a gift for an official superior, and a superior may not knowingly accept one.",
+   "quote": "give a gift to or make a contribution toward a gift for an official superior, and an official superior may not knowingly accept such a gift",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "employees of executive agencies, including special Government employees and uniformed-service officers (not enlisted members)",
+    "the President and Vice President (subpart C applies to them under 2635.102(h))"
+   ],
+   "native_category": "General standards",
+   "function": null,
+   "enforcement": "Corrective or disciplinary action by the employing agency; the Director of the Office of Government Ethics may order corrective action or recommend discipline (2635.106)",
+   "mode_of_change": null,
+   "origin": null,
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "5 U.S.C. 7301, 7351, 7353",
+    "5 U.S.C. ch. 131",
+    "E.O. 12674, as modified by E.O. 12731"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "gift-restrictions"
+  },
+  {
+   "id": "cfr-5-2635:11",
+   "source": "cfr-5-2635",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 26,
+    "printed_page": "647",
+    "section": "5 C.F.R. 2635.402(a)"
+   },
+   "label": "Disqualifying financial interests",
+   "statement": "An employee is barred by 18 U.S.C. 208(a) from participating personally and substantially in a particular matter in which the employee, or a person whose interests are imputed to the employee, has a financial interest that the matter will directly and predictably affect.",
+   "quote": "participating per- sonally and substantially in an official capacity in any particular matter in which, to the employee’s knowledge, the employee or any person whose in- terests are imputed to the employee under this statute has a financial in- terest",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "employees of executive agencies, including special Government employees and uniformed-service officers (not enlisted members)"
+   ],
+   "native_category": "Disqualifying financial interests",
+   "function": null,
+   "enforcement": "Criminal statute, 18 U.S.C. 208(a); Corrective or disciplinary action by the employing agency; the Director of the Office of Government Ethics may order corrective action or recommend discipline (2635.106)",
+   "mode_of_change": null,
+   "origin": null,
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "18 U.S.C. 208(a)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "public-ethics-conflicts"
+  },
+  {
+   "id": "cfr-5-2635:12",
+   "source": "cfr-5-2635",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 32,
+    "printed_page": "653",
+    "section": "5 C.F.R. 2635.502(a)"
+   },
+   "label": "Recusal where impartiality reasonably questioned",
+   "statement": "An employee should not participate in a particular matter involving specific parties likely to affect a household member's finances, or in which a person with a covered relationship is or represents a party, where a reasonable person would question the employee's impartiality, unless the agency designee authorizes it.",
+   "quote": "cause a reasonable person with knowl- edge of the relevant facts to question the employee’s impartiality in the matter, the employee should not par- ticipate in the matter",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "employees of executive agencies, including special Government employees and uniformed-service officers (not enlisted members)"
+   ],
+   "native_category": "Personal and business relationships",
+   "function": null,
+   "enforcement": "Corrective or disciplinary action by the employing agency; the Director of the Office of Government Ethics may order corrective action or recommend discipline (2635.106)",
+   "mode_of_change": null,
+   "origin": null,
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "5 U.S.C. 7301, 7351, 7353",
+    "5 U.S.C. ch. 131",
+    "E.O. 12674, as modified by E.O. 12731"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "official-impartiality"
+  },
+  {
+   "id": "cfr-5-2635:13",
+   "source": "cfr-5-2635",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 47,
+    "printed_page": "668",
+    "section": "5 C.F.R. 2635.702"
+   },
+   "label": "Use of public office for private gain",
+   "statement": "An employee may not use public office for their own private gain, to endorse any product, service or enterprise, or for the private gain of friends, relatives or persons with whom the employee is affiliated in a nongovernmental capacity.",
+   "quote": "An employee may not use their pub- lic office for their own private gain; for the endorsement of any product, serv- ice, or enterprise",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "employees of executive agencies, including special Government employees and uniformed-service officers (not enlisted members)"
+   ],
+   "native_category": "Use of public office for private gain",
+   "function": null,
+   "enforcement": "Corrective or disciplinary action by the employing agency; the Director of the Office of Government Ethics may order corrective action or recommend discipline (2635.106)",
+   "mode_of_change": null,
+   "origin": null,
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "5 U.S.C. 7301, 7351, 7353",
+    "5 U.S.C. ch. 131",
+    "E.O. 12674, as modified by E.O. 12731"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-misuse-of-office"
+  },
+  {
+   "id": "cfr-5-2635:14",
+   "source": "cfr-5-2635",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 49,
+    "printed_page": "670",
+    "section": "5 C.F.R. 2635.703(a)"
+   },
+   "label": "No trading on nonpublic information",
+   "statement": "Employees may not engage in financial transactions using nonpublic information, or allow its improper use to further their own or another's private interests.",
+   "quote": "Employees may not engage in financial transactions using nonpublic information, nor allow the improper use of nonpublic information to further their own private interests or those of another",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "employees of executive agencies, including special Government employees and uniformed-service officers (not enlisted members)"
+   ],
+   "native_category": "Use of nonpublic information",
+   "function": null,
+   "enforcement": "Corrective or disciplinary action by the employing agency; the Director of the Office of Government Ethics may order corrective action or recommend discipline (2635.106)",
+   "mode_of_change": null,
+   "origin": null,
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "5 U.S.C. 7301, 7351, 7353",
+    "5 U.S.C. ch. 131",
+    "E.O. 12674, as modified by E.O. 12731"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-misuse-of-office"
+  },
+  {
+   "id": "usc-18-ch11:01",
+   "source": "usc-18-ch11",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 2,
+    "printed_page": "52",
+    "section": "18 U.S.C. 201(b)(2)"
+   },
+   "label": "Bribery of public officials",
+   "statement": "A public official who corruptly demands, seeks or accepts anything of value in return for being influenced in the performance of an official act commits bribery.",
+   "quote": "being a public official or person selected to be a public official, directly or indirectly, corruptly demands, seeks, receives, accepts, or agrees to receive or accept anything of value personally or for any other person or entity",
+   "quote_check": "exact",
+   "branch": "cross-branch",
+   "actors": [
+    "public officials: Members of Congress, Delegates, Resident Commissioners, officers and employees or persons acting for the United States or any department, agency or branch, and jurors"
+   ],
+   "native_category": "Bribery of public officials and witnesses",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "Added Pub. L. 87-849, § 1(a), Oct. 23, 1962, 76 Stat. (later amended)",
+   "breaches": [],
+   "status": null,
+   "written_basis": [],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-bribery"
+  },
+  {
+   "id": "usc-18-ch11:02",
+   "source": "usc-18-ch11",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 10,
+    "printed_page": "60",
+    "section": "18 U.S.C. 202(c)"
+   },
+   "label": "President, Vice President, Congress, judges excluded",
+   "statement": "Unless a section provides otherwise, \"officer\" and \"employee\" in sections 203, 205, 207 through 209 and 218 do not include the President, the Vice President, a Member of Congress or a Federal judge.",
+   "quote": "the terms ‘‘officer’’ and ‘‘employee’’ in sections 203, 205, 207 through 209, and 218 of this title shall not include the President, the Vice President, a Member of Congress, or a Federal judge.",
+   "quote_check": "exact",
+   "branch": "cross-branch",
+   "actors": [
+    "the President",
+    "the Vice President",
+    "Members of Congress",
+    "Federal judges"
+   ],
+   "native_category": "Definitions",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "Added Pub. L. 87-849, § 1(a), Oct. 23, 1962, 76 Stat. (later amended)",
+   "breaches": [],
+   "status": null,
+   "written_basis": [],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "public-ethics-conflicts"
+  },
+  {
+   "id": "usc-18-ch11:03",
+   "source": "usc-18-ch11",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 11,
+    "printed_page": "61",
+    "section": "18 U.S.C. 203(a)(1)"
+   },
+   "label": "No pay for representation before Government",
+   "statement": "Members of Congress, federal officers, employees and judges may not seek or accept compensation for representational services in a particular matter in which the United States is a party or has a direct and substantial interest.",
+   "quote": "demands, seeks, receives, accepts, or agrees to receive or accept any compensation for any representational services, as agent or attorney or otherwise, rendered or to be ren- dered either personally or by another",
+   "quote_check": "exact",
+   "branch": "cross-branch",
+   "actors": [
+    "Members of Congress, Members Elect, Delegates and Resident Commissioners",
+    "officers and employees and Federal judges of the United States in the executive, legislative, or judicial branch"
+   ],
+   "native_category": "Compensation to Members of Congress, officers, and others in matters affecting the Government",
+   "function": null,
+   "enforcement": "18 U.S.C. 216: up to one year's imprisonment (five if willful) and/or fine; civil action by the Attorney General for a penalty of up to $50,000 per violation or the compensation received, whichever is greater",
+   "mode_of_change": null,
+   "origin": "Added Pub. L. 87-849, § 1(a), Oct. 23, 1962, 76 Stat. (later amended)",
+   "breaches": [],
+   "status": null,
+   "written_basis": [],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "public-ethics-conflicts"
+  },
+  {
+   "id": "usc-18-ch11:04",
+   "source": "usc-18-ch11",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 13,
+    "printed_page": "63",
+    "section": "18 U.S.C. 205(a)"
+   },
+   "label": "No acting as agent against United States",
+   "statement": "A federal officer or employee may not, outside official duties, act as agent or attorney in prosecuting a claim against the United States or for anyone before an agency or court in a covered matter in which the United States is a party or has a direct and substantial interest.",
+   "quote": "acts as agent or attorney for prosecuting any claim against the United States, or re- ceives any gratuity, or any share of or interest in any such claim, in consideration of assist- ance in the prosecution of such claim",
+   "quote_check": "exact",
+   "branch": "cross-branch",
+   "actors": [
+    "officers and employees of the United States in the executive, legislative, or judicial branch or in any agency of the United States"
+   ],
+   "native_category": "Activities of officers and employees in claims against and other matters affecting the Government",
+   "function": null,
+   "enforcement": "18 U.S.C. 216: up to one year's imprisonment (five if willful) and/or fine; civil action by the Attorney General for a penalty of up to $50,000 per violation or the compensation received, whichever is greater",
+   "mode_of_change": null,
+   "origin": "Added Pub. L. 87-849, § 1(a), Oct. 23, 1962, 76 Stat. (later amended)",
+   "breaches": [],
+   "status": null,
+   "written_basis": [],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "public-ethics-conflicts"
+  },
+  {
+   "id": "usc-18-ch11:05",
+   "source": "usc-18-ch11",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 15,
+    "printed_page": "65",
+    "section": "18 U.S.C. 207(a)(1)"
+   },
+   "label": "Permanent bar on switching sides",
+   "statement": "A former executive-branch officer or employee may never knowingly make a communication or appearance intended to influence the Government, on another's behalf, in a particular matter involving specific parties in which they participated personally and substantially.",
+   "quote": "knowingly makes, with the intent to influence, any communication to or appearance before any officer or employee of any department, agency, court, or court-mar- tial of the United States",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "former officers and employees (including special Government employees) of the executive branch, independent agencies, and the District of Columbia"
+   ],
+   "native_category": "Restrictions on former officers, employees, and elected officials of the executive and legislative branches",
+   "function": null,
+   "enforcement": "18 U.S.C. 216: up to one year's imprisonment (five if willful) and/or fine; civil action by the Attorney General for a penalty of up to $50,000 per violation or the compensation received, whichever is greater",
+   "mode_of_change": null,
+   "origin": "Added Pub. L. 87-849, § 1(a), Oct. 23, 1962, 76 Stat. (later amended)",
+   "breaches": [],
+   "status": null,
+   "written_basis": [],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "revolving-door-limits"
+  },
+  {
+   "id": "usc-18-ch11:06",
+   "source": "usc-18-ch11",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 17,
+    "printed_page": "67",
+    "section": "18 U.S.C. 207(d)(1)"
+   },
+   "label": "Two-year cooling-off for very senior officials",
+   "statement": "A former Vice President, and former officials paid at Executive Schedule level I (or level II in the Executive Office of the President) or holding certain title 3 appointments, may not for two years lobby their former agency or Executive Schedule appointees on any matter.",
+   "quote": "and who, within 2 years after the termination of that person’s service in that position, know- ingly makes, with the intent to influence, any communication to or appearance before any person described in paragraph (2)",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "a person who serves as Vice President",
+    "persons employed at a rate of pay payable for level I of the Executive Schedule, or in the Executive Office of the President at level II",
+    "persons appointed under 3 U.S.C. 105(a)(2)(A) or 106(a)(1)(A)"
+   ],
+   "native_category": "RESTRICTIONS ON VERY SENIOR PERSONNEL OF THE EXECUTIVE BRANCH AND INDEPENDENT AGENCIES",
+   "function": null,
+   "enforcement": "18 U.S.C. 216: up to one year's imprisonment (five if willful) and/or fine; civil action by the Attorney General for a penalty of up to $50,000 per violation or the compensation received, whichever is greater",
+   "mode_of_change": null,
+   "origin": "Added Pub. L. 87-849, § 1(a), Oct. 23, 1962, 76 Stat. (later amended)",
+   "breaches": [],
+   "status": null,
+   "written_basis": [],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "revolving-door-limits"
+  },
+  {
+   "id": "usc-18-ch11:07",
+   "source": "usc-18-ch11",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 27,
+    "printed_page": "77",
+    "section": "18 U.S.C. 208(a)"
+   },
+   "label": "No acts affecting personal financial interest",
+   "statement": "An executive-branch officer or employee may not participate personally and substantially in a particular matter in which he, his spouse, minor child, general partner, an organization he serves, or a prospective employer has a financial interest.",
+   "quote": "particular matter in which, to his knowledge, he, his spouse, minor child, general partner, or- ganization in which he is serving as officer, di- rector, trustee, general partner or employee",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "officers and employees of the executive branch, of any independent agency, and of the District of Columbia, including special Government employees",
+    "Federal Reserve bank directors, officers and employees"
+   ],
+   "native_category": "Acts affecting a personal financial interest",
+   "function": null,
+   "enforcement": "18 U.S.C. 216: up to one year's imprisonment (five if willful) and/or fine; civil action by the Attorney General for a penalty of up to $50,000 per violation or the compensation received, whichever is greater",
+   "mode_of_change": null,
+   "origin": "Added Pub. L. 87-849, § 1(a), Oct. 23, 1962, 76 Stat. (later amended)",
+   "breaches": [],
+   "status": null,
+   "written_basis": [],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "public-ethics-conflicts"
+  },
+  {
+   "id": "usc-18-ch11:08",
+   "source": "usc-18-ch11",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 29,
+    "printed_page": "79",
+    "section": "18 U.S.C. 209(a)"
+   },
+   "label": "Salary payable only by United States",
+   "statement": "An executive-branch officer or employee may not receive any salary, or contribution to or supplementation of salary, for government services from any source other than the United States (or a State, county or municipal treasury).",
+   "quote": "Whoever receives any salary, or any con- tribution to or supplementation of salary, as compensation for his services as an officer or employee of the executive branch of the United States Government",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "officers and employees of the executive branch, of any independent agency, and of the District of Columbia",
+    "any person or organization that pays the supplement"
+   ],
+   "native_category": "Salary of Government officials and employees payable only by United States",
+   "function": null,
+   "enforcement": "18 U.S.C. 216: up to one year's imprisonment (five if willful) and/or fine; civil action by the Attorney General for a penalty of up to $50,000 per violation or the compensation received, whichever is greater",
+   "mode_of_change": null,
+   "origin": "Added Pub. L. 87-849, § 1(a), Oct. 23, 1962, 76 Stat. (later amended)",
+   "breaches": [],
+   "status": null,
+   "written_basis": [],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "public-ethics-conflicts"
+  },
+  {
+   "id": "stock-act-2012:01",
+   "source": "stock-act-2012",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 2,
+    "printed_page": "126 STAT. 292",
+    "section": "Pub. L. 112-105, sec. 4(a)"
+   },
+   "label": "Congress not exempt from insider-trading law",
+   "statement": "Members and employees of Congress are not exempt from the insider-trading prohibitions of the securities laws, and owe a duty of trust and confidence regarding material nonpublic information gained in office.",
+   "quote": "Members of Congress and employees of Congress are not exempt from the insider trading prohibitions arising under the securities laws, including section 10(b) of the Securities Exchange Act of 1934",
+   "quote_check": "exact",
+   "branch": "legislative",
+   "actors": [
+    "Members of Congress",
+    "employees of Congress"
+   ],
+   "native_category": "PROHIBITION OF INSIDER TRADING",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "Pub. L. 112-105, Apr. 4, 2012, 126 Stat. 291 (S. 2038)",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "Securities Exchange Act of 1934, sec. 10(b) and Rule 10b-5",
+    "Securities Exchange Act of 1934, sec. 21A (15 U.S.C. 78u-1)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "congressional-ethics"
+  },
+  {
+   "id": "stock-act-2012:02",
+   "source": "stock-act-2012",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 3,
+    "printed_page": "126 STAT. 293",
+    "section": "Pub. L. 112-105, sec. 6(a), adding Ethics in Government Act sec. 103(l)"
+   },
+   "label": "Prompt reporting of securities transactions",
+   "statement": "The President, Vice President, senior executive officials, Members of Congress and congressional officers and employees who file financial disclosures must report covered transactions within 30 days of notice and no later than 45 days after the transaction.",
+   "quote": "Not later than 30 days after receiving notification of any transaction required to be reported under section 102(a)(5)(B), but in no case later than 45 days after such transaction",
+   "quote_check": "exact",
+   "branch": "cross-branch",
+   "actors": [
+    "the President",
+    "the Vice President",
+    "executive officers and employees above GS-15 and other listed filers",
+    "Members of Congress",
+    "officers and employees of the Congress"
+   ],
+   "native_category": "PROMPT REPORTING OF FINANCIAL TRANSACTIONS",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "Pub. L. 112-105, Apr. 4, 2012, 126 Stat. 291 (S. 2038)",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "Ethics in Government Act of 1978, secs. 101, 102(a)(5)(B), 103 (5 U.S.C. App.)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "financial-disclosure"
+  },
+  {
+   "id": "stock-act-2012:03",
+   "source": "stock-act-2012",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 5,
+    "printed_page": "126 STAT. 295",
+    "section": "Pub. L. 112-105, sec. 8(a)(1)"
+   },
+   "label": "Congressional disclosures published online",
+   "statement": "The Secretary and Sergeant at Arms of the Senate and the Clerk of the House must make financial disclosure forms of Members, candidates and employees of Congress available on official websites within 30 days of filing.",
+   "quote": "are made available to the public on the respective official websites of the Senate and the House of Representatives not later than 30 days after such forms are filed.",
+   "quote_check": "exact",
+   "branch": "legislative",
+   "actors": [
+    "the Secretary of the Senate and the Sergeant at Arms of the Senate",
+    "the Clerk of the House of Representatives",
+    "Members of Congress, candidates for Congress, and employees of Congress (as filers)"
+   ],
+   "native_category": "PUBLIC FILING AND DISCLOSURE OF FINANCIAL DISCLOSURE FORMS OF MEMBERS OF CONGRESS AND CONGRESSIONAL STAFF",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "Pub. L. 112-105, Apr. 4, 2012, 126 Stat. 291 (S. 2038)",
+   "breaches": [],
+   "status": "The section says this subsection expires when the electronic public disclosure system under subsection (b) is implemented",
+   "written_basis": [
+    "Ethics in Government Act of 1978, title I"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "financial-disclosure"
+  },
+  {
+   "id": "stock-act-2012:04",
+   "source": "stock-act-2012",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 7,
+    "printed_page": "126 STAT. 297",
+    "section": "Pub. L. 112-105, sec. 9(a)(1)"
+   },
+   "label": "Executive employees: no profit from nonpublic information",
+   "statement": "OGE must issue guidance making clear that no executive branch employee, defined in the Act to include the President and Vice President, may use nonpublic information from their position as a means of making a private profit.",
+   "quote": "no executive branch employee may use nonpublic informa- tion derived from such person’s position as an executive branch employee or gained from the performance of such person’s official responsibilities as a means for making a private profit.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "executive branch employees (sec. 2(3) includes the President and the Vice President)",
+    "the Office of Government Ethics"
+   ],
+   "native_category": "OTHER FEDERAL OFFICIALS",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "Pub. L. 112-105, Apr. 4, 2012, 126 Stat. 291 (S. 2038)",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "Standards of Ethical Conduct for executive branch employees",
+    "Federal ethics statutes and regulations"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-misuse-of-office"
+  },
+  {
+   "id": "stock-act-2012:05",
+   "source": "stock-act-2012",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 13,
+    "printed_page": "126 STAT. 303",
+    "section": "Pub. L. 112-105, sec. 17(a)"
+   },
+   "label": "Disclose future-employment negotiations within three days",
+   "statement": "A financial-disclosure filer may not negotiate or hold an agreement for future employment or compensation without filing a signed statement with the supervising ethics office within 3 business days, and must recuse where a conflict or its appearance arises.",
+   "quote": "directly negotiate or have any agreement of future employ- ment or compensation unless such individual, within 3 business days after the commencement of such negotiation or agreement of future employment or compensation, files with the individual’s supervising ethics office",
+   "quote_check": "exact",
+   "branch": "cross-branch",
+   "actors": [
+    "individuals required to file a financial disclosure report under section 101 of the Ethics in Government Act of 1978 (executive and judicial branches)"
+   ],
+   "native_category": "POST-EMPLOYMENT NEGOTIATION RESTRICTIONS",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "Pub. L. 112-105, Apr. 4, 2012, 126 Stat. 291 (S. 2038)",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "Ethics in Government Act of 1978, sec. 101 (5 U.S.C. App. 101)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "revolving-door-limits"
+  },
+  {
+   "id": "eo-ethics-pledges:01",
+   "source": "eo-ethics-pledges",
+   "locator": {
+    "file": "eo13490",
+    "pdf_page": 1,
+    "printed_page": "4673",
+    "section": "E.O. 13490, sec. 1, pledge para. 1"
+   },
+   "label": "Lobbyist gift ban (2009 pledge)",
+   "statement": "Every appointee pledges not to accept gifts from registered lobbyists or lobbying organizations while serving.",
+   "quote": "Lobbyist Gift Ban. I will not accept gifts from registered lobbyists or lobbying organizations for the duration of my service as an appointee.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "full-time, non-career Presidential or Vice-Presidential appointees, non-career Senior Executive Service appointees, and Schedule C and comparable appointees in executive agencies"
+   ],
+   "native_category": "Ethics Pledge",
+   "function": null,
+   "enforcement": "Solely enforceable by the United States by any legally available means, including debarment proceedings within an affected agency or civil judicial proceedings for declaratory, injunctive or monetary relief (sec. 5)",
+   "mode_of_change": null,
+   "origin": "Executive Order 13490 of January 21, 2009, 74 FR 4673",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "3 U.S.C. 301",
+    "5 U.S.C. 3301, 7301",
+    "5 C.F.R. 2635.203, 2635.204 (gift definition)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "gift-restrictions"
+  },
+  {
+   "id": "eo-ethics-pledges:02",
+   "source": "eo-ethics-pledges",
+   "locator": {
+    "file": "eo13490",
+    "pdf_page": 1,
+    "printed_page": "4673",
+    "section": "E.O. 13490, sec. 1, pledge para. 2"
+   },
+   "label": "Entering-government recusal, two years (2009)",
+   "statement": "Every appointee pledges not to participate for two years in any particular matter involving specific parties that is directly and substantially related to a former employer or former clients.",
+   "quote": "I will not for a period of 2 years from the date of my appointment participate in any particular matter involving specific parties that is directly and substan- tially related to my former employer or former clients",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "full-time, non-career Presidential or Vice-Presidential appointees, non-career Senior Executive Service appointees, and Schedule C and comparable appointees in executive agencies"
+   ],
+   "native_category": "Ethics Pledge",
+   "function": null,
+   "enforcement": "Solely enforceable by the United States by any legally available means, including debarment proceedings within an affected agency or civil judicial proceedings for declaratory, injunctive or monetary relief (sec. 5)",
+   "mode_of_change": null,
+   "origin": "Executive Order 13490 of January 21, 2009, 74 FR 4673",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "3 U.S.C. 301",
+    "5 U.S.C. 3301, 7301"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "revolving-door-limits"
+  },
+  {
+   "id": "eo-ethics-pledges:03",
+   "source": "eo-ethics-pledges",
+   "locator": {
+    "file": "eo13490",
+    "pdf_page": 1,
+    "printed_page": "4673",
+    "section": "E.O. 13490, sec. 1, pledge para. 5"
+   },
+   "label": "No lobbying for rest of Administration (2009)",
+   "statement": "Appointees pledge, on leaving government, not to lobby any covered executive branch official or non-career SES appointee for the remainder of the Administration.",
+   "quote": "upon leaving Government service, not to lobby any covered executive branch official or non-career Senior Executive Service appointee for the remainder of the Administration.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "full-time, non-career Presidential or Vice-Presidential appointees, non-career Senior Executive Service appointees, and Schedule C and comparable appointees in executive agencies"
+   ],
+   "native_category": "Ethics Pledge",
+   "function": null,
+   "enforcement": "Solely enforceable by the United States by any legally available means, including debarment proceedings within an affected agency or civil judicial proceedings for declaratory, injunctive or monetary relief (sec. 5)",
+   "mode_of_change": null,
+   "origin": "Executive Order 13490 of January 21, 2009, 74 FR 4673",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "3 U.S.C. 301",
+    "5 U.S.C. 3301, 7301",
+    "18 U.S.C. 207(c)",
+    "2 U.S.C. 1602"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "revolving-door-limits"
+  },
+  {
+   "id": "eo-ethics-pledges:04",
+   "source": "eo-ethics-pledges",
+   "locator": {
+    "file": "eo13770",
+    "pdf_page": 1,
+    "printed_page": "9333",
+    "section": "E.O. 13770, sec. 1, pledge para. 1"
+   },
+   "label": "Five-year agency lobbying ban (2017 pledge)",
+   "statement": "Every appointee pledges not to engage in lobbying activities with respect to their own agency for five years after leaving an appointee position.",
+   "quote": "I will not, within 5 years after the termination of my employment as an appointee in any executive agency in which I am appointed to serve, engage in lobbying activities with respect to that agency.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "full-time, non-career Presidential or Vice-Presidential appointees, non-career Senior Executive Service appointees, and Schedule C and comparable appointees in executive agencies"
+   ],
+   "native_category": "Ethics Pledge",
+   "function": null,
+   "enforcement": "Solely enforceable by the United States by any legally available means, including debarment proceedings within an affected agency or civil judicial proceedings for declaratory, injunctive or monetary relief (sec. 5)",
+   "mode_of_change": null,
+   "origin": "Executive Order 13770 of January 28, 2017, 82 FR 9333",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "3 U.S.C. 301",
+    "5 U.S.C. 3301, 7301"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "revolving-door-limits"
+  },
+  {
+   "id": "eo-ethics-pledges:05",
+   "source": "eo-ethics-pledges",
+   "locator": {
+    "file": "eo13770",
+    "pdf_page": 1,
+    "printed_page": "9333",
+    "section": "E.O. 13770, sec. 1, pledge para. 5"
+   },
+   "label": "Lobbyist gift ban (2017 pledge)",
+   "statement": "Every appointee pledges not to accept gifts from registered lobbyists or lobbying organizations while serving.",
+   "quote": "‘‘5. I will not accept gifts from registered lobbyists or lobbying organizations for the duration of my service as an appointee.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "full-time, non-career Presidential or Vice-Presidential appointees, non-career Senior Executive Service appointees, and Schedule C and comparable appointees in executive agencies"
+   ],
+   "native_category": "Ethics Pledge",
+   "function": null,
+   "enforcement": "Solely enforceable by the United States by any legally available means, including debarment proceedings within an affected agency or civil judicial proceedings for declaratory, injunctive or monetary relief (sec. 5)",
+   "mode_of_change": null,
+   "origin": "Executive Order 13770 of January 28, 2017, 82 FR 9333",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "3 U.S.C. 301",
+    "5 U.S.C. 3301, 7301"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "gift-restrictions"
+  },
+  {
+   "id": "eo-ethics-pledges:06",
+   "source": "eo-ethics-pledges",
+   "locator": {
+    "file": "eo13770",
+    "pdf_page": 1,
+    "printed_page": "9333",
+    "section": "E.O. 13770, sec. 1, pledge para. 6"
+   },
+   "label": "Entering-government recusal, two years (2017)",
+   "statement": "Every appointee pledges not to participate for two years in any particular matter involving specific parties that is directly and substantially related to a former employer or former clients.",
+   "quote": "‘‘6. I will not for a period of 2 years from the date of my appointment participate in any particular matter involving specific parties that is directly and substantially related to my former employer or former clients",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "full-time, non-career Presidential or Vice-Presidential appointees, non-career Senior Executive Service appointees, and Schedule C and comparable appointees in executive agencies"
+   ],
+   "native_category": "Ethics Pledge",
+   "function": null,
+   "enforcement": "Solely enforceable by the United States by any legally available means, including debarment proceedings within an affected agency or civil judicial proceedings for declaratory, injunctive or monetary relief (sec. 5)",
+   "mode_of_change": null,
+   "origin": "Executive Order 13770 of January 28, 2017, 82 FR 9333",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "3 U.S.C. 301",
+    "5 U.S.C. 3301, 7301"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "revolving-door-limits"
+  },
+  {
+   "id": "eo-ethics-pledges:07",
+   "source": "eo-ethics-pledges",
+   "locator": {
+    "file": "eo13989",
+    "pdf_page": 1,
+    "printed_page": "7029",
+    "section": "E.O. 13989, sec. 1, pledge preamble"
+   },
+   "label": "Law-enforcement independence commitment (2021 pledge)",
+   "statement": "In the pledge's preamble every appointee commits to conduct that upholds the independence of law enforcement and precludes improper interference with Justice Department investigative or prosecutorial decisions.",
+   "quote": "I commit to conduct that upholds the independence of law enforcement and precludes improper interference with investigative or prosecutorial decisions of the Department of Justice.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "full-time, non-career Presidential or Vice-Presidential appointees, non-career Senior Executive Service appointees, and Schedule C and comparable appointees in executive agencies"
+   ],
+   "native_category": "Ethics Pledge",
+   "function": null,
+   "enforcement": "Solely enforceable by the United States by any legally available means, including debarment proceedings within an affected agency or civil judicial proceedings for declaratory, injunctive or monetary relief (sec. 5)",
+   "mode_of_change": null,
+   "origin": "Executive Order 13989 of January 20, 2021, 86 FR 7029",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "3 U.S.C. 301",
+    "5 U.S.C. 3301, 7301"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "law-enforcement-independence"
+  },
+  {
+   "id": "eo-ethics-pledges:08",
+   "source": "eo-ethics-pledges",
+   "locator": {
+    "file": "eo13989",
+    "pdf_page": 1,
+    "printed_page": "7029",
+    "section": "E.O. 13989, sec. 1, pledge para. 1"
+   },
+   "label": "Lobbyist gift ban (2021 pledge)",
+   "statement": "Every appointee pledges not to accept gifts from registered lobbyists or lobbying organizations while serving.",
+   "quote": "Lobbyist Gift Ban. I will not accept gifts from registered lobbyists or lobbying organizations for the duration of my service as an appointee.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "full-time, non-career Presidential or Vice-Presidential appointees, non-career Senior Executive Service appointees, and Schedule C and comparable appointees in executive agencies"
+   ],
+   "native_category": "Ethics Pledge",
+   "function": null,
+   "enforcement": "Solely enforceable by the United States by any legally available means, including debarment proceedings within an affected agency or civil judicial proceedings for declaratory, injunctive or monetary relief (sec. 5)",
+   "mode_of_change": null,
+   "origin": "Executive Order 13989 of January 20, 2021, 86 FR 7029",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "3 U.S.C. 301",
+    "5 U.S.C. 3301, 7301",
+    "5 C.F.R. 2635.203, 2635.204 (gift definition)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "gift-restrictions"
+  },
+  {
+   "id": "eo-ethics-pledges:09",
+   "source": "eo-ethics-pledges",
+   "locator": {
+    "file": "eo13989",
+    "pdf_page": 1,
+    "printed_page": "7029",
+    "section": "E.O. 13989, sec. 1, pledge para. 2"
+   },
+   "label": "Entering-government recusal, two years (2021)",
+   "statement": "Every appointee pledges not to participate for two years in any particular matter involving specific parties that is directly and substantially related to a former employer or former clients.",
+   "quote": "Revolving Door Ban—All Appointees Entering Government. I will not for a period of 2 years from the date of my appointment participate in any particular matter involving specific parties",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "full-time, non-career Presidential or Vice-Presidential appointees, non-career Senior Executive Service appointees, and Schedule C and comparable appointees in executive agencies"
+   ],
+   "native_category": "Ethics Pledge",
+   "function": null,
+   "enforcement": "Solely enforceable by the United States by any legally available means, including debarment proceedings within an affected agency or civil judicial proceedings for declaratory, injunctive or monetary relief (sec. 5)",
+   "mode_of_change": null,
+   "origin": "Executive Order 13989 of January 20, 2021, 86 FR 7029",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "3 U.S.C. 301",
+    "5 U.S.C. 3301, 7301"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "revolving-door-limits"
+  },
+  {
+   "id": "eo-ethics-pledges:10",
+   "source": "eo-ethics-pledges",
+   "locator": {
+    "file": "eo14148",
+    "pdf_page": 1,
+    "printed_page": "8237",
+    "section": "E.O. 14148, sec. 2(e)"
+   },
+   "label": "Revocation of the 2021 ethics pledge order",
+   "statement": "Section 2 revokes a list of executive actions, among them Executive Order 13989 of January 20, 2021 (Ethics Commitments by Executive Branch Personnel).",
+   "quote": "(e) Executive Order 13989 of January 20, 2021 (Ethics Commitments by Executive Branch Personnel).",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "executive branch appointees formerly bound by the Executive Order 13989 pledge",
+    "heads of agencies (implementation, sec. 3)"
+   ],
+   "native_category": "Revocation of Orders and Actions",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "Executive Order 14148 of January 20, 2025, 90 FR 8237",
+   "breaches": [],
+   "status": "revokes Executive Order 13989",
+   "written_basis": [
+    "the Constitution and the laws of the United States of America"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "revolving-door-limits"
+  },
+  {
+   "id": "house-ethics-manual-2022:01",
+   "source": "house-ethics-manual-2022",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 26,
+    "printed_page": "12",
+    "section": "House Rule 23, clause 1"
+   },
+   "label": "Conduct reflecting creditably on the House",
+   "statement": "Every Member, officer and employee of the House must at all times conduct himself in a manner that reflects creditably on the House.",
+   "quote": "of the House shall conduct himself at all times in a manner that shall reflect creditably on the House. [House Rule 23, clause 1.]",
+   "quote_check": "exact",
+   "branch": "legislative",
+   "actors": [
+    "Member, Delegate, Resident Commissioner, officer, or employee of the House"
+   ],
+   "native_category": "Conduct Reflecting Creditably on the House",
+   "function": null,
+   "enforcement": "House Committee on Ethics (formerly Committee on Standards of Official Conduct); the House may punish by censure, reprimand, fine, or other sanction, or expel with the concurrence of two thirds",
+   "mode_of_change": null,
+   "origin": "Code of Official Conduct, recommended by the Select Committee on Standards of Official Conduct of the 90th Congress (H. Rep. 1176, 1968)",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "House Rule 23 (Code of Official Conduct)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "congressional-ethics"
+  },
+  {
+   "id": "house-ethics-manual-2022:02",
+   "source": "house-ethics-manual-2022",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 30,
+    "printed_page": "16",
+    "section": "House Rule 23, clause 2"
+   },
+   "label": "Spirit and letter of House rules",
+   "statement": "Members, officers and employees must adhere to the spirit as well as the letter of the Rules of the House and of its committees.",
+   "quote": "of the House shall adhere to the spirit and the letter of the Rules of the House and to the rules of duly constituted committees thereof. [House Rule 23, clause 2.]",
+   "quote_check": "exact",
+   "branch": "legislative",
+   "actors": [
+    "Member, Delegate, Resident Commissioner, officer, or employee of the House"
+   ],
+   "native_category": "The Spirit and the Letter of the Rules",
+   "function": null,
+   "enforcement": "House Committee on Ethics (formerly Committee on Standards of Official Conduct); the House may punish by censure, reprimand, fine, or other sanction, or expel with the concurrence of two thirds",
+   "mode_of_change": null,
+   "origin": "Recommended by the Select Committee on Standards of Official Conduct of the 90th Congress",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "House Rule 23 (Code of Official Conduct)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "adherence-to-rules"
+  },
+  {
+   "id": "house-ethics-manual-2022:03",
+   "source": "house-ethics-manual-2022",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 377,
+    "printed_page": "363",
+    "section": "Code of Ethics for Government Service, para. 5"
+   },
+   "label": "Code of Ethics: no special favors or benefits",
+   "statement": "Any person in Government service should never dispense special favors unfairly, nor accept favors or benefits that reasonable persons might construe as influencing the performance of governmental duties.",
+   "quote": "Never discriminate unfairly by the dispensing of special favors or privileges to anyone, whether for remuneration or not; and never accept for himself or his family, favors or benefits under circumstances which might be construed",
+   "quote_check": "exact",
+   "branch": "cross-branch",
+   "actors": [
+    "all Government employees, including officeholders"
+   ],
+   "native_category": "Code of Ethics for Government Service",
+   "function": null,
+   "enforcement": "House Committee on Ethics (formerly Committee on Standards of Official Conduct); the House may punish by censure, reprimand, fine, or other sanction, or expel with the concurrence of two thirds",
+   "mode_of_change": null,
+   "origin": "H. Con. Res. 175, 85th Cong., 72 Stat., Part 2, B12 (passed July 11, 1958)",
+   "breaches": [
+    {
+     "actor": "Representative Robert L.F. Sikes",
+     "year": "1976",
+     "what": "Reprimanded by the House on charges of using his official position for pecuniary gain and receiving benefits under circumstances that might be construed as influencing official duties (H. Rep. 94-1364)."
+    }
+   ],
+   "status": "Adopted as a concurrent resolution expressing the sense of Congress rather than as a statute; the Committee treats its precepts as continuing traditional standards to be observed by Members at all times, and formal charges may be brought for violating it.",
+   "written_basis": [
+    "H. Con. Res. 175, 85th Cong. (1958)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "public-ethics-conflicts"
+  },
+  {
+   "id": "house-ethics-manual-2022:04",
+   "source": "house-ethics-manual-2022",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 210,
+    "printed_page": "196",
+    "section": "House Rule 23, clause 3"
+   },
+   "label": "No compensation by improper influence of office",
+   "statement": "A Member, officer or employee may not receive compensation, or let it accrue to his beneficial interest, where its receipt would occur by virtue of influence improperly exerted from his position in Congress.",
+   "quote": "may not receive compensation and may not permit compensation to accrue to his beneficial interest from any source, the receipt of which would occur by virtue of influence improperly exerted from his position in Congress.",
+   "quote_check": "exact",
+   "branch": "legislative",
+   "actors": [
+    "Member, officer, or employee of the House"
+   ],
+   "native_category": "Prohibition Against Use of One’s Position With the House for Personal Gain",
+   "function": null,
+   "enforcement": "House Committee on Ethics (formerly Committee on Standards of Official Conduct); the House may punish by censure, reprimand, fine, or other sanction, or expel with the concurrence of two thirds",
+   "mode_of_change": null,
+   "origin": null,
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "House Rule 23, cl. 3",
+    "House Rule 23, cl. 2",
+    "Code of Ethics for Government Service, para. 5"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "public-ethics-conflicts"
+  },
+  {
+   "id": "house-ethics-manual-2022:05",
+   "source": "house-ethics-manual-2022",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 49,
+    "printed_page": "35",
+    "section": "House Rule 25, clause 5(a)(1)(A)(i)"
+   },
+   "label": "Gift Rule: no gifts absent an exception",
+   "statement": "A Member, officer or employee may not accept a gift unless it falls within an exception to the House Gift Rule.",
+   "quote": "The Gift Rule starts with the premise that you may not accept a gift unless it meets an exception to the Gift Rule.",
+   "quote_check": "exact",
+   "branch": "legislative",
+   "actors": [
+    "Members, officers, and employees of the House"
+   ],
+   "native_category": "General Gift Rule Provisions",
+   "function": null,
+   "enforcement": "House Committee on Ethics (formerly Committee on Standards of Official Conduct); the House may punish by censure, reprimand, fine, or other sanction, or expel with the concurrence of two thirds",
+   "mode_of_change": null,
+   "origin": null,
+   "breaches": [],
+   "status": "Gifts and Travel sections updated December 31, 2020, and September 19, 2022",
+   "written_basis": [
+    "House Rule 25, cl. 5",
+    "Foreign Gifts and Decorations Act",
+    "Mutual Education and Cultural Exchange Act",
+    "House Rule 23, cl. 4",
+    "Code of Ethics for Government Service, para. 5"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "gift-restrictions"
+  },
+  {
+   "id": "house-ethics-manual-2022:06",
+   "source": "house-ethics-manual-2022",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 61,
+    "printed_page": "47",
+    "section": "U.S. Const. art. I, sec. 9, cl. 8, as applied in ch. 2 (Gifts)"
+   },
+   "label": "Emoluments Clause: foreign gifts need consent",
+   "statement": "A federal official may not receive any present of any kind from a foreign government or its representatives without the consent of Congress.",
+   "quote": "The Emoluments Clause prohibits you, as a federal government official, from receiving “any present . . . of any kind whatever” from a foreign government or its representatives without the consent of Congress.",
+   "quote_check": "exact",
+   "branch": "legislative",
+   "actors": [
+    "Members, officers, and employees of the House, as federal government officials"
+   ],
+   "native_category": "Gifts from Foreign Governments and International Organizations",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "U.S. Constitution, Emoluments Clause",
+   "breaches": [],
+   "status": "Congress has consented to certain gifts, including travel, through FGDA and MECEA",
+   "written_basis": [
+    "Foreign Gifts and Decorations Act (FGDA)",
+    "Mutual Education and Cultural Exchange Act (MECEA)",
+    "House Rule 25"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "emoluments"
+  },
+  {
+   "id": "house-ethics-manual-2022:07",
+   "source": "house-ethics-manual-2022",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 251,
+    "printed_page": "237",
+    "section": "5 U.S.C. app. 4 sec. 501(a)(1); House Rule 25, clause 1(a)(1)"
+   },
+   "label": "Outside earned income cap",
+   "statement": "Members and senior staff are subject to an annual limit on outside earned income equal to 15 percent of the Executive Level II rate of pay.",
+   "quote": "are subject to an annual limitation on the amount of their outside earned income.82 The amount of the limit for any year is 15% of the rate of pay for Level II of the Executive Schedule",
+   "quote_check": "exact",
+   "branch": "legislative",
+   "actors": [
+    "House Members",
+    "officers and employees paid at the “senior staff” rate for more than 90 days in a calendar year"
+   ],
+   "native_category": "Amount of the Annual Limitation",
+   "function": null,
+   "enforcement": "Standards Committee",
+   "mode_of_change": null,
+   "origin": "House rule adopted originally on Mar. 2, 1977 (H. Res. 287, 95th Cong., 1st Sess.)",
+   "breaches": [],
+   "status": "Dollar figures in the chapter are stated for 2008; current thresholds are kept online",
+   "written_basis": [
+    "5 U.S.C. app. 4 § 501(a)(1)",
+    "House Rule 25, cl. 1(a)(1)",
+    "House Rule 25, cl. 4(d)(1)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "outside-income-limits"
+  },
+  {
+   "id": "house-ethics-manual-2022:08",
+   "source": "house-ethics-manual-2022",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 273,
+    "printed_page": "259",
+    "section": "Ethics in Government Act of 1978, Title I, 5 U.S.C. app. 4 secs. 101-111; ch. 6"
+   },
+   "label": "Annual public financial disclosure",
+   "statement": "Members, officers and certain employees must each year disclose their personal financial interests, including investments, income and liabilities.",
+   "quote": "certain employees must annually disclose personal financial interests, including investments, income, and liabilities.15 Financial disclosure provisions were enacted to monitor and to deter possible conflicts of interest due to outside financial holdings.",
+   "quote_check": "exact",
+   "branch": "legislative",
+   "actors": [
+    "Members",
+    "officers",
+    "certain employees",
+    "candidates"
+   ],
+   "native_category": "Policies Underlying Disclosure",
+   "function": null,
+   "enforcement": "Standards Committee; Attorney General may seek a civil penalty",
+   "mode_of_change": null,
+   "origin": "Title I of the Ethics in Government Act of 1978, as amended",
+   "breaches": [],
+   "status": "Financial Disclosure instructions are updated annually; salary figures in the chapter are for 2008",
+   "written_basis": [
+    "Title I of the Ethics in Government Act of 1978, as amended, 5 U.S.C. app. 4 §§ 101-111"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "financial-disclosure"
+  },
+  {
+   "id": "house-ethics-manual-2022:09",
+   "source": "house-ethics-manual-2022",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 288,
+    "printed_page": "274",
+    "section": "Ethics in Government Act (EIGA), incorporated by reference as a rule of the House; ch. 6"
+   },
+   "label": "Penalties for false or missing disclosure",
+   "statement": "The Attorney General may seek a civil penalty against anyone who knowingly and willfully falsifies or fails to file a required financial disclosure, in addition to Committee action and criminal liability for false statements.",
+   "quote": "EIGA authorizes the Attorney General of the United States to seek a civil penalty of up to $11,000 against an individual who knowingly and willfully falsifies or fails to file or to report any required information.60",
+   "quote_check": "exact",
+   "branch": "legislative",
+   "actors": [
+    "individuals required to file Financial Disclosure Statements"
+   ],
+   "native_category": "Failure To File or Filing False Disclosure Statements",
+   "function": null,
+   "enforcement": "Standards Committee; Attorney General (civil penalty up to $11,000); criminal fine up to $11,000, imprisonment up to five years, or both",
+   "mode_of_change": null,
+   "origin": "Ethics in Government Act of 1978",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "Ethics in Government Act (EIGA)",
+    "federal criminal law on false statements to the government"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "financial-disclosure"
+  },
+  {
+   "id": "house-ethics-manual-2022:10",
+   "source": "house-ethics-manual-2022",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 256,
+    "printed_page": "242",
+    "section": "House Rule 3, clause 1"
+   },
+   "label": "Voting where a direct personal interest exists",
+   "statement": "Every Member must vote on each question put unless he has a direct personal or pecuniary interest in the question.",
+   "quote": "Every Member . . . shall vote on each question put, unless he has a direct personal or pecuniary interest in the event of such question.",
+   "quote_check": "exact",
+   "branch": "legislative",
+   "actors": [
+    "Every Member"
+   ],
+   "native_category": "General Requirement That Members Vote on Questions Before the House",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": null,
+   "breaches": [],
+   "status": "House precedents hold the disqualifying interest must affect the Member directly and not as one of a class; no statute or rule requires divestiture",
+   "written_basis": [
+    "House Rule 3",
+    "5 Hinds’ Precedents § 5952",
+    "House Rules and Manual § 673"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "public-ethics-conflicts"
+  },
+  {
+   "id": "house-ethics-manual-2022:11",
+   "source": "house-ethics-manual-2022",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 147,
+    "printed_page": "133",
+    "section": "ch. 4; 31 U.S.C. 1301(a); Committee on House Administration regulations (Members’ Handbook, Committees’ Handbook)"
+   },
+   "label": "No official resources for campaign purposes",
+   "statement": "Official resources of the House must be used for official business and may not be used for campaign or political purposes.",
+   "quote": "official resources of the House must, as a general rule, be used for the performance of official business of the House, and hence those resources may not be used for campaign or political purposes.",
+   "quote_check": "exact",
+   "branch": "legislative",
+   "actors": [
+    "House Members and staff"
+   ],
+   "native_category": "General Prohibition Against Using Official Resources for Campaign or Political Purposes",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": null,
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "31 U.S.C. § 1301(a)",
+    "Members’ Handbook (Committee on House Administration)",
+    "Committees’ Handbook (Committee on House Administration)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-official-resources-for-campaigns"
+  },
+  {
+   "id": "house-ethics-manual-2022:12",
+   "source": "house-ethics-manual-2022",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 174,
+    "printed_page": "160",
+    "section": "ch. 4, Prohibition Against Linking Official Actions to Partisan or Political Considerations"
+   },
+   "label": "No official action tied to political support",
+   "statement": "Members and staff may not take or withhold official action because of a person's campaign contributions, support or partisan affiliation.",
+   "quote": "Members and staff are not to take or withhold any official action on the basis of the campaign contributions or support of the involved individuals, or their partisan affiliation.",
+   "quote_check": "exact",
+   "branch": "legislative",
+   "actors": [
+    "Members and staff"
+   ],
+   "native_category": "Prohibition Against Linking Official Actions to Partisan or Political Considerations",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": null,
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "Standards Committee Advisory Opinion No. 1 (1970)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-official-action-for-political-support"
+  },
+  {
+   "id": "house-ethics-manual-2022:13",
+   "source": "house-ethics-manual-2022",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 295,
+    "printed_page": "281",
+    "section": "5 U.S.C. 3110"
+   },
+   "label": "Anti-nepotism statute applied to Members",
+   "statement": "A Member of Congress may not appoint, promote, or recommend for appointment or promotion any relative to an agency or department over which the Member exercises authority or control.",
+   "quote": "generally prohibits a federal official, including a Member of Congress, from appointing, promoting, or recommending for appointment or promotion any “relative” of the official to any agency or department over which the official exercises authority or control.",
+   "quote_check": "exact",
+   "branch": "cross-branch",
+   "actors": [
+    "federal official, including a Member of Congress"
+   ],
+   "native_category": "Nepotism",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "5 U.S.C. § 3110",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "5 U.S.C. § 3110"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-nepotism"
+  },
+  {
+   "id": "house-ethics-manual-2022:14",
+   "source": "house-ethics-manual-2022",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 296,
+    "printed_page": "282",
+    "section": "House Rule 23, clause 8(c)(1)"
+   },
+   "label": "No spouse on a Member's payroll",
+   "statement": "A Member may not retain a spouse in a paid position, and a House employee may not accept compensation for work on a committee on which the spouse serves.",
+   "quote": "to prohibit a Member from retaining a spouse in a paid position, and to prohibit a House employee from accepting compensation for work on a committee on which the spouse serves as a member.16",
+   "quote_check": "exact",
+   "branch": "legislative",
+   "actors": [
+    "Member",
+    "House employee"
+   ],
+   "native_category": "Nepotism",
+   "function": null,
+   "enforcement": "House Committee on Ethics (formerly Committee on Standards of Official Conduct); the House may punish by censure, reprimand, fine, or other sanction, or expel with the concurrence of two thirds",
+   "mode_of_change": null,
+   "origin": "Amendment to the Code of Official Conduct by the 107th Congress",
+   "breaches": [],
+   "status": "Does not apply to a spouse whose pertinent employment predates the 107th Congress (House Rule 23, clause 8(c)(2))",
+   "written_basis": [
+    "House Rule 23, cl. 8(c)",
+    "5 U.S.C. § 3110"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-nepotism"
+  },
+  {
+   "id": "senate-ethics-manual-2003:01",
+   "source": "senate-ethics-manual-2003",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 326,
+    "printed_page": "314",
+    "section": "Senate Rule 35, para. 1(a)(1)"
+   },
+   "label": "Gifts: none except as the rule provides",
+   "statement": "No Member, officer, or employee of the Senate may knowingly accept a gift except as Rule 35 provides; a gift believed in good faith to be worth less than $50, and less than $100 a year from one source, may be accepted.",
+   "quote": "No Member, officer, or employee of the Senate shall knowingly accept a gift except as provided in this rule.",
+   "quote_check": "exact",
+   "branch": "legislative",
+   "actors": [
+    "Member, officer, or employee of the Senate"
+   ],
+   "native_category": "RULE XXXV GIFTS",
+   "function": null,
+   "enforcement": "Select Committee on Ethics, which under S. Res. 338 investigates violations of the Senate Code of Official Conduct and recommends discipline to the Senate",
+   "mode_of_change": null,
+   "origin": "S. Res. 158, July 28, 1995 and S. Res. 198, December 7, 1995; effective January 1, 1996",
+   "breaches": [],
+   "status": "Printed as amended in 1995; the chapter says the rule was most recently revised by S. Res. 158, effective January 1, 1996",
+   "written_basis": [
+    "S. Res. 158, 104th Congress"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "gift-restrictions"
+  },
+  {
+   "id": "senate-ethics-manual-2003:02",
+   "source": "senate-ethics-manual-2003",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 333,
+    "printed_page": "321",
+    "section": "Senate Rule 37, para. 1"
+   },
+   "label": "No compensation from improperly exerted influence",
+   "statement": "A Member, officer, or employee shall not receive, or let accrue to his benefit, compensation that comes by virtue of influence improperly exerted from his Senate position.",
+   "quote": "the receipt or accrual of which would occur by virtue of influence improperly exerted from his position as a Member, officer, or employee.",
+   "quote_check": "exact",
+   "branch": "legislative",
+   "actors": [
+    "Member, officer, or employee of the Senate"
+   ],
+   "native_category": "RULE XXXVII CONFLICT OF INTEREST",
+   "function": null,
+   "enforcement": "Select Committee on Ethics, which under S. Res. 338 investigates violations of the Senate Code of Official Conduct and recommends discipline to the Senate",
+   "mode_of_change": null,
+   "origin": "As amended by the Legislative Appropriations Act pursuant to S. Res. 192, 10/31/91; effective 8/14/91",
+   "breaches": [],
+   "status": null,
+   "written_basis": [],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "public-ethics-conflicts"
+  },
+  {
+   "id": "senate-ethics-manual-2003:03",
+   "source": "senate-ethics-manual-2003",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 333,
+    "printed_page": "321",
+    "section": "Senate Rule 37, para. 2"
+   },
+   "label": "No conflicting outside employment",
+   "statement": "No Member, officer, or employee may engage in outside business, professional activity or employment for compensation that is inconsistent or in conflict with the conscientious performance of official duties.",
+   "quote": "for compensation which is inconsistent or in conflict with the conscientious performance of official duties.",
+   "quote_check": "exact",
+   "branch": "legislative",
+   "actors": [
+    "Member, officer, or employee"
+   ],
+   "native_category": "RULE XXXVII CONFLICT OF INTEREST",
+   "function": null,
+   "enforcement": "Select Committee on Ethics, which under S. Res. 338 investigates violations of the Senate Code of Official Conduct and recommends discipline to the Senate",
+   "mode_of_change": null,
+   "origin": "As amended by the Legislative Appropriations Act pursuant to S. Res. 192, 10/31/91; effective 8/14/91",
+   "breaches": [],
+   "status": null,
+   "written_basis": [],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "public-ethics-conflicts"
+  },
+  {
+   "id": "senate-ethics-manual-2003:04",
+   "source": "senate-ethics-manual-2003",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 81,
+    "printed_page": "69",
+    "section": "Senate Rule 37, para. 4 (quoted in ch. 3, 'Legislative Action')"
+   },
+   "label": "No legislating for one's own pecuniary interest",
+   "statement": "No Member, officer, or employee may knowingly use his official position to introduce or advance legislation whose principal purpose is to further only his own, his immediate family's, or a limited class's pecuniary interest when he or they belong to that class.",
+   "quote": "knowingly use his official position to introduce or aid the progress or passage of legislation, a principal purpose of which is to further only his pecuniary interest, only the pecuniary interest of his immediate family",
+   "quote_check": "exact",
+   "branch": "legislative",
+   "actors": [
+    "Member, officer, or employee"
+   ],
+   "native_category": "Legislative Action",
+   "function": null,
+   "enforcement": "Select Committee on Ethics, which under S. Res. 338 investigates violations of the Senate Code of Official Conduct and recommends discipline to the Senate",
+   "mode_of_change": null,
+   "origin": "Senate Code of Official Conduct, 95th Congress; scope explained by the Nelson Committee, S. Rep. No. 95-49 at 41-42",
+   "breaches": [],
+   "status": "The manual stresses the narrow scope: both the 'principal purpose' and the 'limited class' tests must be met, and legislation with a broad, general impact is outside the paragraph",
+   "written_basis": [
+    "S. Rep. No. 95-49",
+    "Interpretative Ruling No. 171 (Sept. 14, 1978)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "public-ethics-conflicts"
+  },
+  {
+   "id": "senate-ethics-manual-2003:05",
+   "source": "senate-ethics-manual-2003",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 136,
+    "printed_page": "124",
+    "section": "ch. 5, Financial Disclosure, 'Background'"
+   },
+   "label": "No duty to abstain from voting; disclosure instead",
+   "statement": "Members need not divest assets on taking office, nor disqualify themselves from voting on issues that generally affect their personal financial interests; public financial disclosure is the mechanism for monitoring and deterring conflicts.",
+   "quote": "nor must Members disqualify themselves from voting on issues that gen- erally affect their personal financial interests. Instead, public financial disclosure provides the mechanism for monitoring and deterring conflicts.",
+   "quote_check": "exact",
+   "branch": "legislative",
+   "actors": [
+    "Members",
+    "employees (with the exception of certain committee staffers)"
+   ],
+   "native_category": "FINANCIAL DISCLOSURE — Background",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "Drafters of the original Senate Code of Official Conduct, 95th Congress",
+   "breaches": [],
+   "status": "Commentary, not a rule: the manual states the absence of a recusal or divestiture duty for Senators; ch. 3 adds that votes are understood to be 'predicated on their perceptions of the public interest and the public good, not on personal pecuniary interest'",
+   "written_basis": [
+    "Senate Rule 34",
+    "Senate Rule 37, para. 4",
+    "Senate Rule 37, para. 7 (committee staff divestiture)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "public-ethics-conflicts"
+  },
+  {
+   "id": "senate-ethics-manual-2003:06",
+   "source": "senate-ethics-manual-2003",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 332,
+    "printed_page": "320",
+    "section": "Senate Rule 36 (incorporating Ethics in Government Act sec. 501(a)(1))"
+   },
+   "label": "Outside earned income capped at 15 percent",
+   "statement": "A Member, or a noncareer officer or employee paid above GS-15, may not have outside earned income in a calendar year exceeding 15 percent of the annual rate of basic pay for level II of the Executive Schedule; honoraria are prohibited.",
+   "quote": "may not in any calendar year have outside earned income attributable to such calendar year which exceeds 15 percent of the annual rate of basic pay for level II of the Executive Schedule",
+   "quote_check": "exact",
+   "branch": "legislative",
+   "actors": [
+    "Member",
+    "officer or employee who is a noncareer officer or employee and who occupies a position classified above GS-15"
+   ],
+   "native_category": "RULE XXXVI OUTSIDE EARNED INCOME",
+   "function": null,
+   "enforcement": "Select Committee on Ethics, which under S. Res. 338 investigates violations of the Senate Code of Official Conduct and recommends discipline to the Senate",
+   "mode_of_change": null,
+   "origin": "Pursuant to S. Res. 192, 10/31/91 and P.L. 102-90; effective 8/14/91; as amended by P.L. 102-378",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "Ethics in Government Act of 1978, sec. 501 (5 U.S.C. App.)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "outside-income-limits"
+  },
+  {
+   "id": "senate-ethics-manual-2003:07",
+   "source": "senate-ethics-manual-2003",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 324,
+    "printed_page": "312",
+    "section": "Senate Rule 34, para. 1"
+   },
+   "label": "Public financial disclosure",
+   "statement": "Title I of the Ethics in Government Act of 1978, requiring public financial disclosure reports, is deemed a rule of the Senate as it pertains to Members, officers, and employees.",
+   "quote": "the provisions of title I of the Ethics in Government Act of 1978 (Public law 95–521) shall be deemed to be a rule of the Senate as it pertains to Members, officers, and employees of the Senate.",
+   "quote_check": "exact",
+   "branch": "legislative",
+   "actors": [
+    "Members, officers, and employees of the Senate"
+   ],
+   "native_category": "RULE XXXIV PUBLIC FINANCIAL DISCLOSURE",
+   "function": null,
+   "enforcement": "Select Committee on Ethics, which under S. Res. 338 investigates violations of the Senate Code of Official Conduct and recommends discipline to the Senate",
+   "mode_of_change": null,
+   "origin": "Amended pursuant to S. Res. 158, July 28, 1995 and S. Res. 198, December 7, 1995",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "Ethics in Government Act of 1978, title I (Public Law 95-521)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "financial-disclosure"
+  },
+  {
+   "id": "senate-ethics-manual-2003:08",
+   "source": "senate-ethics-manual-2003",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 334,
+    "printed_page": "322",
+    "section": "Senate Rule 37, para. 8"
+   },
+   "label": "One-year bar on lobbying after leaving office",
+   "statement": "A Member who on leaving office becomes a registered lobbyist, or is employed by one to influence legislation, shall not lobby Members, officers, or employees of the Senate for one year.",
+   "quote": "he shall not lobby Members, officers, or employees of the Senate for a period of one year after leaving office.",
+   "quote_check": "exact",
+   "branch": "legislative",
+   "actors": [
+    "Member, upon leaving office"
+   ],
+   "native_category": "RULE XXXVII CONFLICT OF INTEREST",
+   "function": null,
+   "enforcement": "Select Committee on Ethics, which under S. Res. 338 investigates violations of the Senate Code of Official Conduct and recommends discipline to the Senate",
+   "mode_of_change": null,
+   "origin": "As amended by the Legislative Appropriations Act pursuant to S. Res. 192, 10/31/91; effective 8/14/91",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "Federal Regulation of Lobbying Act of 1946",
+    "18 U.S.C. 207"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "revolving-door-limits"
+  },
+  {
+   "id": "senate-ethics-manual-2003:09",
+   "source": "senate-ethics-manual-2003",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 340,
+    "printed_page": "328",
+    "section": "Senate Rule 41, para. 1"
+   },
+   "label": "Staff may not handle campaign funds",
+   "statement": "No officer or employee of the Senate may receive, solicit, hold, or distribute funds in connection with a campaign for federal office, except up to three designated assistants per Senator.",
+   "quote": "No officer or employee of the Senate may receive, solicit, be a custodian of, or distribute any funds in connection with any campaign for the nomination for election, or the election, of any individual",
+   "quote_check": "exact",
+   "branch": "legislative",
+   "actors": [
+    "officer or employee of the Senate"
+   ],
+   "native_category": "RULE XLI POLITICAL FUND ACTIVITY; DEFINITIONS",
+   "function": null,
+   "enforcement": "Select Committee on Ethics, which under S. Res. 338 investigates violations of the Senate Code of Official Conduct and recommends discipline to the Senate",
+   "mode_of_change": null,
+   "origin": "Pursuant to S. Res. 192; effective date 10/31/91",
+   "breaches": [],
+   "status": null,
+   "written_basis": [],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-official-resources-for-campaigns"
+  },
+  {
+   "id": "senate-ethics-manual-2003:10",
+   "source": "senate-ethics-manual-2003",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 165,
+    "printed_page": "153",
+    "section": "ch. 6, 'Campaign Use of Official Resources'"
+   },
+   "label": "Official resources for official purposes only",
+   "statement": "Official resources may be used only for official purposes; it is inappropriate to use any official resources to conduct campaign or political activities.",
+   "quote": "Official resources may only be used for official purposes. This principle derives in large part from 31 U.S.C. § 1301(a), providing that official funds are to be used only for the purposes for which appropriated",
+   "quote_check": "exact",
+   "branch": "legislative",
+   "actors": [
+    "Senator",
+    "Senate staff"
+   ],
+   "native_category": "CAMPAIGN USE OF OFFICIAL RESOURCES",
+   "function": null,
+   "enforcement": "Select Committee on Ethics, which under S. Res. 338 investigates violations of the Senate Code of Official Conduct and recommends discipline to the Senate",
+   "mode_of_change": null,
+   "origin": "31 U.S.C. 1301(a) and statutory authorizations for allowances",
+   "breaches": [],
+   "status": "The manual says the Committee has long acknowledged some inadvertent and minimal overlap, which the Senator must keep de minimis",
+   "written_basis": [
+    "31 U.S.C. 1301(a)",
+    "Senate Rule 40",
+    "Senate Rule 41"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-official-resources-for-campaigns"
+  },
+  {
+   "id": "senate-ethics-manual-2003:11",
+   "source": "senate-ethics-manual-2003",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 342,
+    "printed_page": "330",
+    "section": "Senate Rule 42, para. 1"
+   },
+   "label": "No discrimination in Senate employment",
+   "statement": "No Member, officer, or employee of the Senate may refuse to hire, discharge, or otherwise discriminate against an individual in Senate employment on the basis of race, color, religion, sex, national origin, age, or state of physical handicap.",
+   "quote": "No Member, officer, or employee of the Senate shall, with respect to employment by the Senate or any office thereof-",
+   "quote_check": "exact",
+   "branch": "legislative",
+   "actors": [
+    "Member, officer, or employee of the Senate"
+   ],
+   "native_category": "RULE XLII EMPLOYMENT PRACTICES",
+   "function": null,
+   "enforcement": "Per the Code's note: Office of Senate Fair Employment Practices, with review by the Select Committee on Ethics if requested (P.L. 102-166); ch. 9 refers readers to the Office of Compliance under the Congressional Accountability Act",
+   "mode_of_change": null,
+   "origin": "As amended by the Americans With Disabilities Act pursuant to S. Res. 192, 10/31/91; effective date 7/26/90",
+   "breaches": [],
+   "status": "The Code's note says P.L. 102-166 moved investigation and adjudication of employment claims from the Select Committee to the Office of Senate Fair Employment Practices; ch. 9 discusses the later Congressional Accountability Act and its Office of Compliance",
+   "written_basis": [
+    "Americans with Disabilities Act of 1990, sec. 509",
+    "Congressional Accountability Act",
+    "P.L. 102-166, title II"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "nondiscrimination-in-employment"
+  },
+  {
+   "id": "senate-ethics-manual-2003:12",
+   "source": "senate-ethics-manual-2003",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 207,
+    "printed_page": "195",
+    "section": "ch. 9, 'Nepotism Statute' (5 U.S.C. 3110)"
+   },
+   "label": "Anti-nepotism statute applies to the Senate",
+   "statement": "Federal officials, including Members, officers, and employees of the Senate, may not appoint, employ, promote, or advance, or recommend for these, any relative in an agency or department over which they exercise authority or control.",
+   "quote": "provides a general prohibition against all Federal offi- cials, including Members, officers, and employees of the Senate, from appointing, employing, pro- moting, or advancing, or recommending for appointment, employment, promotion or advancement any ‘‘relative’’ of the official",
+   "quote_check": "exact",
+   "branch": "legislative",
+   "actors": [
+    "all Federal officials, including Members, officers, and employees of the Senate"
+   ],
+   "native_category": "NEPOTISM STATUTE",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "5 U.S.C. 3110",
+   "breaches": [],
+   "status": "The manual notes the Committee 'is without express authority over the anti-nepotism statute' but gives advice on it",
+   "written_basis": [
+    "5 U.S.C. 3110"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-nepotism"
+  },
+  {
+   "id": "senate-ethics-manual-2003:13",
+   "source": "senate-ethics-manual-2003",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 343,
+    "printed_page": "331",
+    "section": "Senate Rule 43, para. 3"
+   },
+   "label": "Constituent help not tied to contributions",
+   "statement": "A Member has the right to assist petitioners before executive and independent agencies, but the decision to assist may not be made on the basis of contributions or services to the Member's campaigns or to organizations in which the Member has an interest.",
+   "quote": "The decision to provide assistance to petitioners may not be made on the basis of con- tributions or services, or promises of contributions or services, to the Member’s political cam- paigns",
+   "quote_check": "exact",
+   "branch": "legislative",
+   "actors": [
+    "Member of the Senate",
+    "Senate employee"
+   ],
+   "native_category": "RULE XLIII CONSTITUENT SERVICE",
+   "function": null,
+   "enforcement": "Select Committee on Ethics, which under S. Res. 338 investigates violations of the Senate Code of Official Conduct and recommends discipline to the Senate",
+   "mode_of_change": null,
+   "origin": "Pursuant to S. Res. 273, 7/2/92; effective date 7/2/92; adopted after the Committee's investigation in the Keating matter",
+   "breaches": [
+    {
+     "actor": "Senator Alan Cranston",
+     "year": "1991",
+     "what": "Committee concluded he engaged in an impermissible pattern of conduct in which fund raising and official activities were substantially linked, contacting the Federal Home Loan Bank Board for Lincoln Savings and Loan while soliciting contributions from Mr. Keating; found before Rule 43 existed and under the improper-conduct standard, not this rule"
+    }
+   ],
+   "status": null,
+   "written_basis": [
+    "S. Res. 273 (1992)",
+    "Committee's 1991 Keating Report"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-official-action-for-political-support"
+  },
+  {
+   "id": "senate-ethics-manual-2003:14",
+   "source": "senate-ethics-manual-2003",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 30,
+    "printed_page": "18",
+    "section": "ch. 1 (summary of standards); Appendix E; S. Res. 338, sec. 2(a)(1)"
+   },
+   "label": "Improper conduct reflecting upon the Senate",
+   "statement": "Beyond the written rules and statutes, a body of unwritten but well-established norms of Senate behavior exists, violation of which may be deemed 'improper conduct reflecting upon the Senate' and disciplined even where no law or rule was violated.",
+   "quote": "Complementing these written standards (i.e. rules and statutes) is a body of unwritten but well-established norms of Senate behavior, violation of which may be deemed ‘‘improper conduct reflecting upon the Senate.’’",
+   "quote_check": "exact",
+   "branch": "legislative",
+   "actors": [
+    "Members of the Senate",
+    "officers or employees of the Senate"
+   ],
+   "native_category": "IMPROPER CONDUCT REFLECTING UPON THE SENATE",
+   "function": null,
+   "enforcement": "Select Committee on Ethics, which under S. Res. 338 investigates violations of the Senate Code of Official Conduct and recommends discipline to the Senate",
+   "mode_of_change": null,
+   "origin": "S. Res. 338, 88th Congress (1964), as amended",
+   "breaches": [
+    {
+     "actor": "Senator William Blount",
+     "year": "1797",
+     "what": "Expelled for inciting Native Americans against the government, despite having committed no crime"
+    },
+    {
+     "actor": "Senator Thomas Pickering",
+     "year": "1811",
+     "what": "Censured for reading a confidential communication on the Senate floor, though no written rule prohibited it"
+    },
+    {
+     "actor": "Senator James Patterson",
+     "year": "1873",
+     "what": "Committee recommended expulsion for accepting stock at a reduced price knowing the offeror intended to influence him and giving a false account; Senate did not act before his term ended"
+    },
+    {
+     "actor": "Senator Hiram Bingham",
+     "year": "1929",
+     "what": "Condemned for placing a trade association employee with a direct interest in pending tariff legislation on the Senate payroll"
+    },
+    {
+     "actor": "Senator Joseph McCarthy",
+     "year": "1954",
+     "what": "Condemned for lack of cooperation with and abuse of two Senate committees that investigated his conduct"
+    },
+    {
+     "actor": "Senator Alan Cranston",
+     "year": "1991",
+     "what": "Committee found an impermissible pattern linking fund raising and official activities that 'violated established norms of behavior in the Senate', though no law or Senate rule was violated"
+    }
+   ],
+   "status": "The manual itself calls this an unwritten standard: the preface says 'Unwritten norms of behavior, reflected in the established customs of the Senate, are an important source of behavioral standards', and Appendix E quotes Senator Stennis that the Code was 'not to replace that great body of unwritten but generally accepted standards'. The only written hook is the jurisdictional phrase in S. Res. 338",
+   "written_basis": [
+    "S. Res. 338, 88th Congress, sec. 2(a)(1)",
+    "S. Res. 266 (1968), Preamble",
+    "Code of Ethics for Government Service, H. Con. Res. 175, 85th Congress (1958)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "congressional-ethics"
+  },
+  {
+   "id": "gao-red-book-4e:01",
+   "source": "gao-red-book-4e",
+   "locator": {
+    "file": "ch1",
+    "pdf_page": 9,
+    "printed_page": "1-5",
+    "section": "ch. 1, sec. A (U.S. Const. art. I, § 9, cl. 7)"
+   },
+   "label": "Appropriations Clause: Congress holds the purse",
+   "statement": "The Constitution vests the power of the purse in Congress by providing that no money may be drawn from the Treasury except under an appropriation made by law.",
+   "quote": "The framers vested Congress with the power of the purse by providing in the Constitution that “no Money shall be drawn from the Treasury, but in Consequence of Appropriations made by Law.”",
+   "quote_check": "exact",
+   "branch": "cross-branch",
+   "actors": [
+    "every agency, every officer, every employee of the federal government"
+   ],
+   "native_category": "A. Congress and the Constitutional Power of the Purse",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "U.S. Const., art. I, § 9, cl. 7",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "U.S. Const. art. I, § 9, cl. 7",
+    "Cincinnati Soap Co. v. United States, 301 U.S. 308 (1937)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-spending-without-appropriation"
+  },
+  {
+   "id": "gao-red-book-4e:02",
+   "source": "gao-red-book-4e",
+   "locator": {
+    "file": "ch1",
+    "pdf_page": 9,
+    "printed_page": "1-5",
+    "section": "ch. 1, sec. A (quoting United States v. MacCollom, 426 U.S. 317, 321 (1976))"
+   },
+   "label": "Spending proper only when Congress authorizes",
+   "statement": "Public funds may be spent only when Congress has authorized the expenditure; the absence of a prohibition is not authority to spend.",
+   "quote": "“The established rule is that the expenditure of public funds is proper only when authorized by Congress, not that public funds may be expended unless prohibited by Congress.”",
+   "quote_check": "exact",
+   "branch": "cross-branch",
+   "actors": [
+    "every agency, every officer, every employee of the federal government"
+   ],
+   "native_category": "A. Congress and the Constitutional Power of the Purse",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "United States v. MacCollom, 426 U.S. 317, 321 (1976)",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "U.S. Const. art. I, § 9, cl. 7",
+    "United States v. MacCollom, 426 U.S. 317 (1976)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-spending-without-appropriation"
+  },
+  {
+   "id": "gao-red-book-4e:03",
+   "source": "gao-red-book-4e",
+   "locator": {
+    "file": "ch1",
+    "pdf_page": 10,
+    "printed_page": "1-6",
+    "section": "ch. 1, sec. A"
+   },
+   "label": "Power of the purse as a check",
+   "statement": "Congress's power of the purse is a key element of the constitutional system of checks and balances on the other branches.",
+   "quote": "the congressional power of the purse is a key element of the constitutional framework of checks and balances.",
+   "quote_check": "exact",
+   "branch": "cross-branch",
+   "actors": [
+    "Congress",
+    "federal agencies"
+   ],
+   "native_category": "A. Congress and the Constitutional Power of the Purse",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "The Federalist No. 58 (James Madison)",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "The Federalist No. 58",
+    "U.S. Const. art. I, § 9, cl. 7"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "checks-and-balances"
+  },
+  {
+   "id": "gao-red-book-4e:04",
+   "source": "gao-red-book-4e",
+   "locator": {
+    "file": "ch1",
+    "pdf_page": 12,
+    "printed_page": "1-8",
+    "section": "ch. 1, sec. A (31 U.S.C. § 1341)"
+   },
+   "label": "Antideficiency Act stated as a key statute",
+   "statement": "Agencies may not spend, or commit themselves to spend, before an appropriation is made or beyond the amount appropriated.",
+   "quote": "Agencies may not spend, or commit themselves to spend, in advance of or in excess of appropriations.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "Agencies"
+   ],
+   "native_category": "A. Congress and the Constitutional Power of the Purse",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "31 U.S.C. § 1341 (the Antideficiency Act)",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "31 U.S.C. § 1341"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-spending-without-appropriation"
+  },
+  {
+   "id": "gao-red-book-4e:05",
+   "source": "gao-red-book-4e",
+   "locator": {
+    "file": "ch1",
+    "pdf_page": 27,
+    "printed_page": "1-23",
+    "section": "ch. 1, sec. C"
+   },
+   "label": "Purpose, time and amount limits",
+   "statement": "Agencies may spend appropriated amounts only within the conditions Congress attached to the appropriation, which are of three kinds: purpose, time and amount.",
+   "quote": "federal agencies may spend appropriated amounts only in accordance with the conditions that Congress has placed upon the appropriation. These conditions may be classified in three ways: purpose, time, and amount.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "federal agencies"
+   ],
+   "native_category": "C. An Analytical Framework",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": null,
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "31 U.S.C. § 1301(a)",
+    "31 U.S.C. § 1502(a)",
+    "31 U.S.C. § 1341"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "appropriations-purpose-time-amount"
+  },
+  {
+   "id": "gao-red-book-4e:06",
+   "source": "gao-red-book-4e",
+   "locator": {
+    "file": "ch1",
+    "pdf_page": 17,
+    "printed_page": "1-13",
+    "section": "ch. 1, sec. B.2 (31 U.S.C. § 3526(d))"
+   },
+   "label": "GAO account decisions bind the executive branch",
+   "statement": "A Comptroller General decision regarding an account of the government is binding on the executive branch, though not on a private party.",
+   "quote": "A decision regarding an account of the government is binding on the executive branch.",
+   "quote_check": "exact",
+   "branch": "cross-branch",
+   "actors": [
+    "the executive branch"
+   ],
+   "native_category": "2. GAO’s Authority to Settle Accounts and Issue Decisions",
+   "function": null,
+   "enforcement": "None by GAO: the text says the Comptroller General has no power to enforce decisions",
+   "mode_of_change": null,
+   "origin": "Budget and Accounting Act, 1921; 31 U.S.C. § 3526(d)",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "31 U.S.C. § 3526(d)",
+    "31 U.S.C. § 3529",
+    "United States ex rel. Skinner & Eddy Corp. v. McCarl, 275 U.S. 1 (1927)",
+    "St. Louis, Brownsville & Mexico Railway Co. v. United States, 268 U.S. 169 (1925)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "gao-authority"
+  },
+  {
+   "id": "gao-red-book-4e:07",
+   "source": "gao-red-book-4e",
+   "locator": {
+    "file": "ch1",
+    "pdf_page": 17,
+    "printed_page": "1-13",
+    "section": "ch. 1, sec. B.2"
+   },
+   "label": "GAO cannot enforce; Congress is the recourse",
+   "statement": "The Comptroller General cannot enforce his decisions; officials who act contrary to them answer to the congressional appropriations and oversight committees.",
+   "quote": "The Comptroller General has no power to enforce decisions. Ultimately, agency officials who act contrary to Comptroller General decisions may have to respond to congressional appropriations and program oversight committees.",
+   "quote_check": "exact",
+   "branch": "cross-branch",
+   "actors": [
+    "agency officials"
+   ],
+   "native_category": "2. GAO’s Authority to Settle Accounts and Issue Decisions",
+   "function": null,
+   "enforcement": "congressional appropriations and program oversight committees",
+   "mode_of_change": null,
+   "origin": null,
+   "breaches": [],
+   "status": null,
+   "written_basis": [],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "gao-authority"
+  },
+  {
+   "id": "gao-red-book-4e:08",
+   "source": "gao-red-book-4e",
+   "locator": {
+    "file": "ch1",
+    "pdf_page": 5,
+    "printed_page": "1-1",
+    "section": "Preface"
+   },
+   "label": "Red Book is not itself legal authority",
+   "statement": "The Red Book describes existing authorities and is not an independent source of legal authority; it is a general guide and starting point, not a substitute for original legal research.",
+   "quote": "The purpose of Principles is to describe existing authorities; it should not be regarded as an independent source of legal authority.",
+   "quote_check": "exact",
+   "branch": "cross-branch",
+   "actors": [
+    "users of the publication"
+   ],
+   "native_category": "Preface",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "Preface dated March 2016",
+   "breaches": [],
+   "status": "Subject to changes in statute or federal and Comptroller General case law; fourth edition chapters revised annually",
+   "written_basis": [],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "gao-authority"
+  },
+  {
+   "id": "gao-red-book-4e:09",
+   "source": "gao-red-book-4e",
+   "locator": {
+    "file": "ch2",
+    "pdf_page": 6,
+    "printed_page": "2-3",
+    "section": "ch. 2, sec. A.2"
+   },
+   "label": "Appropriation must be made by law",
+   "statement": "Money may be withdrawn from the Treasury only where Congress has enacted an appropriation authorizing the payment; an appropriation is a law.",
+   "quote": "the Constitution permits the withdrawal of money from the Treasury only where Congress enacts an appropriation authorizing the payment.",
+   "quote_check": "exact",
+   "branch": "cross-branch",
+   "actors": [
+    "agencies"
+   ],
+   "native_category": "2. Appropriations: Authority to Draw Money from the Treasury",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "U.S. Const. art. I, § 9, cl. 7 (as discussed in Chapter 1)",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "U.S. Const. art. I, § 9, cl. 7"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-spending-without-appropriation"
+  },
+  {
+   "id": "gao-red-book-4e:10",
+   "source": "gao-red-book-4e",
+   "locator": {
+    "file": "ch2",
+    "pdf_page": 6,
+    "printed_page": "2-3",
+    "section": "ch. 2, sec. A.2"
+   },
+   "label": "Appropriations limited by purpose, time, amount",
+   "statement": "An appropriation is legal authority to incur obligations and make payments only for the purposes, within the time periods and up to the amounts the appropriation act specifies.",
+   "quote": "They represent legal authority granted by Congress to incur obligations and to make disbursements for the purposes, during the time periods, and up to the amount limitations specified in the appropriation acts.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "agencies"
+   ],
+   "native_category": "2. Appropriations: Authority to Draw Money from the Treasury",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": null,
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "United States ex rel. Becker v. Westinghouse Savannah River Co., 305 F.3d 284 (4th Cir. 2002)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "appropriations-purpose-time-amount"
+  },
+  {
+   "id": "gao-red-book-4e:11",
+   "source": "gao-red-book-4e",
+   "locator": {
+    "file": "ch2",
+    "pdf_page": 26,
+    "printed_page": "2-23",
+    "section": "ch. 2, sec. B.4.d (31 U.S.C. § 1301(d))"
+   },
+   "label": "Appropriation must be expressly stated",
+   "statement": "A law makes an appropriation only if it says so expressly; an appropriation cannot be inferred or made by implication.",
+   "quote": "Thus, the rule is that the making of an appropriation must be expressly stated. An appropriation cannot be inferred or made by implication.",
+   "quote_check": "exact",
+   "branch": "cross-branch",
+   "actors": [
+    "Congress",
+    "agencies"
+   ],
+   "native_category": "d. What Constitutes an Appropriation",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "31 U.S.C. § 1301(d), first enacted July 1, 1902 (32 Stat. 552, 560)",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "31 U.S.C. § 1301(d)",
+    "1 U.S.C. § 105",
+    "50 Comp. Gen. 863 (1971)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-spending-without-appropriation"
+  },
+  {
+   "id": "gao-red-book-4e:12",
+   "source": "gao-red-book-4e",
+   "locator": {
+    "file": "ch2",
+    "pdf_page": 41,
+    "printed_page": "2-38",
+    "section": "ch. 2, sec. B.7.a(1) (31 U.S.C. § 1532)"
+   },
+   "label": "No transfer between appropriations without law",
+   "statement": "An agency may move funds from one appropriation account to another only when a statute authorizes it; an unauthorized transfer also violates the purpose statute and may violate the Antideficiency Act.",
+   "quote": "“An amount available under law may be withdrawn from one appropriation account and credited to another or to a working fund only when authorized by law.”",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "Agencies"
+   ],
+   "native_category": "(1) Transfers are Prohibited without Statutory Authority",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "31 U.S.C. § 1532",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "31 U.S.C. § 1532",
+    "31 U.S.C. § 1301(a)",
+    "31 U.S.C. § 1341"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "appropriations-purpose-time-amount"
+  },
+  {
+   "id": "gao-red-book-4e:13",
+   "source": "gao-red-book-4e",
+   "locator": {
+    "file": "ch2",
+    "pdf_page": 50,
+    "printed_page": "2-47",
+    "section": "ch. 2, sec. B.8 (2 U.S.C. §§ 682(1), 683)"
+   },
+   "label": "Impoundment defined",
+   "statement": "Under the Impoundment Control Act an impoundment is any action or inaction by a federal officer or employee that delays or precludes the obligation or expenditure of budget authority Congress provided.",
+   "quote": "an impoundment is an action or inaction by an officer or employee of the United States that delays or precludes the obligation or expenditure of budget authority provided by Congress.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "an officer or employee of the United States"
+   ],
+   "native_category": "8. Impoundment: Precluding the Obligation or Expenditure of Budget Authority",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "Impoundment Control Act of 1974",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "2 U.S.C. §§ 682(1), 683"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-impoundment"
+  },
+  {
+   "id": "gao-red-book-4e:14",
+   "source": "gao-red-book-4e",
+   "locator": {
+    "file": "ch2",
+    "pdf_page": 50,
+    "printed_page": "2-47",
+    "section": "ch. 2, sec. B.8 (2 U.S.C. § 684)"
+   },
+   "label": "Deferrals must be reported to Congress",
+   "statement": "The President must send Congress a special message reporting any deferral of budget authority; deferrals are allowed only for contingencies, savings from changed requirements or efficiency, or as specifically provided by law.",
+   "quote": "The President is required to submit a special message to Congress reporting any deferral of budget authority.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "The President",
+    "an agency"
+   ],
+   "native_category": "8. Impoundment: Precluding the Obligation or Expenditure of Budget Authority",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "Impoundment Control Act of 1974",
+   "breaches": [],
+   "status": "Original one-House disapproval of deferrals held unconstitutional in City of New Haven v. United States, 809 F.2d 900 (D.C. Cir. 1987); statute amended by Pub. L. No. 100-119, § 206 (Sept. 29, 1987)",
+   "written_basis": [
+    "2 U.S.C. §§ 682(1), 684"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-impoundment"
+  },
+  {
+   "id": "gao-red-book-4e:15",
+   "source": "gao-red-book-4e",
+   "locator": {
+    "file": "ch2",
+    "pdf_page": 51,
+    "printed_page": "2-48",
+    "section": "ch. 2, sec. B.8, n.56 (2 U.S.C. § 684(b); 31 U.S.C. § 1512(c))"
+   },
+   "label": "Deferral authority mirrors Antideficiency Act reserves",
+   "statement": "Deferrals are authorized only where reserves could be established through apportionment under the Antideficiency Act; deferrals for policy reasons are not authorized.",
+   "quote": "In other words, deferrals are authorized only in those situations in which reserves are authorized under the Antideficiency Act.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "The President"
+   ],
+   "native_category": "8. Impoundment: Precluding the Obligation or Expenditure of Budget Authority",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": null,
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "2 U.S.C. § 684(b)",
+    "31 U.S.C. § 1512(c)",
+    "GAO/OGC-90-4 (Mar. 6, 1990)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-impoundment"
+  },
+  {
+   "id": "gao-red-book-4e:16",
+   "source": "gao-red-book-4e",
+   "locator": {
+    "file": "ch2",
+    "pdf_page": 51,
+    "printed_page": "2-48",
+    "section": "ch. 2, sec. B.8 (2 U.S.C. §§ 682(3), 683, 688)"
+   },
+   "label": "Rescission only through legislation",
+   "statement": "Budget authority can be cancelled only by legislation; the President may propose a rescission by special message and withhold the funds for 45 days of continuous session, after which they must be released unless Congress has approved it.",
+   "quote": "A rescission involves the cancellation of budget authority previously provided by Congress (before that authority would otherwise expire), and can be accomplished only through legislation.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "The President"
+   ],
+   "native_category": "8. Impoundment: Precluding the Obligation or Expenditure of Budget Authority",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "Impoundment Control Act of 1974",
+   "breaches": [],
+   "status": "Line Item Veto Act cancellation authority (2 U.S.C. §§ 691–692) held unconstitutional in Clinton v. City of New York, 524 U.S. 417 (1998)",
+   "written_basis": [
+    "2 U.S.C. §§ 682(3), 683, 688"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-impoundment"
+  },
+  {
+   "id": "gao-red-book-4e:17",
+   "source": "gao-red-book-4e",
+   "locator": {
+    "file": "ch2",
+    "pdf_page": 52,
+    "printed_page": "2-49",
+    "section": "ch. 2, sec. B.8 (2 U.S.C. §§ 685(b), 686)"
+   },
+   "label": "Comptroller General monitors impoundment reporting",
+   "statement": "The Comptroller General must review each special message and report to Congress, including on any reserve or deferral the executive branch failed to report or misclassified.",
+   "quote": "The Impoundment Control Act requires the Comptroller General to monitor the performance of the executive branch in reporting proposed impoundments to Congress.",
+   "quote_check": "exact",
+   "branch": "cross-branch",
+   "actors": [
+    "the Comptroller General",
+    "the executive branch"
+   ],
+   "native_category": "8. Impoundment: Precluding the Obligation or Expenditure of Budget Authority",
+   "function": null,
+   "enforcement": "Comptroller General report to Congress",
+   "mode_of_change": null,
+   "origin": "Impoundment Control Act of 1974",
+   "breaches": [
+    {
+     "actor": "General Services Administration",
+     "year": "1993",
+     "what": "unreported impoundment of General Services Administration funds (GAO/OGC-94-17)"
+    },
+    {
+     "actor": "Department of Defense",
+     "year": "1992",
+     "what": "unreported impoundment of V-22 Osprey funds (GAO/OGC-92-11)"
+    },
+    {
+     "actor": "executive agencies",
+     "year": "2006",
+     "what": "in 13 instances impounded funds the President had proposed for cancellation without reporting under the Act; released after GAO's inquiries (B-308011; B-307122.2)"
+    }
+   ],
+   "status": null,
+   "written_basis": [
+    "2 U.S.C. § 685(b)",
+    "2 U.S.C. § 686(a)",
+    "2 U.S.C. § 686(b)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-impoundment"
+  },
+  {
+   "id": "gao-red-book-4e:18",
+   "source": "gao-red-book-4e",
+   "locator": {
+    "file": "ch2",
+    "pdf_page": 53,
+    "printed_page": "2-50",
+    "section": "ch. 2, sec. B.8 (2 U.S.C. § 687)"
+   },
+   "label": "Comptroller General may sue to release funds",
+   "statement": "If the executive branch fails to make budget authority available as the Impoundment Control Act requires, the Comptroller General may sue in the D.C. federal district court to compel its release.",
+   "quote": "the Comptroller General is authorized to bring a civil action in the U.S. District Court for the District of Columbia to require that the budget authority be made available.",
+   "quote_check": "exact",
+   "branch": "cross-branch",
+   "actors": [
+    "the executive branch",
+    "the Comptroller General"
+   ],
+   "native_category": "8. Impoundment: Precluding the Obligation or Expenditure of Budget Authority",
+   "function": null,
+   "enforcement": "civil action by the Comptroller General in the U.S. District Court for the District of Columbia",
+   "mode_of_change": null,
+   "origin": "Impoundment Control Act of 1974",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "2 U.S.C. § 687"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-impoundment"
+  },
+  {
+   "id": "gao-red-book-4e:19",
+   "source": "gao-red-book-4e",
+   "locator": {
+    "file": "ch3",
+    "pdf_page": 9,
+    "printed_page": "3-9",
+    "section": "ch. 3, sec. A (31 U.S.C. § 1301(a))"
+   },
+   "label": "The purpose statute",
+   "statement": "Appropriations may be applied only to the objects for which they were made, unless another law provides otherwise.",
+   "quote": "“Appropriations shall be applied only to the objects for which the appropriations were made except as otherwise provided by law.”",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "all uses of appropriations across the federal government"
+   ],
+   "native_category": "A. The purpose statute: 31 U.S.C. § 1301(a)",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "Originally enacted in 1809 (ch. 28, § 1, 2 Stat. 535, Mar. 3, 1809)",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "31 U.S.C. § 1301(a)",
+    "U.S. Const. art. I, § 9, cl. 7"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "appropriations-purpose-time-amount"
+  },
+  {
+   "id": "gao-red-book-4e:20",
+   "source": "gao-red-book-4e",
+   "locator": {
+    "file": "ch3",
+    "pdf_page": 15,
+    "printed_page": "3-15",
+    "section": "ch. 3, sec. B (6 Comp. Gen. 619, 621 (1927))"
+   },
+   "label": "The necessary expense doctrine",
+   "statement": "An appropriation for a particular object implies authority for expenses necessary or incident to it, unless another appropriation provides for them more specifically or they are prohibited by law.",
+   "quote": "where an appropriation is made for a particular object, by implication it confers authority to incur expenses which are necessary or proper or incident to the proper execution of the object",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "agencies"
+   ],
+   "native_category": "B. The necessary expense rule and the three-step analysis",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "6 Comp. Gen. 619, 621 (1927)",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "31 U.S.C. § 1301(a)",
+    "6 Comp. Gen. 619 (1927)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "appropriations-purpose-time-amount"
+  },
+  {
+   "id": "gao-red-book-4e:21",
+   "source": "gao-red-book-4e",
+   "locator": {
+    "file": "ch3",
+    "pdf_page": 238,
+    "printed_page": "3-238",
+    "section": "ch. 3, sec. D.1.a(1)(a) (18 U.S.C. § 1913)"
+   },
+   "label": "Anti-Lobbying Act",
+   "statement": "Absent express authorization by Congress, appropriated money may not be used to pay for communications intended to influence a Member of Congress or other official on legislation, policy or appropriations, apart from requests through proper official channels.",
+   "quote": "“No part of the money appropriated by any enactment of Congress shall, in the absence of express authorization by Congress, be used directly or indirectly to pay for any personal service,",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "officers or employees of the United States or of its departments or agencies"
+   ],
+   "native_category": "(a) The Anti-Lobbying Act: 18 U.S.C. § 1913",
+   "function": null,
+   "enforcement": "Violations constitute violations of 31 U.S.C. § 1352(a)",
+   "mode_of_change": null,
+   "origin": "Originally enacted in 1919",
+   "breaches": [],
+   "status": "Amended in 2002 (Pub. L. No. 107-273, § 205(b)) to omit the criminal sanctions and expand the scope of the restriction",
+   "written_basis": [
+    "18 U.S.C. § 1913",
+    "31 U.S.C. § 1352"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-publicity-propaganda-lobbying"
+  },
+  {
+   "id": "gao-red-book-4e:22",
+   "source": "gao-red-book-4e",
+   "locator": {
+    "file": "ch3",
+    "pdf_page": 280,
+    "printed_page": "3-280",
+    "section": "ch. 3, sec. D.1.b (e.g., Pub. L. No. 114-113, div. E, title VII, § 718)"
+   },
+   "label": "Publicity or propaganda prohibition",
+   "statement": "No appropriation may be used, directly or through a contractor, for publicity or propaganda within the United States that Congress has not authorized; GAO reads this to bar self-aggrandizement, covert propaganda and purely partisan materials.",
+   "quote": "“No part of any appropriation contained in this or any other Act shall be used directly or indirectly, including by private contractor, for publicity or propaganda purposes within the United States not heretofore authorized by the Congress.”",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "agencies throughout the government"
+   ],
+   "native_category": "b. Publicity or propaganda",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "First enacted in the Labor-Federal Security appropriation for 1952 (Pub. L. No. 134, ch. 373, § 702, Aug. 31, 1951)",
+   "breaches": [
+    {
+     "actor": "Small Business Administration",
+     "year": "1986",
+     "what": "prepared \"suggested editorials\" for newspapers, misleading as to their origin, urging support of a proposal to merge SBA with Commerce (B-223098, B-223098.2)"
+    },
+    {
+     "actor": "Department of Health and Human Services",
+     "year": "2004",
+     "what": "produced and distributed prepackaged video news stories on the new Medicare drug benefit that did not identify the agency as the source (B-302710)"
+    }
+   ],
+   "status": "Not permanent law; appears in annual appropriations acts, in some form since 1951",
+   "written_basis": [
+    "Pub. L. No. 114-113, div. E, title VII, § 718, 129 Stat. 2242, 2477 (Dec. 18, 2015)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-publicity-propaganda-lobbying"
+  },
+  {
+   "id": "gao-red-book-4e:23",
+   "source": "gao-red-book-4e",
+   "locator": {
+    "file": "ch3",
+    "pdf_page": 294,
+    "printed_page": "3-294",
+    "section": "ch. 3, sec. D.1.b(3)"
+   },
+   "label": "No appropriated funds for partisan purposes",
+   "statement": "Funds appropriated to carry out a program are not available for political purposes; materials designed to aid a political party or candidate violate the publicity or propaganda prohibition.",
+   "quote": "It is axiomatic that funds appropriated to carry out a particular program would not be available for political purposes.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "agencies",
+    "cabinet officers"
+   ],
+   "native_category": "(3) Purely partisan materials",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "B-147578, Nov. 8, 1962",
+   "breaches": [],
+   "status": null,
+   "written_basis": [
+    "B-147578, Nov. 8, 1962",
+    "B-144323, Nov. 4, 1960"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-publicity-propaganda-lobbying"
+  },
+  {
+   "id": "gao-red-book-4e:24",
+   "source": "gao-red-book-4e",
+   "locator": {
+    "file": "ch3",
+    "pdf_page": 298,
+    "printed_page": "3-298",
+    "section": "ch. 3, sec. D.1.c (e.g., Pub. L. No. 114-113, div. E, title VII, § 713)"
+   },
+   "label": "No blocking employee communications with Congress",
+   "statement": "Appropriated funds may not pay the salary of any federal official who prohibits or prevents another federal employee from communicating with Congress.",
+   "quote": "a government-wide prohibition on the use of appropriated funds to pay the salary of any federal official who prohibits or prevents another federal employee from communicating with Congress.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "any officer or employee of the Federal Government"
+   ],
+   "native_category": "c. Employee communications with Congress",
+   "function": null,
+   "enforcement": "appropriations unavailable for the salary of the official",
+   "mode_of_change": null,
+   "origin": "In annual appropriations acts since 1998 (Pub. L. No. 105-61, § 640); antecedent in section 6 of the Lloyd-La Follette Act of 1912",
+   "breaches": [
+    {
+     "actor": "Director of the Centers for Medicare & Medicaid Services (Department of Health and Human Services)",
+     "year": "2004",
+     "what": "prohibited the CMS Chief Actuary from providing cost estimates of Medicare legislation to Congress (B-302911)"
+    }
+   ],
+   "status": "Not permanent law; re-enacted in annual appropriations acts",
+   "written_basis": [
+    "Pub. L. No. 114-113, div. E, title VII, § 713",
+    "Lloyd-La Follette Act of 1912, § 6"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "congressional-oversight"
+  },
+  {
+   "id": "gao-b-331564:01",
+   "source": "gao-b-331564",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 7,
+    "printed_page": "Page 7",
+    "section": "B-331564, Discussion (also Digest); U.S. Const. art. II, § 3"
+   },
+   "label": "President may not substitute own policy priorities",
+   "statement": "Faithful execution of the law does not let the President replace the priorities Congress enacted with his own; withholding appropriated funds for a policy reason is not permitted under the Impoundment Control Act.",
+   "quote": "Faithful execution of the law does not permit the President to substitute his own policy priorities for those that Congress has enacted into law.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "the President",
+    "OMB"
+   ],
+   "native_category": "DISCUSSION",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "U.S. Const., art. II, § 3 (Take Care Clause)",
+   "breaches": [
+    {
+     "actor": "Office of Management and Budget",
+     "year": "2019",
+     "what": "withheld from obligation approximately $214 million appropriated to the Department of Defense for the Ukraine Security Assistance Initiative, through nine apportionment footnotes, for a policy reason and without a special message"
+    }
+   ],
+   "status": null,
+   "written_basis": [
+    "U.S. Const. art. II, § 3",
+    "U.S. Const. art. I, § 9, cl. 7",
+    "2 U.S.C. §§ 681–688",
+    "Clinton v. City of New York, 524 U.S. 417 (1998)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-impoundment"
+  },
+  {
+   "id": "gao-b-331564:02",
+   "source": "gao-b-331564",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 5,
+    "printed_page": "Page 5",
+    "section": "B-331564, Discussion"
+   },
+   "label": "No unilateral authority to withhold funds",
+   "statement": "The Constitution gives the President no unilateral authority to withhold appropriated funds from obligation; he may impound only as the Impoundment Control Act expressly provides, by deferral or proposed rescission.",
+   "quote": "The Constitution grants the President no unilateral authority to withhold funds from obligation.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "the President"
+   ],
+   "native_category": "DISCUSSION",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "B-135564, July 26, 1973",
+   "breaches": [
+    {
+     "actor": "Office of Management and Budget",
+     "year": "2019",
+     "what": "withheld from obligation approximately $214 million appropriated to the Department of Defense for the Ukraine Security Assistance Initiative, through nine apportionment footnotes, for a policy reason and without a special message"
+    }
+   ],
+   "status": null,
+   "written_basis": [
+    "2 U.S.C. §§ 681–688",
+    "2 U.S.C. § 683",
+    "2 U.S.C. § 684",
+    "B-135564, July 26, 1973"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-impoundment"
+  },
+  {
+   "id": "gao-b-331564:03",
+   "source": "gao-b-331564",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 8,
+    "printed_page": "Page 8",
+    "section": "B-331564, Conclusion; 2 U.S.C. § 684(b)"
+   },
+   "label": "Holding: OMB violated the ICA",
+   "statement": "GAO held that OMB violated the Impoundment Control Act by withholding the Ukraine security assistance funds for policy reasons, which 2 U.S.C. § 684(b) does not allow, and that the withholding was not a programmatic delay.",
+   "quote": "OMB violated the ICA when it withheld DOD’s USAI funds from obligation for policy reasons. This impoundment of budget authority was not a programmatic delay.",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "OMB",
+    "officer or employee of the United States"
+   ],
+   "native_category": "CONCLUSION",
+   "function": null,
+   "enforcement": "GAO decision reported to Congress under 2 U.S.C. § 686",
+   "mode_of_change": null,
+   "origin": "Impoundment Control Act of 1974, Pub. L. No. 93-344, title X",
+   "breaches": [
+    {
+     "actor": "Office of Management and Budget",
+     "year": "2019",
+     "what": "withheld from obligation approximately $214 million appropriated to the Department of Defense for the Ukraine Security Assistance Initiative, through nine apportionment footnotes, for a policy reason and without a special message"
+    }
+   ],
+   "status": "OMB removed the footnote on September 12, 2019; Congress then rescinded and reappropriated the funds (Pub. L. No. 116-59, § 124(b))",
+   "written_basis": [
+    "2 U.S.C. § 684(b)",
+    "2 U.S.C. § 686",
+    "B-237297.3, Mar. 6, 1990",
+    "B-224882, Apr. 1, 1987"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-impoundment"
+  },
+  {
+   "id": "gao-b-331564:04",
+   "source": "gao-b-331564",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 9,
+    "printed_page": "Page 9",
+    "section": "B-331564, Conclusion"
+   },
+   "label": "Duty to answer GAO's impoundment inquiries",
+   "statement": "GAO's role under the Impoundment Control Act, informing Congress's oversight, is essential to respect for the power of the purse, and an agency's reluctance to respond fully to GAO has constitutional significance.",
+   "quote": "GAO’s role under the ICA—to provide information and legal analysis to Congress as it performs oversight of executive activity—is essential to ensuring respect for and allegiance to Congress’ constitutional power of the purse.",
+   "quote_check": "exact",
+   "branch": "cross-branch",
+   "actors": [
+    "All federal officials and employees",
+    "State",
+    "OMB"
+   ],
+   "native_category": "CONCLUSION",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": null,
+   "breaches": [
+    {
+     "actor": "Office of Management and Budget and Department of State",
+     "year": "2019-2020",
+     "what": "failed, as of the decision, to provide the information GAO needed on potential impoundments of Foreign Military Financing funds for Ukraine"
+    },
+    {
+     "actor": "Department of Defense",
+     "year": "2019",
+     "what": "had not provided a response to GAO's request, or a timeline for one, as of the decision"
+    }
+   ],
+   "status": null,
+   "written_basis": [
+    "2 U.S.C. § 686"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "gao-authority"
+  },
+  {
+   "id": "usc-31-1341:01",
+   "source": "usc-31-1341",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 1,
+    "printed_page": "172",
+    "section": "31 U.S.C. 1341(a)(1)(A)"
+   },
+   "label": "No spending beyond an appropriation",
+   "statement": "An officer or employee of the United States or the District of Columbia government may not make or authorize an expenditure or obligation exceeding the amount available in an appropriation or fund.",
+   "quote": "of the United States Government or of the District of Columbia government may not— (A) make or authorize an expenditure or",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "an officer or employee of the United States Government or of the District of Columbia government"
+   ],
+   "native_category": "§ 1341. Limitations on expending and obligating amounts",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "Pub. L. 97–258, Sept. 13, 1982, 96 Stat. 923; derived from R.S. § 3679(a) (the Anti-Deficiency Act)",
+   "breaches": [],
+   "status": "Amended 2019 (Pub. L. 116–1, § 2) to begin \"Except as specified in this subchapter or any other provision of law\" and to add subsection (c) on pay after a lapse in appropriations",
+   "written_basis": [
+    "R.S. § 3679(a)",
+    "Mar. 3, 1905, ch. 1484, § 4, 33 Stat. 1257",
+    "Feb. 27, 1906, ch. 510, § 3, 34 Stat. 48",
+    "Sept. 6, 1950, ch. 896, § 1211, 64 Stat. 765"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-spending-without-appropriation"
+  },
+  {
+   "id": "usc-31-1341:02",
+   "source": "usc-31-1341",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 2,
+    "printed_page": "173",
+    "section": "31 U.S.C. 1341(a)(1)(B)"
+   },
+   "label": "No obligation before an appropriation",
+   "statement": "An officer or employee may not commit the government to a contract or obligation to pay money before an appropriation is made, unless authorized by law.",
+   "quote": "involve either government in a contract or obligation for the payment of money before an appropriation is made unless authorized by law;",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "an officer or employee of the United States Government or of the District of Columbia government"
+   ],
+   "native_category": "§ 1341. Limitations on expending and obligating amounts",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "Pub. L. 97–258, Sept. 13, 1982, 96 Stat. 923; derived from R.S. § 3679(a) (the Anti-Deficiency Act)",
+   "breaches": [],
+   "status": "Amended 2019 (Pub. L. 116–1, § 2; Pub. L. 116–5, § 103)",
+   "written_basis": [
+    "R.S. § 3679(a)",
+    "Mar. 3, 1905, ch. 1484, § 4, 33 Stat. 1257",
+    "Feb. 27, 1906, ch. 510, § 3, 34 Stat. 48",
+    "Sept. 6, 1950, ch. 896, § 1211, 64 Stat. 765"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-spending-without-appropriation"
+  },
+  {
+   "id": "usc-2-ch17b:01",
+   "source": "usc-2-ch17b",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 3,
+    "printed_page": "218",
+    "section": "2 U.S.C. 683(b)"
+   },
+   "label": "Proposed rescission: funds released after 45 days",
+   "statement": "Budget authority the President proposes to rescind or reserve must be made available for obligation unless Congress completes action on a rescission bill within the 45-day period, and may not be proposed for rescission again.",
+   "quote": "Any amount of budget authority proposed to be rescinded or that is to be reserved as set forth in such special message shall be made available for obligation unless, within the prescribed",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "the President"
+   ],
+   "native_category": "SUBCHAPTER II—CONGRESSIONAL CONSIDERATION OF PROPOSED RESCISSIONS, RESERVATIONS, AND DEFERRALS OF BUDGET AUTHORITY",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "Pub. L. 93–344, title X, § 1012, July 12, 1974, 88 Stat. 333",
+   "breaches": [],
+   "status": "Amended 1987 (Pub. L. 100–119, § 207) to bar proposing the same funds for rescission again",
+   "written_basis": [
+    "Pub. L. 93–344, title X, § 1012",
+    "Pub. L. 100–119, title II, § 207"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-impoundment"
+  },
+  {
+   "id": "usc-2-ch17b:02",
+   "source": "usc-2-ch17b",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 3,
+    "printed_page": "218",
+    "section": "2 U.S.C. 684(a)"
+   },
+   "label": "Deferrals require a special message",
+   "statement": "Whenever the President, the OMB Director, an agency head or any officer or employee proposes to defer budget authority, the President must send both Houses a special message giving the amount, period, reasons and legal authority; no deferral may run past the fiscal year.",
+   "quote": "the President shall transmit to the House of Representatives and the Senate a special message specifying—",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "the President",
+    "the Director of the Office of Management and Budget",
+    "the head of any department or agency of the United States",
+    "any officer or employee of the United States"
+   ],
+   "native_category": "SUBCHAPTER II—CONGRESSIONAL CONSIDERATION OF PROPOSED RESCISSIONS, RESERVATIONS, AND DEFERRALS OF BUDGET AUTHORITY",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "Pub. L. 93–344, title X, § 1013, July 12, 1974, 88 Stat. 334",
+   "breaches": [],
+   "status": "Section amended generally in 1987 (Pub. L. 100–119, § 206(a))",
+   "written_basis": [
+    "Pub. L. 93–344, title X, § 1013",
+    "Pub. L. 100–119, title II, § 206(a)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-impoundment"
+  },
+  {
+   "id": "usc-2-ch17b:03",
+   "source": "usc-2-ch17b",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 3,
+    "printed_page": "218",
+    "section": "2 U.S.C. 684(b)"
+   },
+   "label": "Deferrals only for three permitted purposes",
+   "statement": "Deferrals are permissible only to provide for contingencies, to achieve savings from changed requirements or greater efficiency, or as specifically provided by law; no officer or employee may defer budget authority for any other purpose.",
+   "quote": "Deferrals shall be permissible only— (1) to provide for contingencies; (2) to achieve savings made possible by or through changes in requirements",
+   "quote_check": "exact",
+   "branch": "executive",
+   "actors": [
+    "officer or employee of the United States"
+   ],
+   "native_category": "(b) Consistency with legislative policy",
+   "function": null,
+   "enforcement": null,
+   "mode_of_change": null,
+   "origin": "Pub. L. 100–119, title II, § 206(a), Sept. 29, 1987, 101 Stat. 785",
+   "breaches": [],
+   "status": "Subsection (b) substituted in 1987 for the former one-House impoundment resolution provision",
+   "written_basis": [
+    "Pub. L. 93–344, title X, § 1013",
+    "Pub. L. 100–119, title II, § 206(a)"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-impoundment"
+  },
+  {
+   "id": "usc-2-ch17b:04",
+   "source": "usc-2-ch17b",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 4,
+    "printed_page": "219",
+    "section": "2 U.S.C. 686(a)"
+   },
+   "label": "Comptroller General reports unreported impoundments",
+   "statement": "If the Comptroller General finds that a reserve or deferral has been made or proposed and the President has not sent the required special message, the Comptroller General must report it to both Houses, and the report is treated as the special message.",
+   "quote": "and that the President has failed to transmit a special message with respect to such reserve or deferral, the Comptroller General shall make a report on such reserve or deferral",
+   "quote_check": "exact",
+   "branch": "cross-branch",
+   "actors": [
+    "the Comptroller General",
+    "the President",
+    "the Director of the Office of Management and Budget",
+    "the head of any department or agency of the United States",
+    "any other officer or employee of the United States"
+   ],
+   "native_category": "§ 686. Reports by Comptroller General",
+   "function": null,
+   "enforcement": "report by the Comptroller General to both Houses of Congress",
+   "mode_of_change": null,
+   "origin": "Pub. L. 93–344, title X, § 1015, July 12, 1974, 88 Stat. 336",
+   "breaches": [],
+   "status": "Reaffirmed by Pub. L. 100–119, title II, § 206(c), Sept. 29, 1987",
+   "written_basis": [
+    "Pub. L. 93–344, title X, § 1015"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-impoundment"
+  },
+  {
+   "id": "usc-2-ch17b:05",
+   "source": "usc-2-ch17b",
+   "locator": {
+    "file": "pdf",
+    "pdf_page": 5,
+    "printed_page": "220",
+    "section": "2 U.S.C. 687"
+   },
+   "label": "Comptroller General may sue to compel release",
+   "statement": "If budget authority required to be made available for obligation is not, the Comptroller General may bring a civil action in the D.C. district court to compel it, after 25 days of continuous session following an explanatory statement to the Speaker and the President of the Senate.",
+   "quote": "the Comptroller General is hereby expressly empowered, through attorneys of his own selection, to bring a civil action in the United States District Court for the District of Columbia to require such budget authority to be made available for obligation",
+   "quote_check": "exact",
+   "branch": "cross-branch",
+   "actors": [
+    "any department, agency, officer, or employee of the United States",
+    "the Comptroller General"
+   ],
+   "native_category": "§ 687. Suits by Comptroller General",
+   "function": null,
+   "enforcement": "civil action by the Comptroller General in the United States District Court for the District of Columbia; the court may enter any decree, judgment, or order necessary",
+   "mode_of_change": null,
+   "origin": "Pub. L. 93–344, title X, § 1016, July 12, 1974, 88 Stat. 336",
+   "breaches": [],
+   "status": "Amended 1984 (Pub. L. 98–620) and 1987 (Pub. L. 100–119, § 206(b)); reaffirmed by Pub. L. 100–119, § 206(c)",
+   "written_basis": [
+    "Pub. L. 93–344, title X, § 1016"
+   ],
+   "proposal_id": null,
+   "proposal": null,
+   "editor_note": null,
+   "canonical": "no-impoundment"
   }
  ]
 }
