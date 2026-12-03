@@ -2,7 +2,7 @@
 """Check norms/sources.json and norms/inventory.json.
 
   python3 scripts/norms_check.py                 structure only: ids, fields, counts (no network)
-  uv run --no-project --with pypdf python scripts/norms_check.py --fetch
+  uv run --no-project --with pypdf --with pycryptodome python scripts/norms_check.py --fetch
                                                  download every pinned file again, compare its sha256, and look
                                                  for every quote in the text of the file it is cited to
 
