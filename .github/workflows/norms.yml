@@ -1,0 +1,61 @@
+# The norms inventory (norms/), checked by scripts/norms_check.py.
+#
+# structure: every pull request and push to main. No network: ids resolve, every item has the merged schema's
+#            fields in order, each source's item count is the inventory's, every canonical norm is used.
+# pins:      weekly, and on a manual run. Downloads every pinned file again (about 45 MB, from the publishers),
+#            compares its sha256 with norms/sources.json, and looks for every quote on the page it is cited to.
+#            It is not run on a pull request: a publisher that refuses a runner, or is down, would fail a change
+#            that touched nothing. A file whose pin is "snapshot" may hash differently; that is reported, not failed.
+#
+# pypdf turns each PDF into the text the quotes are matched against, so its version is pinned with the wheel's
+# sha256: another version may break lines differently. It is the version the quotes were recorded with, needs
+# Python 3.10 or later and nothing else on 3.11 or later; the runner's own Python (3.12 on ubuntu-24.04) is used.
+name: norms
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  structure:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The inventory and its sources agree
+        run: python3 scripts/norms_check.py
+
+  pins:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install pypdf at its pin
+        env:
+          PYPDF: pypdf==7.2.0 --hash=sha256:5edb9b033dd55cecead9303370e6854c1a3b979669bde1c46024cde0228405b1
+        run: |
+          set -euo pipefail
+          python3 -c 'import sys; assert sys.version_info >= (3, 11), sys.version'
+          python3 -m venv "$RUNNER_TEMP/venv"
+          echo "$PYPDF" > "$RUNNER_TEMP/requirements.txt"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet --require-hashes --only-binary :all: -r "$RUNNER_TEMP/requirements.txt"
+      - name: Every pinned file hashes as recorded and holds its quotes
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/venv/bin/python" scripts/norms_check.py --fetch

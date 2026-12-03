@@ -175,5 +175,6 @@ python3 scripts/norms_check.py
 uv run --no-project --with pypdf python scripts/norms_check.py --fetch
 ```
 
-The first checks structure offline. The second downloads about 45 MB, compares every sha256, and looks for every
-quote on the page it is cited to.
+The first checks structure offline and runs on every pull request. The second downloads about 45 MB, compares
+every sha256, and looks for every quote on the page it is cited to; it runs weekly and on a manual run
+(`.github/workflows/norms.yml`). A file a publisher refuses to serve is reported as SKIP and is not a failure.
