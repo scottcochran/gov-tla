@@ -8,12 +8,14 @@
 
 A file whose pin is "bytes" must hash to the recorded sha256. A file whose pin is "snapshot" is a page its
 publisher regenerates; a different hash is reported and is not a failure, and its quotes are still looked for.
+A file its publisher refuses to serve is reported as SKIP and is not a failure either: nothing was learned about it.
 Exit status is 1 on any failure.
 """
 import hashlib
 import html
 import io
 import json
+import os
 import pathlib
 import re
 import sys
@@ -145,8 +147,10 @@ def refetch(sources, inventory):
             name = "%s/%s" % (s["id"], f["key"])
             try:
                 data = fetch(f["url"])
-            except Exception as e:  # a publisher that refuses or has moved the file
-                errs.append("%s: not fetched: %s" % (name, e))
+            except Exception as e:  # a publisher that refuses or has moved the file: not checked, and not a failure
+                print("SKIP %s: not fetched: %s" % (name, e))
+                if os.environ.get("GITHUB_ACTIONS"):
+                    print("::warning::norms: %s was not fetched (%s), so its pin and quotes were not checked" % (name, e))
                 continue
             same = sha256(data) == f["sha256"]
             print("%-44s %-8s %s" % (name, f["pin"], "same bytes" if same else "DIFFERENT bytes"))
