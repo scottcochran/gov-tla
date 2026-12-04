@@ -1,6 +1,6 @@
 # Rows for scripts/tlc_rows.py: name mut spec kind property expected [KEY=value ...]
 # module: ExecutiveToOfficeRules
-# title: ExecutiveToOfficeRules.tla - DRAFT: Executive.tla read as OfficeRules.tla (a refinement mapping; TLC only)
+# title: ExecutiveToOfficeRules.tla - Executive.tla read as OfficeRules.tla (a refinement mapping)
 # expected: Refines (K!Spec) and KSafety HOLD unmutated. Refines is COUNTEREXAMPLE under M_PLACEMEN and M_DISQUAL, which remove
 # expected: guards the kernel has, and under M_SAMEPERSON: one person elected President and Vice President, convicted, succeeds
 # expected: to the Presidency in the step that removes them, which the kernel's Convict forbids. It HOLDS under M_NOVP and

@@ -1,8 +1,8 @@
 ----------------------- MODULE ExecutiveToOfficeRules -----------------------
 (***************************************************************************)
-(* DRAFT (composition plan, step 2a): Executive.tla read as                *)
-(* OfficeRules.tla. Checked by TLC; no proof yet. Neither module is        *)
-(* edited.                                                                 *)
+(* Executive.tla read as OfficeRules.tla: a refinement mapping. Checked by *)
+(* TLC here and proved in ExecutiveToOfficeRules_proof.tla. Neither module *)
+(* is edited.                                                              *)
 (*                                                                         *)
 (* THE MAPPING. The kernel's offices are the Presidency, the Vice          *)
 (* Presidency, and for each agency its head, its inferior officer and the  *)
@@ -15,7 +15,7 @@
 (*   Elect, PresidentVacates, AbolishAgency, AppointInferior, ActAsHead,   *)
 (*   ActingExpires, the three removals, Resign, RejectHead     Move        *)
 (*   NominateHead                                              Nominate    *)
-(*   ConfirmHead                                               Consent     *)
+(*   ConfirmHead                                    Consent, and also Move *)
 (*   Impeach, Convict, Acquit                                  the same    *)
 (*   every other step                                  none (a stutter)    *)
 (*                                                                         *)
@@ -44,11 +44,15 @@ KOffices == {Presidency, VicePresidency}
 
 Present(S) == {x \in S : x[1] # NoOne}
 
+\* An office of an agency is held only while the agency exists, as
+\* Executive.tla's InOffice has it.
+LiveAgencies == {a \in Agencies : Live(a)}
+
 holdsBar ==
   Present({<<president, Presidency>>, <<vicePresident, VicePresidency>>}
-          \cup {<<agency[a].head, Head(a)>> : a \in Agencies}
-          \cup {<<agency[a].inferior, Inferior(a)>> : a \in Agencies}
-          \cup {<<agency[a].acting, ActingHead(a)>> : a \in Agencies})
+          \cup {<<agency[a].head, Head(a)>> : a \in LiveAgencies}
+          \cup {<<agency[a].inferior, Inferior(a)>> : a \in LiveAgencies}
+          \cup {<<agency[a].acting, ActingHead(a)>> : a \in LiveAgencies})
 
 pendingBar == Present({<<agency[a].headNominee, Head(a)>> : a \in Agencies})
 
