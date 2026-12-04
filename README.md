@@ -91,6 +91,11 @@ run the mapped module's.
 | `JudiciaryToOfficeRules.tla` | `Judiciary.tla` | `OfficeRules.tla` | 9 | 1 | 329 |
 | `OfficeRulesToGovernment.tla` | `OfficeRules.tla` | acts of `Government.tla` (a table, not a refinement) | 23 | 9 | 134 |
 
+`NPVICToElections.tla` is a spike, not a mapping: seven TLC rows on the
+appointment of electors alone, and no proof. It shows where `NPVIC.tla`'s
+`Appoint` is not a step of `Elections.tla`'s
+([findings](docs/NPVIC-ELECTIONS-SPIKE-FINDINGS-2026.12.04.md)).
+
 Every flip test fails as required: with one mutation hypothesis flipped
 to `Mut = "M_X"`, each proof breaks in the lemma of the property that
 mutation must break.

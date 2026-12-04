@@ -1,0 +1,28 @@
+# Rows for scripts/tlc_rows.py: name mut spec kind property expected [KEY=value ...]
+# module: NPVICToElections
+# title: NPVICToElections.tla - a spike: is NPVIC.tla's Appoint the Appoint of Elections.tla? (TLC only; not a refinement)
+# expected: OneStepA (an Appoint(s) step is one E!Appoint(e, c)) HOLDS where every State has one seat and is COUNTEREXAMPLE
+# expected: where a State has two: NPVIC appoints a State's electors in one step, Elections one elector at a time.
+# expected: BlockA (the step does what an E!Appoint for each seat would, the stage of appointment read as election day) HOLDS.
+# expected: BlockB (the same, Elections' election day ending when NPVIC's does) is COUNTEREXAMPLE: the appointment is closed.
+# expected: BlockF (the calendar, Elections under M_FAILED_CHOICE) HOLDS, and OnElectionDayF, Elections' own
+# expected: AppointedOnElectionDay so read, is COUNTEREXAMPLE: by the calendar a compact appointment is a late one.
+# expected: NeverPledged is COUNTEREXAMPLE: the mapped pledges move.
+#
+# Constants: two States, of two seats and one (a- rows) or of one seat each (s- rows), one voter each, two slates.
+# const: States = {{a1, a2, av1}, {b1, bv1}}
+# const: Seats = {a1, a2, b1}
+# const: Popular = {{a1, a2, av1}, {b1, bv1}}
+# const: Slates = {x, y}
+# const: NoSlate = NoSlate
+# const: Speaker = Speaker
+# --- one step for one step: only where every State has one seat
+s-onestep                    none  Spec  PROPERTY  OneStepA        HOLDS           States={{a1,av1},{b1,bv1}} Seats={a1,b1} Popular={{a1,av1},{b1,bv1}}
+a-onestep                    none  Spec  PROPERTY  OneStepA        COUNTEREXAMPLE
+# --- a block of appointments, under each reading of the calendar
+a-block-a                    none  Spec  PROPERTY  BlockA          HOLDS
+a-block-b                    none  Spec  PROPERTY  BlockB          COUNTEREXAMPLE
+a-block-f                    none  Spec  PROPERTY  BlockF          HOLDS
+a-late-f                     none  Spec  INVARIANT OnElectionDayF  COUNTEREXAMPLE
+# --- witness
+a-pledged                    none  Spec  INVARIANT NeverPledged    COUNTEREXAMPLE
