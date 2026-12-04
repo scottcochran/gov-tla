@@ -1,8 +1,8 @@
 ---------------------- MODULE ConstitutionToOfficeRules ----------------------
 (***************************************************************************)
-(* DRAFT (composition plan, step 2a): Constitution.tla read as             *)
-(* OfficeRules.tla. Checked by TLC; no proof yet. Neither module is        *)
-(* edited.                                                                 *)
+(* Constitution.tla read as OfficeRules.tla: a refinement mapping. Checked *)
+(* by TLC here and proved in ConstitutionToOfficeRules_proof.tla. Neither  *)
+(* module is edited.                                                       *)
 (*                                                                         *)
 (* THE MAPPING. The kernel's offices are the Presidency, the Vice          *)
 (* Presidency and each of Constitution's Offices; its members are          *)

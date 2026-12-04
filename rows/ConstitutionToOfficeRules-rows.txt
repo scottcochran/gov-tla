@@ -1,6 +1,6 @@
 # Rows for scripts/tlc_rows.py: name mut spec kind property expected [KEY=value ...]
 # module: ConstitutionToOfficeRules
-# title: ConstitutionToOfficeRules.tla - DRAFT: Constitution.tla read as OfficeRules.tla (a refinement mapping; TLC only)
+# title: ConstitutionToOfficeRules.tla - Constitution.tla read as OfficeRules.tla (a refinement mapping)
 # expected: Refines (K!Spec) and KSafety HOLD unmutated. Refines is COUNTEREXAMPLE under each mutation that removes a guard the
 # expected: kernel has (M_INCOMPAT, M_DQ, M_VP_RECHECK, M_CONSENT_RECHECK, M_NO_REMOVAL, M_BLOUNT) and HOLDS under each that
 # expected: removes a rule it does not have (M_ONE_PERSON, M_XXII, M_CONVICT_VOTE, M_XXV_SENATE, M_PRO_FORMA).
