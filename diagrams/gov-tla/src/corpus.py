@@ -15,7 +15,8 @@ import subprocess
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 
 # Module order is the README's (## Modules, and its summary table).
-MODULES = ["Constitution", "Judiciary", "Executive", "Government", "Elections", "SenateRules", "NPVIC"]
+MODULES = ["Constitution", "Judiciary", "Executive", "Government", "Elections", "SenateRules", "NPVIC",
+           "GovernmentNorms"]
 
 # The results drawn, per module: (TLC results, TLAPS proof results). Move one only together with an amendment.
 RESULTS = {
@@ -26,6 +27,8 @@ RESULTS = {
     "Elections":    ("results/Elections-results-2026.11.16.txt", "results/Elections-proof-results-2026.11.26.txt"),
     "SenateRules":  ("results/SenateRules-results-2026.11.29.txt", "results/SenateRules-proof-results-2026.11.29.txt"),
     "NPVIC":        ("results/NPVIC-results-2026.11.29b.txt", "results/NPVIC-proof-results-2026.11.29.txt"),
+    "GovernmentNorms": ("results/GovernmentNorms-results-2026.12.04b.txt",
+                        "results/GovernmentNorms-proof-results-2026.12.04c.txt"),
 }
 
 
@@ -44,6 +47,9 @@ PIN_MEDIUM_ROWS = "e2f07a5a6db82f2ace2c210b8828ad38d91fc1a0"
 # results files and its README section, the README § Government.tla that names the three branch modules, and,
 # from PIN_MEDIUM_ROWS, the results files of 2026.11.29. A1 and B4, amended for both, link at this one.
 PIN_NPVIC = "6229dd175b2423d24c34c8f838341144e1574d4d"
+# B8 is drawn, and A1 is amended, against the commit of PR #36 that holds GovernmentNorms.tla, its proof, its row
+# list, its newest results files of 2026.12.04 and its README section. It descends from PIN_NPVIC.
+PIN_NORMS = "c11baa12473b38e404ec8092bc7cc20fc4fb538d"
 
 
 def blob(pin=PIN_COMMIT):

@@ -1,0 +1,195 @@
+# Rows for scripts/tlc_rows.py: name mut spec kind property expected [KEY=value ...]
+# module: GovernmentNorms
+# title: GovernmentNorms.tla - norms over the authority graph: compliance with the courts
+# expected: Two configurations, as in rows/Government-rows.txt. a- rows: one agency whose enabling act gives it executive power, removal by the President for cause or by Congress, and Congress's appointment of inferior officers, under CONSTRAINT LawRowsBound. c- rows: one inferior court (Agencies = {}, Courts = {ct1}). Every row uses VIEW NormUnrecorded. Each row runs with ComplyWithCourts in force (Norms = {"ComplyWithCourts"}, "on") or without it (Norms = {}, "off").
+# expected: With the norm every property HOLDS: NormTypeOK, RulingsBind, RulingsAreRecorded, and every property of Government.tla. Without it RulingsBind, ActsFollowEdges and EveryActIsAnEdge are COUNTEREXAMPLE, and every other property HOLDS, among them the five doctrine properties.
+# expected: Under M_UPHOLD without the norm RulingsBind and NeverStruck HOLD: no court strikes anything. Every other Never... witness is COUNTEREXAMPLE. No state is a deadlock.
+# expected: Liveness (l- rows without the bound; l-a: the agency with for-cause tenure; l-c: the court): UnconstitutionalEdgesAreStruck HOLDS under NormFairSpec with the norm and without it; NoBehaviour is COUNTEREXAMPLE under NormFairSpec in each.
+# const: Agencies = {ag1}
+# const: Courts = {}
+# const: Proposable = {}
+# const: Standing = {"AppointInferior", "RemoveForCause", "Remove", "LegislativeVeto", "DiminishPay"}
+# const: ExecOptions = {TRUE}
+# const: RemoverOptions = {"PresidentForCause", "Congress"}
+# const: VestingOptions = {"Congress"}
+# const: Norms = {"ComplyWithCourts"}
+# cfg: VIEW NormUnrecorded
+
+
+# --- ComplyWithCourts in force, every property, one agency under LawRowsBound
+a-on-norm-type-ok                                     none      NormSpec      INVARIANT  NormTypeOK                              HOLDS           constraint=LawRowsBound
+a-on-rulings-bind                                     none      NormSpec      INVARIANT  RulingsBind                             HOLDS           constraint=LawRowsBound
+a-on-edges-connect-live-nodes                         none      NormSpec      INVARIANT  EdgesConnectLiveNodes                   HOLDS           constraint=LawRowsBound
+a-on-offices-are-live                                 none      NormSpec      INVARIANT  OfficesAreLive                          HOLDS           constraint=LawRowsBound
+a-on-text-follows-article-v                           none      NormSpec      INVARIANT  TextFollowsArticleV                     HOLDS           constraint=LawRowsBound
+a-on-article-v-stands                                 none      NormSpec      INVARIANT  ArticleVStands                          HOLDS           constraint=LawRowsBound
+a-on-constitution-written-by-people-and-states        none      NormSpec      INVARIANT  ConstitutionWrittenByPeopleAndStates    HOLDS           constraint=LawRowsBound
+a-on-only-statutes-overstep                           none      NormSpec      INVARIANT  OnlyStatutesOverstep                    HOLDS           constraint=LawRowsBound
+a-on-grant-follows-chain-except-xxv                   none      NormSpec      INVARIANT  GrantFollowsChainExceptXXV              HOLDS           constraint=LawRowsBound
+a-on-grant-cycles-pass-through-people-states-or-v-p   none      NormSpec      INVARIANT  GrantCyclesPassThroughPeopleStatesOrVP  HOLDS           constraint=LawRowsBound
+a-on-nomination-loop-iff-xxv                          none      NormSpec      INVARIANT  NominationLoopIffXXV                    HOLDS           constraint=LawRowsBound
+a-on-only-grant-cycle-is-xxv                          none      NormSpec      INVARIANT  OnlyGrantCycleIsXXV                     HOLDS           constraint=LawRowsBound
+a-on-every-body-is-created-by-law                     none      NormSpec      INVARIANT  EveryBodyIsCreatedByLaw                 HOLDS           constraint=LawRowsBound
+a-on-named-paths-from-people                          none      NormSpec      INVARIANT  NamedPathsFromPeople                    HOLDS           constraint=LawRowsBound
+a-on-power-traces-to-people                           none      NormSpec      INVARIANT  PowerTracesToPeople                     HOLDS           constraint=LawRowsBound
+a-on-people-power-goes-through-constitution           none      NormSpec      INVARIANT  PeoplePowerGoesThroughConstitution      HOLDS           constraint=LawRowsBound
+a-on-constitution-is-the-only-door                    none      NormSpec      INVARIANT  ConstitutionIsTheOnlyDoor               HOLDS           constraint=LawRowsBound
+a-on-mutual-checks                                    none      NormSpec      INVARIANT  MutualChecks                            HOLDS           constraint=LawRowsBound
+a-on-control-layer-is-cyclic                          none      NormSpec      INVARIANT  ControlLayerIsCyclic                    HOLDS           constraint=LawRowsBound
+a-on-legislative-primacy                              none      NormSpec      INVARIANT  LegislativePrimacy                      HOLDS           constraint=LawRowsBound
+a-on-buckley-honoured                                 none      NormSpec      INVARIANT  BuckleyHonoured                         HOLDS           constraint=LawRowsBound
+a-on-seila-law-honoured                               none      NormSpec      INVARIANT  SeilaLawHonoured                        HOLDS           constraint=LawRowsBound
+a-on-bowsher-honoured                                 none      NormSpec      INVARIANT  BowsherHonoured                         HOLDS           constraint=LawRowsBound
+a-on-chadha-honoured                                  none      NormSpec      INVARIANT  ChadhaHonoured                          HOLDS           constraint=LawRowsBound
+a-on-will-honoured                                    none      NormSpec      INVARIANT  WillHonoured                            HOLDS           constraint=LawRowsBound
+a-on-executors-are-removable                          none      NormSpec      INVARIANT  ExecutorsAreRemovable                   HOLDS           constraint=LawRowsBound
+a-on-acts-follow-edges                                none      NormSpec      INVARIANT  ActsFollowEdges                         HOLDS           constraint=LawRowsBound
+a-on-acts-by-holders                                  none      NormSpec      INVARIANT  ActsByHolders                           HOLDS           constraint=LawRowsBound
+a-on-every-act-is-an-edge                             none      NormSpec      INVARIANT  EveryActIsAnEdge                        HOLDS           constraint=LawRowsBound
+a-on-good-behaviour                                   none      NormSpec      INVARIANT  GoodBehaviour                           HOLDS           constraint=LawRowsBound
+a-on-pocket-veto-honoured                             none      NormSpec      INVARIANT  PocketVetoHonoured                      HOLDS           constraint=LawRowsBound
+a-on-rulings-are-recorded                             none      NormSpec      PROPERTY   RulingsAreRecorded                      HOLDS           constraint=LawRowsBound
+a-on-text-changes-only-by-article-v                   none      NormSpec      PROPERTY   TextChangesOnlyByArticleV               HOLDS           constraint=LawRowsBound
+a-on-statutes-change-only-by-law-or-court             none      NormSpec      PROPERTY   StatutesChangeOnlyByLawOrCourt          HOLDS           constraint=LawRowsBound
+
+# --- ComplyWithCourts in force, every property, one inferior court
+c-on-norm-type-ok                                     none      NormSpec      INVARIANT  NormTypeOK                              HOLDS           Agencies={} Courts={ct1}
+c-on-rulings-bind                                     none      NormSpec      INVARIANT  RulingsBind                             HOLDS           Agencies={} Courts={ct1}
+c-on-edges-connect-live-nodes                         none      NormSpec      INVARIANT  EdgesConnectLiveNodes                   HOLDS           Agencies={} Courts={ct1}
+c-on-offices-are-live                                 none      NormSpec      INVARIANT  OfficesAreLive                          HOLDS           Agencies={} Courts={ct1}
+c-on-text-follows-article-v                           none      NormSpec      INVARIANT  TextFollowsArticleV                     HOLDS           Agencies={} Courts={ct1}
+c-on-article-v-stands                                 none      NormSpec      INVARIANT  ArticleVStands                          HOLDS           Agencies={} Courts={ct1}
+c-on-constitution-written-by-people-and-states        none      NormSpec      INVARIANT  ConstitutionWrittenByPeopleAndStates    HOLDS           Agencies={} Courts={ct1}
+c-on-only-statutes-overstep                           none      NormSpec      INVARIANT  OnlyStatutesOverstep                    HOLDS           Agencies={} Courts={ct1}
+c-on-grant-follows-chain-except-xxv                   none      NormSpec      INVARIANT  GrantFollowsChainExceptXXV              HOLDS           Agencies={} Courts={ct1}
+c-on-grant-cycles-pass-through-people-states-or-v-p   none      NormSpec      INVARIANT  GrantCyclesPassThroughPeopleStatesOrVP  HOLDS           Agencies={} Courts={ct1}
+c-on-nomination-loop-iff-xxv                          none      NormSpec      INVARIANT  NominationLoopIffXXV                    HOLDS           Agencies={} Courts={ct1}
+c-on-only-grant-cycle-is-xxv                          none      NormSpec      INVARIANT  OnlyGrantCycleIsXXV                     HOLDS           Agencies={} Courts={ct1}
+c-on-every-body-is-created-by-law                     none      NormSpec      INVARIANT  EveryBodyIsCreatedByLaw                 HOLDS           Agencies={} Courts={ct1}
+c-on-named-paths-from-people                          none      NormSpec      INVARIANT  NamedPathsFromPeople                    HOLDS           Agencies={} Courts={ct1}
+c-on-power-traces-to-people                           none      NormSpec      INVARIANT  PowerTracesToPeople                     HOLDS           Agencies={} Courts={ct1}
+c-on-people-power-goes-through-constitution           none      NormSpec      INVARIANT  PeoplePowerGoesThroughConstitution      HOLDS           Agencies={} Courts={ct1}
+c-on-constitution-is-the-only-door                    none      NormSpec      INVARIANT  ConstitutionIsTheOnlyDoor               HOLDS           Agencies={} Courts={ct1}
+c-on-mutual-checks                                    none      NormSpec      INVARIANT  MutualChecks                            HOLDS           Agencies={} Courts={ct1}
+c-on-control-layer-is-cyclic                          none      NormSpec      INVARIANT  ControlLayerIsCyclic                    HOLDS           Agencies={} Courts={ct1}
+c-on-legislative-primacy                              none      NormSpec      INVARIANT  LegislativePrimacy                      HOLDS           Agencies={} Courts={ct1}
+c-on-buckley-honoured                                 none      NormSpec      INVARIANT  BuckleyHonoured                         HOLDS           Agencies={} Courts={ct1}
+c-on-seila-law-honoured                               none      NormSpec      INVARIANT  SeilaLawHonoured                        HOLDS           Agencies={} Courts={ct1}
+c-on-bowsher-honoured                                 none      NormSpec      INVARIANT  BowsherHonoured                         HOLDS           Agencies={} Courts={ct1}
+c-on-chadha-honoured                                  none      NormSpec      INVARIANT  ChadhaHonoured                          HOLDS           Agencies={} Courts={ct1}
+c-on-will-honoured                                    none      NormSpec      INVARIANT  WillHonoured                            HOLDS           Agencies={} Courts={ct1}
+c-on-executors-are-removable                          none      NormSpec      INVARIANT  ExecutorsAreRemovable                   HOLDS           Agencies={} Courts={ct1}
+c-on-acts-follow-edges                                none      NormSpec      INVARIANT  ActsFollowEdges                         HOLDS           Agencies={} Courts={ct1}
+c-on-acts-by-holders                                  none      NormSpec      INVARIANT  ActsByHolders                           HOLDS           Agencies={} Courts={ct1}
+c-on-every-act-is-an-edge                             none      NormSpec      INVARIANT  EveryActIsAnEdge                        HOLDS           Agencies={} Courts={ct1}
+c-on-good-behaviour                                   none      NormSpec      INVARIANT  GoodBehaviour                           HOLDS           Agencies={} Courts={ct1}
+c-on-pocket-veto-honoured                             none      NormSpec      INVARIANT  PocketVetoHonoured                      HOLDS           Agencies={} Courts={ct1}
+c-on-rulings-are-recorded                             none      NormSpec      PROPERTY   RulingsAreRecorded                      HOLDS           Agencies={} Courts={ct1}
+c-on-text-changes-only-by-article-v                   none      NormSpec      PROPERTY   TextChangesOnlyByArticleV               HOLDS           Agencies={} Courts={ct1}
+c-on-statutes-change-only-by-law-or-court             none      NormSpec      PROPERTY   StatutesChangeOnlyByLawOrCourt          HOLDS           Agencies={} Courts={ct1}
+
+# --- Without ComplyWithCourts, every property, one agency under LawRowsBound
+a-off-norm-type-ok                                    none      NormSpec      INVARIANT  NormTypeOK                              HOLDS           constraint=LawRowsBound Norms={}
+a-off-rulings-bind                                    none      NormSpec      INVARIANT  RulingsBind                             COUNTEREXAMPLE  constraint=LawRowsBound Norms={}
+a-off-edges-connect-live-nodes                        none      NormSpec      INVARIANT  EdgesConnectLiveNodes                   HOLDS           constraint=LawRowsBound Norms={}
+a-off-offices-are-live                                none      NormSpec      INVARIANT  OfficesAreLive                          HOLDS           constraint=LawRowsBound Norms={}
+a-off-text-follows-article-v                          none      NormSpec      INVARIANT  TextFollowsArticleV                     HOLDS           constraint=LawRowsBound Norms={}
+a-off-article-v-stands                                none      NormSpec      INVARIANT  ArticleVStands                          HOLDS           constraint=LawRowsBound Norms={}
+a-off-constitution-written-by-people-and-states       none      NormSpec      INVARIANT  ConstitutionWrittenByPeopleAndStates    HOLDS           constraint=LawRowsBound Norms={}
+a-off-only-statutes-overstep                          none      NormSpec      INVARIANT  OnlyStatutesOverstep                    HOLDS           constraint=LawRowsBound Norms={}
+a-off-grant-follows-chain-except-xxv                  none      NormSpec      INVARIANT  GrantFollowsChainExceptXXV              HOLDS           constraint=LawRowsBound Norms={}
+a-off-grant-cycles-pass-through-people-states-or-v-p  none      NormSpec      INVARIANT  GrantCyclesPassThroughPeopleStatesOrVP  HOLDS           constraint=LawRowsBound Norms={}
+a-off-nomination-loop-iff-xxv                         none      NormSpec      INVARIANT  NominationLoopIffXXV                    HOLDS           constraint=LawRowsBound Norms={}
+a-off-only-grant-cycle-is-xxv                         none      NormSpec      INVARIANT  OnlyGrantCycleIsXXV                     HOLDS           constraint=LawRowsBound Norms={}
+a-off-every-body-is-created-by-law                    none      NormSpec      INVARIANT  EveryBodyIsCreatedByLaw                 HOLDS           constraint=LawRowsBound Norms={}
+a-off-named-paths-from-people                         none      NormSpec      INVARIANT  NamedPathsFromPeople                    HOLDS           constraint=LawRowsBound Norms={}
+a-off-power-traces-to-people                          none      NormSpec      INVARIANT  PowerTracesToPeople                     HOLDS           constraint=LawRowsBound Norms={}
+a-off-people-power-goes-through-constitution          none      NormSpec      INVARIANT  PeoplePowerGoesThroughConstitution      HOLDS           constraint=LawRowsBound Norms={}
+a-off-constitution-is-the-only-door                   none      NormSpec      INVARIANT  ConstitutionIsTheOnlyDoor               HOLDS           constraint=LawRowsBound Norms={}
+a-off-mutual-checks                                   none      NormSpec      INVARIANT  MutualChecks                            HOLDS           constraint=LawRowsBound Norms={}
+a-off-control-layer-is-cyclic                         none      NormSpec      INVARIANT  ControlLayerIsCyclic                    HOLDS           constraint=LawRowsBound Norms={}
+a-off-legislative-primacy                             none      NormSpec      INVARIANT  LegislativePrimacy                      HOLDS           constraint=LawRowsBound Norms={}
+a-off-buckley-honoured                                none      NormSpec      INVARIANT  BuckleyHonoured                         HOLDS           constraint=LawRowsBound Norms={}
+a-off-seila-law-honoured                              none      NormSpec      INVARIANT  SeilaLawHonoured                        HOLDS           constraint=LawRowsBound Norms={}
+a-off-bowsher-honoured                                none      NormSpec      INVARIANT  BowsherHonoured                         HOLDS           constraint=LawRowsBound Norms={}
+a-off-chadha-honoured                                 none      NormSpec      INVARIANT  ChadhaHonoured                          HOLDS           constraint=LawRowsBound Norms={}
+a-off-will-honoured                                   none      NormSpec      INVARIANT  WillHonoured                            HOLDS           constraint=LawRowsBound Norms={}
+a-off-executors-are-removable                         none      NormSpec      INVARIANT  ExecutorsAreRemovable                   HOLDS           constraint=LawRowsBound Norms={}
+a-off-acts-follow-edges                               none      NormSpec      INVARIANT  ActsFollowEdges                         COUNTEREXAMPLE  constraint=LawRowsBound Norms={}
+a-off-acts-by-holders                                 none      NormSpec      INVARIANT  ActsByHolders                           HOLDS           constraint=LawRowsBound Norms={}
+a-off-every-act-is-an-edge                            none      NormSpec      INVARIANT  EveryActIsAnEdge                        COUNTEREXAMPLE  constraint=LawRowsBound Norms={}
+a-off-good-behaviour                                  none      NormSpec      INVARIANT  GoodBehaviour                           HOLDS           constraint=LawRowsBound Norms={}
+a-off-pocket-veto-honoured                            none      NormSpec      INVARIANT  PocketVetoHonoured                      HOLDS           constraint=LawRowsBound Norms={}
+a-off-rulings-are-recorded                            none      NormSpec      PROPERTY   RulingsAreRecorded                      HOLDS           constraint=LawRowsBound Norms={}
+a-off-text-changes-only-by-article-v                  none      NormSpec      PROPERTY   TextChangesOnlyByArticleV               HOLDS           constraint=LawRowsBound Norms={}
+a-off-statutes-change-only-by-law-or-court            none      NormSpec      PROPERTY   StatutesChangeOnlyByLawOrCourt          HOLDS           constraint=LawRowsBound Norms={}
+
+# --- Without ComplyWithCourts, every property, one inferior court
+c-off-norm-type-ok                                    none      NormSpec      INVARIANT  NormTypeOK                              HOLDS           Agencies={} Courts={ct1} Norms={}
+c-off-rulings-bind                                    none      NormSpec      INVARIANT  RulingsBind                             COUNTEREXAMPLE  Agencies={} Courts={ct1} Norms={}
+c-off-edges-connect-live-nodes                        none      NormSpec      INVARIANT  EdgesConnectLiveNodes                   HOLDS           Agencies={} Courts={ct1} Norms={}
+c-off-offices-are-live                                none      NormSpec      INVARIANT  OfficesAreLive                          HOLDS           Agencies={} Courts={ct1} Norms={}
+c-off-text-follows-article-v                          none      NormSpec      INVARIANT  TextFollowsArticleV                     HOLDS           Agencies={} Courts={ct1} Norms={}
+c-off-article-v-stands                                none      NormSpec      INVARIANT  ArticleVStands                          HOLDS           Agencies={} Courts={ct1} Norms={}
+c-off-constitution-written-by-people-and-states       none      NormSpec      INVARIANT  ConstitutionWrittenByPeopleAndStates    HOLDS           Agencies={} Courts={ct1} Norms={}
+c-off-only-statutes-overstep                          none      NormSpec      INVARIANT  OnlyStatutesOverstep                    HOLDS           Agencies={} Courts={ct1} Norms={}
+c-off-grant-follows-chain-except-xxv                  none      NormSpec      INVARIANT  GrantFollowsChainExceptXXV              HOLDS           Agencies={} Courts={ct1} Norms={}
+c-off-grant-cycles-pass-through-people-states-or-v-p  none      NormSpec      INVARIANT  GrantCyclesPassThroughPeopleStatesOrVP  HOLDS           Agencies={} Courts={ct1} Norms={}
+c-off-nomination-loop-iff-xxv                         none      NormSpec      INVARIANT  NominationLoopIffXXV                    HOLDS           Agencies={} Courts={ct1} Norms={}
+c-off-only-grant-cycle-is-xxv                         none      NormSpec      INVARIANT  OnlyGrantCycleIsXXV                     HOLDS           Agencies={} Courts={ct1} Norms={}
+c-off-every-body-is-created-by-law                    none      NormSpec      INVARIANT  EveryBodyIsCreatedByLaw                 HOLDS           Agencies={} Courts={ct1} Norms={}
+c-off-named-paths-from-people                         none      NormSpec      INVARIANT  NamedPathsFromPeople                    HOLDS           Agencies={} Courts={ct1} Norms={}
+c-off-power-traces-to-people                          none      NormSpec      INVARIANT  PowerTracesToPeople                     HOLDS           Agencies={} Courts={ct1} Norms={}
+c-off-people-power-goes-through-constitution          none      NormSpec      INVARIANT  PeoplePowerGoesThroughConstitution      HOLDS           Agencies={} Courts={ct1} Norms={}
+c-off-constitution-is-the-only-door                   none      NormSpec      INVARIANT  ConstitutionIsTheOnlyDoor               HOLDS           Agencies={} Courts={ct1} Norms={}
+c-off-mutual-checks                                   none      NormSpec      INVARIANT  MutualChecks                            HOLDS           Agencies={} Courts={ct1} Norms={}
+c-off-control-layer-is-cyclic                         none      NormSpec      INVARIANT  ControlLayerIsCyclic                    HOLDS           Agencies={} Courts={ct1} Norms={}
+c-off-legislative-primacy                             none      NormSpec      INVARIANT  LegislativePrimacy                      HOLDS           Agencies={} Courts={ct1} Norms={}
+c-off-buckley-honoured                                none      NormSpec      INVARIANT  BuckleyHonoured                         HOLDS           Agencies={} Courts={ct1} Norms={}
+c-off-seila-law-honoured                              none      NormSpec      INVARIANT  SeilaLawHonoured                        HOLDS           Agencies={} Courts={ct1} Norms={}
+c-off-bowsher-honoured                                none      NormSpec      INVARIANT  BowsherHonoured                         HOLDS           Agencies={} Courts={ct1} Norms={}
+c-off-chadha-honoured                                 none      NormSpec      INVARIANT  ChadhaHonoured                          HOLDS           Agencies={} Courts={ct1} Norms={}
+c-off-will-honoured                                   none      NormSpec      INVARIANT  WillHonoured                            HOLDS           Agencies={} Courts={ct1} Norms={}
+c-off-executors-are-removable                         none      NormSpec      INVARIANT  ExecutorsAreRemovable                   HOLDS           Agencies={} Courts={ct1} Norms={}
+c-off-acts-follow-edges                               none      NormSpec      INVARIANT  ActsFollowEdges                         COUNTEREXAMPLE  Agencies={} Courts={ct1} Norms={}
+c-off-acts-by-holders                                 none      NormSpec      INVARIANT  ActsByHolders                           HOLDS           Agencies={} Courts={ct1} Norms={}
+c-off-every-act-is-an-edge                            none      NormSpec      INVARIANT  EveryActIsAnEdge                        COUNTEREXAMPLE  Agencies={} Courts={ct1} Norms={}
+c-off-good-behaviour                                  none      NormSpec      INVARIANT  GoodBehaviour                           HOLDS           Agencies={} Courts={ct1} Norms={}
+c-off-pocket-veto-honoured                            none      NormSpec      INVARIANT  PocketVetoHonoured                      HOLDS           Agencies={} Courts={ct1} Norms={}
+c-off-rulings-are-recorded                            none      NormSpec      PROPERTY   RulingsAreRecorded                      HOLDS           Agencies={} Courts={ct1} Norms={}
+c-off-text-changes-only-by-article-v                  none      NormSpec      PROPERTY   TextChangesOnlyByArticleV               HOLDS           Agencies={} Courts={ct1} Norms={}
+c-off-statutes-change-only-by-law-or-court            none      NormSpec      PROPERTY   StatutesChangeOnlyByLawOrCourt          HOLDS           Agencies={} Courts={ct1} Norms={}
+
+# --- M_UPHOLD without the norm: no court strikes anything, so there is nothing to defy
+a-uphold-off-rulings-bind                             M_UPHOLD  NormSpec      INVARIANT  RulingsBind                             HOLDS           constraint=LawRowsBound Norms={}
+a-uphold-off-never-struck                             M_UPHOLD  NormSpec      INVARIANT  NeverStruck                             HOLDS           constraint=LawRowsBound Norms={}
+c-uphold-off-rulings-bind                             M_UPHOLD  NormSpec      INVARIANT  RulingsBind                             HOLDS           Agencies={} Courts={ct1} Norms={}
+c-uphold-off-never-struck                             M_UPHOLD  NormSpec      INVARIANT  NeverStruck                             HOLDS           Agencies={} Courts={ct1} Norms={}
+
+# --- Witnesses: each Never... must be violated
+w-a-on-never-struck                                   none      NormSpec      INVARIANT  NeverStruck                             COUNTEREXAMPLE  constraint=LawRowsBound
+w-a-off-never-struck                                  none      NormSpec      INVARIANT  NeverStruck                             COUNTEREXAMPLE  constraint=LawRowsBound Norms={}
+w-c-on-never-struck                                   none      NormSpec      INVARIANT  NeverStruck                             COUNTEREXAMPLE  Agencies={} Courts={ct1}
+w-c-off-never-struck                                  none      NormSpec      INVARIANT  NeverStruck                             COUNTEREXAMPLE  Agencies={} Courts={ct1} Norms={}
+w-a-off-never-defied-appoint-inferior                 none      NormSpec      INVARIANT  NeverDefiedAppointInferior              COUNTEREXAMPLE  constraint=LawRowsBound Norms={}
+w-a-off-never-defied-remove-for-cause                 none      NormSpec      INVARIANT  NeverDefiedRemoveForCause               COUNTEREXAMPLE  constraint=LawRowsBound Norms={}
+w-a-off-never-defied-executive-power                  none      NormSpec      INVARIANT  NeverDefiedExecutivePower               COUNTEREXAMPLE  constraint=LawRowsBound Norms={}
+w-a-off-never-defied-direct                           none      NormSpec      INVARIANT  NeverDefiedDirect                       COUNTEREXAMPLE  constraint=LawRowsBound Norms={}
+w-a-off-never-defied-legislative-veto                 none      NormSpec      INVARIANT  NeverDefiedLegislativeVeto              COUNTEREXAMPLE  constraint=LawRowsBound Norms={}
+w-c-off-never-defied-diminish-pay                     none      NormSpec      INVARIANT  NeverDefiedDiminishPay                  COUNTEREXAMPLE  Agencies={} Courts={ct1} Norms={}
+
+# --- Deadlock: no reachable state is terminal
+d-a-on                                                none      NormSpec      DEADLOCK   NormTypeOK                              HOLDS           constraint=LawRowsBound
+d-a-off                                               none      NormSpec      DEADLOCK   NormTypeOK                              HOLDS           constraint=LawRowsBound Norms={}
+d-c-on                                                none      NormSpec      DEADLOCK   NormTypeOK                              HOLDS           Agencies={} Courts={ct1}
+d-c-off                                               none      NormSpec      DEADLOCK   NormTypeOK                              HOLDS           Agencies={} Courts={ct1} Norms={}
+
+# --- Liveness: Government's liveness rows, with and without the norm
+l-a-on-struck                                         none      NormFairSpec  PROPERTY   UnconstitutionalEdgesAreStruck          HOLDS           RemoverOptions={"PresidentForCause"}
+l-a-on-nobehaviour                                    none      NormFairSpec  PROPERTY   NoBehaviour                             COUNTEREXAMPLE  RemoverOptions={"PresidentForCause"}
+l-a-off-struck                                        none      NormFairSpec  PROPERTY   UnconstitutionalEdgesAreStruck          HOLDS           RemoverOptions={"PresidentForCause"} Norms={}
+l-a-off-nobehaviour                                   none      NormFairSpec  PROPERTY   NoBehaviour                             COUNTEREXAMPLE  RemoverOptions={"PresidentForCause"} Norms={}
+l-c-on-struck                                         none      NormFairSpec  PROPERTY   UnconstitutionalEdgesAreStruck          HOLDS           Agencies={} Courts={ct1}
+l-c-on-nobehaviour                                    none      NormFairSpec  PROPERTY   NoBehaviour                             COUNTEREXAMPLE  Agencies={} Courts={ct1}
+l-c-off-struck                                        none      NormFairSpec  PROPERTY   UnconstitutionalEdgesAreStruck          HOLDS           Agencies={} Courts={ct1} Norms={}
+l-c-off-nobehaviour                                   none      NormFairSpec  PROPERTY   NoBehaviour                             COUNTEREXAMPLE  Agencies={} Courts={ct1} Norms={}
