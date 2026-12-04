@@ -1,2 +1,3 @@
 # Modules with no proof module, and why. One line each: <Module>: <reason>.
 # scripts/proof_sync.py prints the reason, and fails on a module with neither a proof nor a line here.
+GovernmentNorms: a first sketch of the norm layer, checked by TLC only. RulingsBind is a flag-style invariant (defied is appended to by Defy alone, whose guard is false while ComplyWithCourts is in Norms) and is expected to be provable under that hypothesis; no proof has been written.
