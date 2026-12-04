@@ -48,8 +48,11 @@
 (*   AnyImpeachment      every Impeach here is an Impeach there. VIOLATED: *)
 (*                       Government tries one office at a time.            *)
 (*   SimpleConviction    convicting the only person impeached, who holds   *)
-(*                       one office and loses it, nothing else changing,   *)
-(*                       is Convict. HOLDS.                                *)
+(*                       one office alone and loses it, nothing else       *)
+(*                       changing, is Convict. HOLDS. ("Alone" matters:    *)
+(*                       the kernel lets several persons hold one office,  *)
+(*                       as a bench needs, and Government's office is      *)
+(*                       then still seated.)                               *)
 (*   AnyConviction       every Convict here is a Convict there. VIOLATED:  *)
 (*                       the convicted may hold two offices, or none by    *)
 (*                       then, or another may succeed in the same step.    *)
@@ -172,6 +175,7 @@ AcquitOf(o)  == G(G0!ImpeachEdge(o), FALSE)!Acquit
 SimpleConviction ==
   [][\A p \in Persons, dq \in BOOLEAN, o \in Offices :
        (/\ Convict(p, dq) /\ impeached = {p} /\ HeldBy(p) = {o}
+        /\ \A q \in Persons : <<q, o>> \in holds => q = p
         /\ holds' = holds \ {<<p, o>>} /\ pending' = pending)
          => ConvictOf(o)]_vars
 

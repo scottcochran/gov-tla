@@ -1,6 +1,6 @@
 # Rows for scripts/tlc_rows.py: name mut spec kind property expected [KEY=value ...]
 # module: OfficeRules
-# title: OfficeRules.tla - DRAFT: who may hold an office (incompatibility, disqualification, impeachment), as the detailed modules share it
+# title: OfficeRules.tla - who may hold an office (incompatibility, disqualification, impeachment), as the detailed modules share it
 # expected: Mut = "none" HOLDS on TypeOK, Safety and each of the four properties.
 # expected: Each mutation is COUNTEREXAMPLE on the properties it is listed against and HOLDS on every other, and on TypeOK:
 # expected: M_INCOMPAT breaks Incompatibility and OnlyOfficersTried; M_DQ and M_RECHECK Disqualification;
