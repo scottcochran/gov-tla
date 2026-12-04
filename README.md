@@ -922,7 +922,10 @@ Install the pinned tools once:
 tools/install-tlaps.sh      # TLAPS (Linux x86_64, macOS arm64); compared with tools/TLAPS-PIN
 ```
 
-Check, prove and audit a module:
+Check, prove and audit a module. These scripts use only the
+standard library. `.python-version` names Python 3.12 for
+[uv](https://docs.astral.sh/uv/), so `uv run python scripts/...` runs them
+under it, whatever `python3` is on the machine:
 
 ```bash
 python3 scripts/tlc_rows.py rows/Executive-rows.txt -j 2    # results/Executive-results-<date>.txt
@@ -936,7 +939,10 @@ python3 scripts/proof_sync.py                               # IN SYNC / STALE fo
   verdict it must give, and any constants it overrides. The script writes
   the dated results file only if every row is as expected, and never
   overwrites one. A rerun that reproduces a file says so; one that
-  differs is written beside it with a letter suffix.
+  differs is written beside it with a letter suffix. `--timeout S` stops
+  a row after `S` seconds and reports it as `TIMEOUT`; such a run writes
+  no results file, so it is for bounding a look at new rows, not for
+  evidence.
 - **`scripts/proof_results.py`** runs `tools/tlapm --cleanfp --strict`
   with a throwaway cache. It writes the proof results file only if every
   obligation is proved.
