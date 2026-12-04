@@ -81,7 +81,8 @@ FAILS_WITHOUT_NORM = ["RulingsBind", "ActsFollowEdges", "EveryActIsAnEdge"]
 LIVENESS = {"UnconstitutionalEdgesAreStruck": "HOLDS", "NoBehaviour": "COUNTEREXAMPLE"}   # under NormFairSpec
 THEOREMS_WITH_NORM = ["NormRefinesLaw", "NormSafeAlways", "RulingsBindAlways"]
 # the three the proof header lists by name under WITH THE NORM AND WITHOUT IT (the others it calls Norm...)
-THEOREMS_WITHOUT_NORM_NAMED = ["NormTypeOKAlways", "RulingsAreRecordedHolds", "SafeWithoutTheNorm"]
+THEOREMS_WITHOUT_NORM_NAMED = ["NormTypeOKAlways", "RulingsAreRecordedHolds", "NormTextChangesOnlyByArticleV",
+                               "NormStatutesChangeOnlyByLawOrCourt", "SafeWithoutTheNorm"]
 NOT_WITHOUT_NORM = ["ActsFollowEdges"]      # LocalSafety's conjuncts that SafetyWithoutTheNorm leaves out
 NO_CLAIM = "Not modelled, and no claim either way: whether any official has defied or would defy a court."
 ROWNAME = re.compile(r"(?:([wdl])-)?([ac])-(uphold-)?(on|off)(?:-[a-z0-9-]+)?")
@@ -538,7 +539,7 @@ def build():
                               None), "")]),
              ("Witnesses", [("checked", f"{len(wit_rows)} violated, as required")]),
              ("Liveness", [("notproved", "UnconstitutionalEdgesAreStruck, under both settings")]),
-             ("Government.tla's two action properties", [("notproved", "under both settings")]),
+             ("Government.tla's two action properties", [("proved", "whatever Norms is")]),
              ("Sampled rows", [(("none", "grey", "4 3"), "")]),
              ("Abstracted (README § Abstracted)", [("abstracted", "every means of enforcing a ruling; the effect "
                                                     "of a defiant act …")])]
@@ -721,8 +722,10 @@ def build():
     mrows = ([{"group": f"This module's own properties ({len(mine)})", "accent": "teal"}] + [mrow(p_) for p_ in mine] +
              [{"group": f"State properties of `Government.tla`, checked again here ({len(gov_inv)})",
                "accent": "teal"}] + [mrow(p_) for p_ in gov_inv] +
-             [{"group": f"Action properties of `Government.tla` ({len(gov_act)}): checked under both settings, not "
-               "proved here", "accent": "amber"}] + [mrow(p_) for p_ in gov_act])
+             [{"group": f"Action properties of `Government.tla` ({len(gov_act)}): checked under both settings, and "
+               "proved here whatever `Norms` is", "accent": "teal"}] + [mrow(p_) for p_ in gov_act])
+    need(all(p_ in own and NORM_HYP not in own[p_]["assume"] for p_ in gov_act), pf,
+         "an action property of Government.tla has no theorem here that holds whatever Norms is")
     lab = {"a": "a: one agency, LawRowsBound", "c": "c: one inferior court"}
     nlab = {"on": "the norm in force", "off": "without the norm"}
     mcols = [("Property", 410, {"mono": True, "bold": True}), ("Defined in", 270), ("Kind", 190)]
@@ -765,7 +768,10 @@ def build():
              record_line("README § `GovernmentNorms.tla`", " ".join([bullets[0], proof_para])),
              record_line("The module header", h_all),
              record_line("The proof module header, NOT PROVED HERE,", PH[5][0]),
-             "Neither header says that no other property fails; the two that say less are drawn as they stand."],
+             ("Every record names all of them." if all(
+                 names_in(t_) == FAILS_WITHOUT_NORM for t_ in (" ".join(exp_lines), " ".join([bullets[0], proof_para]),
+                                                               h_all, PH[5][0]))
+              else "A record that names fewer is drawn as it stands, and not reconciled.")],
          "pink", {}),
     ], size=13.5) + 50
 
@@ -810,11 +816,10 @@ def build():
     yr += rows_table(xr, yr, half, live, "amber") + 14
     yr += c.para(xr, yr, half, f"Module header: {q(h_live)} Row list header: {q(exp_lines[3])} "
                  f"`NoBehaviour == <>FALSE` is `Government.tla`'s: {q(nobehaviour_com)} (the comment above it); "
-                 "its rows record no state count. Liveness is [[amber|checked, not proved]]: \"Liveness, and the "
-                 "two action properties of Government.tla, are checked by TLC under both settings and not proved "
-                 "here.\" (proof module header)", 13.5, "muted")
-    need("Liveness, and the two action properties of Government.tla, are checked by TLC under both settings and "
-         "not proved here." in PH[5][0], PROOF, "header, NOT PROVED HERE: the sentence on liveness moved")
+                 "its rows record no state count. Liveness is [[amber|checked, not proved]]: \"Liveness is checked "
+                 "by TLC under both settings and not proved here.\" (proof module header)", 13.5, "muted")
+    need("Liveness is checked by TLC under both settings and not proved here." in PH[5][0], PROOF,
+         "header, NOT PROVED HERE: the sentence on liveness moved")
     y = max(yl, yr) + 50
 
     # ---- band 5: witnesses

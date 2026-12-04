@@ -47,7 +47,7 @@ AMENDED_NPVIC_A1 = (AMENDED_ELECTIONS + "; " + AMENDED_MEDIUM_ROWS + "; amended 
                     "module, with its two results files")
 # B8, drawn against the commit that holds GovernmentNorms.tla and its records (corpus.PIN_NORMS), and A1, amended
 # against it.
-STATE_NORMS = "State of record: gov-tla at a8b7cbb (2026.12.04, PR #36), tracked files only"
+STATE_NORMS = "State of record: gov-tla at c11baa1 (2026.12.04, PR #36), tracked files only"
 AMENDED_NORMS_A1 = (AMENDED_NPVIC_A1 + "; amended 2026.12.04: GovernmentNorms.tla is the README summary table's "
                     "eighth module, with its two results files")
 AMENDED_NPVIC_B4 = (AMENDED_MEDIUM_ROWS + "; amended 2026.11.29: README § Government.tla opens by naming Constitution.tla, Judiciary.tla "

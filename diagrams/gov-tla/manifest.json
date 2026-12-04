@@ -662,6 +662,8 @@
    "NormReview",
    "NormSafeAlways",
    "NormSeilaLawHonoured",
+   "NormStatutesChangeOnlyByLawOrCourt",
+   "NormTextChangesOnlyByArticleV",
    "NormTextFollowsArticleV",
    "NormTypeOK",
    "NormTypeOKAlways",
@@ -717,8 +719,8 @@
    "w-c-on-never-struck",
    "witnesses"
   ],
-  "links": 103,
+  "links": 109,
   "links_out": 50,
-  "links_ext": 83
+  "links_ext": 84
  }
 }
