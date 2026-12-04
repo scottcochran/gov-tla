@@ -1,8 +1,9 @@
 ----------------------- MODULE OfficeRulesToGovernment -----------------------
 (***************************************************************************)
-(* DRAFT (composition plan, steps 2a and 3): which steps of OfficeRules    *)
-(* are acts of Government.tla, the firing of an edge of the authority      *)
-(* graph. Checked by TLC; no proof. Neither module is edited.              *)
+(* Which steps of OfficeRules.tla are acts of Government.tla, the firing   *)
+(* of an edge of the authority graph. Checked by TLC; the rows that hold   *)
+(* are proved in OfficeRulesToGovernment_proof.tla. Neither module is      *)
+(* edited.                                                                 *)
 (*                                                                         *)
 (* THIS IS NOT A REFINEMENT, and the rows show why it cannot be one as the *)
 (* two modules stand. It is a table: for each kind of step here, the act   *)
@@ -57,6 +58,9 @@
 (*                       the convicted may hold two offices, or none by    *)
 (*                       then, or another may succeed in the same step.    *)
 (*   SimpleAcquittal, AnyAcquittal   the same for Acquit.                  *)
+(*                                                                         *)
+(* WITNESSES, each to be VIOLATED: Never..., one for each act the rows     *)
+(* that hold name. Each says no step here is that act.                     *)
 (*                                                                         *)
 (* NOT ASKED: any office created by statute (an agency head, an inferior   *)
 (* judge), and so nomination and consent in general, removal, and every    *)
@@ -114,80 +118,111 @@ Only(seatedNow) ==
   /\ trialBar' = trialBar
 
 -----------------------------------------------------------------------------
-SeatingIsElection ==
-  [][\A o \in Offices :
-       (Move /\ o \notin seatedBar /\ Only(seatedBar \cup {o})) =>
-         IF o = "Executive" THEN G(Electors(o), FALSE)!ElectPresident
-                            ELSE G(Electors(o), FALSE)!ElectVicePresident]_vars
+(* Each property is [][...Step]_vars; the step formula is named so that the *)
+(* proof module can state it of a single step.                              *)
 
-LeavingIsLeaving ==
-  [][\A o \in Offices :
-       (Move /\ o \in seatedBar /\ Only(seatedBar \ {o})) =>
-         IF o = "Executive" THEN G(G0!NoEdge, FALSE)!PresidentLeaves
-                            ELSE G(G0!NoEdge, FALSE)!VicePresidentLeaves]_vars
+SeatingIsElectionStep ==
+  \A o \in Offices :
+     (Move /\ o \notin seatedBar /\ Only(seatedBar \cup {o})) =>
+       IF o = "Executive" THEN G(Electors(o), FALSE)!ElectPresident
+                          ELSE G(Electors(o), FALSE)!ElectVicePresident
+SeatingIsElection == [][SeatingIsElectionStep]_vars
 
-SuccessionIsSucceed ==
-  [][(/\ Move
-      /\ "VicePresident" \in seatedBar /\ "Executive" \notin seatedBar
-      /\ Only({"Executive"}))
-       => G(Succession, FALSE)!Succeed]_vars
+LeavingIsLeavingStep ==
+  \A o \in Offices :
+     (Move /\ o \in seatedBar /\ Only(seatedBar \ {o})) =>
+       IF o = "Executive" THEN G(G0!NoEdge, FALSE)!PresidentLeaves
+                          ELSE G(G0!NoEdge, FALSE)!VicePresidentLeaves
+LeavingIsLeaving == [][LeavingIsLeavingStep]_vars
 
-TwoSeatedAtOnce ==
-  [][(Move /\ seatedBar = {} /\ Only({"Executive", "VicePresident"}))
-       => SomeAct(TRUE)]_vars
+SuccessionIsSucceedStep ==
+  (/\ Move
+   /\ "VicePresident" \in seatedBar /\ "Executive" \notin seatedBar
+   /\ Only({"Executive"}))
+    => G(Succession, FALSE)!Succeed
+SuccessionIsSucceed == [][SuccessionIsSucceedStep]_vars
+
+TwoSeatedAtOnceStep ==
+  (Move /\ seatedBar = {} /\ Only({"Executive", "VicePresident"}))
+     => SomeAct(TRUE)
+TwoSeatedAtOnce == [][TwoSeatedAtOnceStep]_vars
 
 VPNomination(p) ==
   /\ Nominate(p, "VicePresident")
   /\ "VicePresident" \notin seatedBar \cup nominatedBar
 
-VPNominationIn1789 ==
-  [][\A p \in Persons :
-       (VPNomination(p) /\ "Executive" \in seatedBar) => G(NominateEdge, FALSE)!NominateVP]_vars
+VPNominationIn1789Step ==
+  \A p \in Persons :
+     (VPNomination(p) /\ "Executive" \in seatedBar) => G(NominateEdge, FALSE)!NominateVP
+VPNominationIn1789 == [][VPNominationIn1789Step]_vars
 
-VPNominationUnderXXV ==
-  [][\A p \in Persons :
-       (VPNomination(p) /\ "Executive" \in seatedBar) => G(NominateEdge, TRUE)!NominateVP]_vars
+VPNominationUnderXXVStep ==
+  \A p \in Persons :
+     (VPNomination(p) /\ "Executive" \in seatedBar) => G(NominateEdge, TRUE)!NominateVP
+VPNominationUnderXXV == [][VPNominationUnderXXVStep]_vars
 
-VPNominationNoPresident ==
-  [][\A p \in Persons : VPNomination(p) => G(NominateEdge, TRUE)!NominateVP]_vars
+VPNominationNoPresidentStep ==
+  \A p \in Persons : VPNomination(p) => G(NominateEdge, TRUE)!NominateVP
+VPNominationNoPresident == [][VPNominationNoPresidentStep]_vars
 
-VPConsentIsConfirm ==
-  [][\A p \in Persons :
-       (/\ Consent(p, "VicePresident")
-        /\ "VicePresident" \notin seatedBar
-        /\ seatedBar' = seatedBar \cup {"VicePresident"}
-        /\ nominatedBar' = nominatedBar \ {"VicePresident"}
-        /\ trialBar' = trialBar)
-         => G(ConfirmEdge, TRUE)!ConfirmVP]_vars
+VPConsentIsConfirmStep ==
+  \A p \in Persons :
+     (/\ Consent(p, "VicePresident")
+      /\ "VicePresident" \notin seatedBar
+      /\ seatedBar' = seatedBar \cup {"VicePresident"}
+      /\ nominatedBar' = nominatedBar \ {"VicePresident"}
+      /\ trialBar' = trialBar)
+       => G(ConfirmEdge, TRUE)!ConfirmVP
+VPConsentIsConfirm == [][VPConsentIsConfirmStep]_vars
 
 ImpeachOf(o) == G(G0!ImpeachEdge(o), FALSE)!Impeach(o)
 
-FirstImpeachment ==
-  [][\A p \in Persons, o \in Offices :
-       (Impeach(p) /\ impeached = {} /\ HeldBy(p) = {o}) => ImpeachOf(o)]_vars
+FirstImpeachmentStep ==
+  \A p \in Persons, o \in Offices :
+     (Impeach(p) /\ impeached = {} /\ HeldBy(p) = {o}) => ImpeachOf(o)
+FirstImpeachment == [][FirstImpeachmentStep]_vars
 
-AnyImpeachment ==
-  [][\A p \in Persons : Impeach(p) => \E o \in Offices : ImpeachOf(o)]_vars
+AnyImpeachmentStep ==
+  \A p \in Persons : Impeach(p) => \E o \in Offices : ImpeachOf(o)
+AnyImpeachment == [][AnyImpeachmentStep]_vars
 
 ConvictOf(o) == G(G0!ImpeachEdge(o), FALSE)!Convict
 AcquitOf(o)  == G(G0!ImpeachEdge(o), FALSE)!Acquit
 
-SimpleConviction ==
-  [][\A p \in Persons, dq \in BOOLEAN, o \in Offices :
-       (/\ Convict(p, dq) /\ impeached = {p} /\ HeldBy(p) = {o}
-        /\ \A q \in Persons : <<q, o>> \in holds => q = p
-        /\ holds' = holds \ {<<p, o>>} /\ pending' = pending)
-         => ConvictOf(o)]_vars
+SimpleConvictionStep ==
+  \A p \in Persons, dq \in BOOLEAN, o \in Offices :
+     (/\ Convict(p, dq) /\ impeached = {p} /\ HeldBy(p) = {o}
+      /\ \A q \in Persons : <<q, o>> \in holds => q = p
+      /\ holds' = holds \ {<<p, o>>} /\ pending' = pending)
+       => ConvictOf(o)
+SimpleConviction == [][SimpleConvictionStep]_vars
 
-AnyConviction ==
-  [][\A p \in Persons, dq \in BOOLEAN :
-       Convict(p, dq) => \E o \in Offices : ConvictOf(o)]_vars
+AnyConvictionStep ==
+  \A p \in Persons, dq \in BOOLEAN :
+     Convict(p, dq) => \E o \in Offices : ConvictOf(o)
+AnyConviction == [][AnyConvictionStep]_vars
 
-SimpleAcquittal ==
-  [][\A p \in Persons, o \in Offices :
-       (Acquit(p) /\ impeached = {p} /\ HeldBy(p) = {o}) => AcquitOf(o)]_vars
+SimpleAcquittalStep ==
+  \A p \in Persons, o \in Offices :
+     (Acquit(p) /\ impeached = {p} /\ HeldBy(p) = {o}) => AcquitOf(o)
+SimpleAcquittal == [][SimpleAcquittalStep]_vars
 
-AnyAcquittal ==
-  [][\A p \in Persons : Acquit(p) => \E o \in Offices : AcquitOf(o)]_vars
+AnyAcquittalStep ==
+  \A p \in Persons : Acquit(p) => \E o \in Offices : AcquitOf(o)
+AnyAcquittal == [][AnyAcquittalStep]_vars
+
+-----------------------------------------------------------------------------
+(* Witnesses: each must be violated. The properties that hold are          *)
+(* implications; these show that each act they name is some step here.     *)
+
+NeverElectPresident     == [][~G(Electors("Executive"), FALSE)!ElectPresident]_vars
+NeverElectVicePresident == [][~G(Electors("VicePresident"), FALSE)!ElectVicePresident]_vars
+NeverPresidentLeaves    == [][~G(G0!NoEdge, FALSE)!PresidentLeaves]_vars
+NeverSucceed            == [][~G(Succession, FALSE)!Succeed]_vars
+NeverNominateVP         == [][~G(NominateEdge, TRUE)!NominateVP]_vars
+NeverConfirmVP          == [][~G(ConfirmEdge, TRUE)!ConfirmVP]_vars
+NeverImpeach            == [][~\E o \in Offices : ImpeachOf(o)]_vars
+NeverConvict            == [][~\E o \in Offices : ConvictOf(o)]_vars
+NeverAcquit             == [][~\E o \in Offices : AcquitOf(o)]_vars
 
 =============================================================================
