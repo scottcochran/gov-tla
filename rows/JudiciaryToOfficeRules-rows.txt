@@ -1,6 +1,6 @@
 # Rows for scripts/tlc_rows.py: name mut spec kind property expected [KEY=value ...]
 # module: JudiciaryToOfficeRules
-# title: JudiciaryToOfficeRules.tla - DRAFT: Judiciary.tla read as OfficeRules.tla (a refinement mapping; TLC only)
+# title: JudiciaryToOfficeRules.tla - Judiciary.tla read as OfficeRules.tla (a refinement mapping)
 # expected: Refines (K!Spec) and KSafety HOLD unmutated. Refines is COUNTEREXAMPLE under M_INCOMPAT and M_DISQUAL, which remove
 # expected: guards the kernel has, and under M_NOIMPEACH (a conviction with no impeachment). It HOLDS under M_CHASE (a vote),
 # expected: M_CONFIRM_RECHECK and M_CHIEF_RECHECK: a conviction here withdraws the convicted's nominations, so the re-checks
