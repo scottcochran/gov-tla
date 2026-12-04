@@ -73,6 +73,7 @@ practice.
 | `Elections.tla` | 579 | 24 | 24 | 1,145 |
 | `SenateRules.tla` | 53 | 4 | 8 | 201 |
 | `NPVIC.tla` | 117 | 9 | 14 | 791 |
+| `GovernmentNorms.tla` | 162 | 1 | 10 | 516 |
 
 Every flip test fails as required: with one mutation hypothesis flipped
 to `Mut = "M_X"`, each proof breaks in the lemma of the property that
@@ -768,6 +769,70 @@ The original properties are kept, unchanged, as
 `GrantCyclesPassThroughPeopleOrStates` and `GrantFollowsChain`. The rows
 `r-o-none-acyclic` and `r-o-none-chain` expect, and get, a counterexample
 under `Mut = "none"`. They replace `Government_strict.cfg`.
+
+### `GovernmentNorms.tla` — norms over the authority graph
+
+Not constitutional text either: what the law of `Government.tla` leaves to
+convention. A norm here is a guard the law does not impose. The module
+extends `Government.tla` and edits nothing in it, and models one norm,
+compliance with the courts.
+
+In `Government.tla` a court that strikes a statutory edge takes it out of
+the graph, and an act fires only an edge in the graph. A ruling there
+enforces itself. This module keeps the graph as the law the courts have
+declared and adds the one act the law does not allow: `Defy`, the holder
+of a struck edge acting on it as if the ruling had not been made. A
+constant, `Norms`, is the set of norms in force, and each row runs with
+the norm or without it.
+
+| Norm | Forbids | Binds | Property |
+|---|---|---|---|
+| `ComplyWithCourts` | `Defy`: acting on an edge a ruling took out of the graph | whoever held the struck edge: Congress (appointment, legislative veto, a judge's pay) and the President (for-cause removal, executive power, direction) | `RulingsBind` |
+
+| Added | What it is |
+|---|---|
+| `struck` | every edge a ruling has taken out of the graph; append-only |
+| `defied` | every struck edge an official has acted on while it was out of the graph; append-only |
+| `Defy` | the act the norm forbids; it records the act and no effect of it |
+| `RulingsBind` | `defied = {}`: holds with the norm, fails without it |
+| `RulingsAreRecorded` | whatever a `Review` step removes from the graph is in `struck` afterwards |
+
+The rows run every property of both modules with the norm and without it,
+at one agency under `LawRowsBound` and at one inferior court, the
+configurations of `Government.tla`'s a- and c- rows. The summary table's
+one mutation is `Government.tla`'s `M_UPHOLD`: this module adds none. Its
+10 witnesses are the unmutated rows on a `Never…` property, all violated:
+a ruling removes an edge under either setting, and without the norm each
+kind of struck provision is acted on.
+
+What it shows:
+
+- **Three properties notice that rulings are ignored.** Without the norm
+  `RulingsBind` fails, and with it `ActsFollowEdges` and
+  `EveryActIsAnEdge`: a defiant act is off the graph. Every other property
+  of `Government.tla` holds, among them the five doctrine properties and
+  `UnconstitutionalEdgesAreStruck`. Each is over the graph and over what
+  courts uphold, and says nothing of what officials then do.
+- **With the norm, nothing is added.** `NormSpec => Spec` is proved: every
+  step is a step of `Government.tla`, so each of its theorems holds here.
+- **Defiance needs a ruling.** Under `M_UPHOLD` no court strikes anything,
+  and `RulingsBind` holds even without the norm.
+
+The proof (`GovernmentNorms_proof.tla`) extends `Government_proof.tla` and
+cites its lemmas. A norm is a hypothesis, as a mutation is: `RulingsBind`
+and the refinement assume `ComplyWithCourts`; the type invariant,
+`RulingsAreRecorded` and, under `Mut = "none"`, every proved safety
+property of `Government.tla` except `ActsFollowEdges` are proved whatever
+`Norms` is. That `ActsFollowEdges` fails without the norm is TLC's
+counterexample. Liveness and the two action properties of
+`Government.tla` are checked here, not proved.
+
+Abstracted: contempt, mandamus and every other means a court has to
+enforce a ruling; the difference between a party to a case and everyone
+else its reasoning reaches (a struck edge is struck for all); and the
+effect of a defiant act. An edge that was struck, re-enacted and then
+repealed counts as struck. Not modelled, and no claim either way: whether
+any official has defied or would defy a court.
 
 ## Findings
 

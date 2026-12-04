@@ -252,7 +252,8 @@ LEMMA ShapeAlwaysNorm == NormSpec => []Shape
   BY NormShapeAlways, <1>1, PTL
 
 \* Government_proof's FlagInv without its first conjunct, the one an act of
-\* defiance breaks. The proof of its step is NextFlags's, on this invariant.
+\* defiance breaks. The proof of its step is NextFlags's, on this invariant,
+\* with FireStray cited once, in <1>0.
 LawFlagInv ==
   /\ Mut # "M_INACTIVE" => "Vacant" \notin stray
   /\ Mut # "M_OFFEDGE"  => "GoodBehaviour" \notin breaches
@@ -262,10 +263,14 @@ LawFlagInv ==
 LEMMA NextLawFlags ==
   ASSUME TypeOK, StatutesShaped, LawFlagInv, [Next]_vars
   PROVE  LawFlagInv'
+\* The one place the Vacant conjunct meets its guard: Held, which M_INACTIVE removes.
+<1>0. ASSUME NEW f, Fire(f)
+      PROVE  Mut # "M_INACTIVE" => ("Vacant" \in stray' => "Vacant" \in stray)
+  BY <1>0, FireStray
 <1>1. CASE UNCHANGED <<stray, breaches>>
   BY <1>1 DEF LawFlagInv
 <1>2. CASE (\E e : Fire(e)) /\ UNCHANGED breaches
-  BY <1>2, FireStray DEF LawFlagInv
+  BY <1>2, <1>0 DEF LawFlagInv
 <1>3. ASSUME NEW op \in Ops, Pass(op) PROVE LawFlagInv'
   BY <1>3, <1>2 DEF Pass
 <1>4. CASE Sign \/ Override \/ Veto \/ PocketVeto \/ Adjourn \/ Convene \/ ConveneByPresident
@@ -286,7 +291,7 @@ LEMMA NextLawFlags ==
   <2>3. breaches' \subseteq breaches \cup {"PocketVeto"}
     BY <1>6 DEF Lapse
   <2> QED
-    BY <2>1, <2>2, <2>3, FireStray DEF LawFlagInv, Doctrines
+    BY <2>1, <2>2, <2>3, <1>0 DEF LawFlagInv, Doctrines
 <1>7. ASSUME NEW n \in Agencies \cup Courts,
              Nominate(n) \/ Consent(n) \/ Reject(n) \/ Remove(n) \/ Resign(n)
       PROVE  LawFlagInv'
@@ -302,7 +307,7 @@ LEMMA NextLawFlags ==
     <3>3. breaches' \subseteq breaches \cup {"GoodBehaviour"}
       BY <2>3 DEF Remove
     <3> QED
-      BY <3>1, <3>2, <3>3, FireStray DEF LawFlagInv, Doctrines
+      BY <3>1, <3>2, <3>3, <1>0 DEF LawFlagInv, Doctrines
   <2> QED
     BY <1>7, <2>1, <2>2, <2>3
 <1>8. ASSUME NEW n \in Offices \cup {"Judiciary"}, Impeach(n) PROVE LawFlagInv'
@@ -319,7 +324,7 @@ LEMMA NextLawFlags ==
   <2>4. ViolatedBy(e) \subseteq Doctrines
     BY DEF ViolatedBy
   <2> QED
-    BY <2>1, <2>2, <2>3, <2>4, FireStray DEF LawFlagInv, Doctrines
+    BY <2>1, <2>2, <2>3, <2>4, <1>0 DEF LawFlagInv, Doctrines
 <1>11. ASSUME NEW x \in AmendIds, Propose(x) \/ Ratify(x) PROVE LawFlagInv'
   BY <1>11, <1>2 DEF Propose, Ratify
 <1> QED
