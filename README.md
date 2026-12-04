@@ -75,6 +75,13 @@ practice.
 | `NPVIC.tla` | 117 | 9 | 14 | 791 |
 | `GovernmentNorms.tla` | 162 | 1 | 10 | 546 |
 
+A mapping relates two of these modules and has no mutations of its own:
+its rows run the mapped module's.
+
+| Mapping | Reads | As | TLC rows (all as expected) | Witnesses | Proof obligations (all proved) |
+|---|---|---|---|---|---|
+| `SenateRulesToConstitution.tla` | `SenateRules.tla` | `Constitution.tla` | 19 | 3 | 259 |
+
 Every flip test fails as required: with one mutation hypothesis flipped
 to `Mut = "M_X"`, each proof breaks in the lemma of the property that
 mutation must break.
@@ -546,6 +553,66 @@ when it is taken up), the motion to proceed, the thirty hours after
 cloture, amendments, holds, unanimous consent, the "talking" filibuster,
 vacancies, the Vice President's casting vote, the Byrd rule, and raising
 the threshold again.
+
+### `SenateRulesToConstitution.tla` — the Senate's rules read as Article I §7
+
+A refinement mapping, and the first module here to use `INSTANCE`. It
+extends `SenateRules.tla`, instantiates `Constitution.tla` over that
+module's state, and edits neither. `SenateRules.tla`'s header says "every
+Pass here is a PassChamber for the Senate there"; this module states that
+and checks it.
+
+Constitution's Senate is the Senators; its bills are the bills and
+reconciliation bills; it has no House, States, offices or amendments, and
+nobody is elected. A bill is Unintroduced until the Senate takes it up and
+then Pending, and the Senate is in its `passed` set when its stage is
+"Passed".
+
+| Step in `SenateRules.tla` | Step in `Constitution.tla` |
+|---|---|
+| `Proceed(m, n)`, `m` a bill | `Introduce(m, "Senate")` |
+| `Pass(m)`, `m` a bill | `PassChamber(m, "Senate", support[m])` |
+| cloture, the debate limit, a rejection, a change of threshold, and every step on a nomination | none (a stutter) |
+
+| Property | Says | Under `M_NO_MAJORITY` |
+|---|---|---|
+| `Refines` | `C!Spec`: every behaviour, so read, is a behaviour of `Constitution.tla` | holds |
+| `PassIsPassChamber` | a `Pass` on a bill is `PassChamber` with the bill's own support as the ayes | fails |
+| `ConfirmIsConsentVote` | a `Pass` on a nomination has the majority `Consent` requires | holds |
+
+What it shows:
+
+- **The refinement does not notice a bill passed on a minority.**
+  `Refines` holds with the majority guard removed, checked and proved.
+  `Constitution.tla`'s `Next` takes a vote's count as "for some `n`" and
+  records none, so a minority passage here is still a `PassChamber`
+  there, for another count. The proof names the whole Senate as that
+  count. A refinement into a module that does not record a vote says
+  nothing about the vote.
+- **The claim that does depend on the guard names its witness.**
+  `PassIsPassChamber` ties the count to the bill's support. It is proved
+  under `Mut # "M_NO_MAJORITY"`, TLC breaks it under `M_NO_MAJORITY`, and
+  the flip test fails in its lemma.
+- **Outside reconciliation, the majority at passage is a second check.**
+  Debate on a bill or a nomination closes only by cloture, and cloture at
+  either threshold is at least a majority. So `ConfirmIsConsentVote` holds
+  under every mutation, and with no reconciliation bill
+  `PassIsPassChamber` holds under `M_NO_MAJORITY` too. The guard matters
+  only for the one kind of measure whose debate ends without a vote.
+
+The proof (`SenateRulesToConstitution_proof.tla`) extends
+`SenateRules_proof.tla`. It proves `Constitution.tla`'s eight named
+assumptions as they read under the substitution, since an `INSTANCE` does
+not assert them. `Constitution.tla` extends `FiniteSets`, so the instance
+has its own `C!Cardinality` and `C!IsFiniteSet`, which the prover does not
+identify with this module's; two lemmas say they are the same.
+
+Not shown: nominations as `Consent` (it needs a nominee, the nominee a
+President, and no step here is an election, so a nomination's steps are
+stutters); anything the House does, so no bill is ever presented; a bill
+that comes from the House, or a revenue bill; `Constitution.tla`'s own
+mutations (the instance is `Mut = "none"`); and liveness. See
+[`docs/SENATE-REFINEMENT-FINDINGS-2026.12.04.md`](docs/SENATE-REFINEMENT-FINDINGS-2026.12.04.md).
 
 ### `NPVIC.tla` — the National Popular Vote compact
 

@@ -1,0 +1,45 @@
+# Rows for scripts/tlc_rows.py: name mut spec kind property expected [KEY=value ...]
+# module: SenateRulesToConstitution
+# title: SenateRulesToConstitution.tla - SenateRules.tla read as Constitution.tla (a refinement mapping)
+# expected: Refines (C!Spec, Constitution.tla instantiated over SenateRules' state) HOLDS under "none" and under every mutation,
+# expected: M_NO_MAJORITY included: Constitution's Next takes a vote's count as "for some n" and records none, so the refinement
+# expected: does not notice a bill passed on a minority.
+# expected: PassIsPassChamber (a Pass step on a bill is C!PassChamber with the bill's own support as the ayes) HOLDS under "none",
+# expected: M_PREVIOUS_QUESTION, M_TIME_LIMIT and M_CONSTITUTIONAL_OPTION and is COUNTEREXAMPLE under M_NO_MAJORITY.
+# expected: The counterexample is a reconciliation bill, the one measure whose debate ends without a vote: with none
+# expected: (Reconciliations = {}) PassIsPassChamber HOLDS under M_NO_MAJORITY.
+# expected: ConfirmIsConsentVote (a Pass step on a nomination has a majority of Constitution's Senate) HOLDS under "none" and
+# expected: under every mutation, M_NO_MAJORITY included: debate on a nomination closes only by cloture, cloture needs at least
+# expected: a majority, and one mutation is in force at a time.
+# expected: Each Never... witness is COUNTEREXAMPLE unmutated: the mapped state moves.
+#
+# Constants: as rows/SenateRules-rows.txt (seven Senators, so a majority is short of three-fifths), and NoOne.
+# const: Senators = {s1, s2, s3, s4, s5, s6, s7}
+# const: Legislation = {law}
+# const: Nominations = {nom}
+# const: Reconciliations = {rec}
+# const: NoOne = NoOne
+# --- the refinement: holds under every mutation
+r-none                       none                     Spec         PROPERTY  Refines                    HOLDS
+r-pq                         M_PREVIOUS_QUESTION      Spec         PROPERTY  Refines                    HOLDS
+r-time                       M_TIME_LIMIT             Spec         PROPERTY  Refines                    HOLDS
+r-nomaj                      M_NO_MAJORITY            Spec         PROPERTY  Refines                    HOLDS
+r-constopt                   M_CONSTITUTIONAL_OPTION  Spec         PROPERTY  Refines                    HOLDS
+# --- the step with its witness: M_NO_MAJORITY breaks it
+p-none                       none                     Spec         PROPERTY  PassIsPassChamber          HOLDS
+p-pq                         M_PREVIOUS_QUESTION      Spec         PROPERTY  PassIsPassChamber          HOLDS
+p-time                       M_TIME_LIMIT             Spec         PROPERTY  PassIsPassChamber          HOLDS
+p-nomaj                      M_NO_MAJORITY            Spec         PROPERTY  PassIsPassChamber          COUNTEREXAMPLE
+p-constopt                   M_CONSTITUTIONAL_OPTION  Spec         PROPERTY  PassIsPassChamber          HOLDS
+# --- with no reconciliation bill, M_NO_MAJORITY removes nothing: every other debate ends by cloture
+p-nomaj-norec                M_NO_MAJORITY            Spec         PROPERTY  PassIsPassChamber          HOLDS           Reconciliations={}
+# --- a confirmation has the vote Consent requires, under every mutation: cloture already took a majority
+n-none                       none                     Spec         PROPERTY  ConfirmIsConsentVote       HOLDS
+n-pq                         M_PREVIOUS_QUESTION      Spec         PROPERTY  ConfirmIsConsentVote       HOLDS
+n-time                       M_TIME_LIMIT             Spec         PROPERTY  ConfirmIsConsentVote       HOLDS
+n-nomaj                      M_NO_MAJORITY            Spec         PROPERTY  ConfirmIsConsentVote       HOLDS
+n-constopt                   M_CONSTITUTIONAL_OPTION  Spec         PROPERTY  ConfirmIsConsentVote       HOLDS
+# --- witnesses: each must be violated
+w-introduced                 none                     Spec         INVARIANT NeverIntroduced            COUNTEREXAMPLE
+w-senatepassed               none                     Spec         INVARIANT NeverSenatePassed          COUNTEREXAMPLE
+w-moves                      none                     Spec         PROPERTY  NeverMoves                 COUNTEREXAMPLE
