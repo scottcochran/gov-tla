@@ -1,2 +1,3 @@
 # Modules with no proof module, and why. One line each: <Module>: <reason>.
 # scripts/proof_sync.py prints the reason, and fails on a module with neither a proof nor a line here.
+NPVICToElections: a spike, checked by TLC only. It maps the appointment alone and shows where NPVIC.tla's Appoint is not a step of Elections.tla's; there is no refinement to prove (docs/NPVIC-ELECTIONS-SPIKE-FINDINGS-2026.12.04.md).
