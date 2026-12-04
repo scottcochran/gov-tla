@@ -9,11 +9,12 @@ Build-time checks (each raises, so the generator prints ERROR, like a gate):
   - every digest on a results file's Modules: line equals the sha256 of that file in specs/ now;
   - a proof results file's TLC results line names the module's named TLC results file, by its sha256.
 
-Amended twice: 2026.11.25 for the Elections proof fix, and 2026.11.29 for the rows at medium constants
-(docs/MEDIUM-CONSTANTS-FINDINGS-2026.11.29.md § 5), whose commit it now links at; that commit holds the Elections
-fix too.
+Amended four times: 2026.11.25 for the Elections proof fix; 2026.11.29 for the rows at medium constants
+(docs/MEDIUM-CONSTANTS-FINDINGS-2026.11.29.md § 5); 2026.11.29 for NPVIC.tla, the seventh module; and 2026.12.04 for
+GovernmentNorms.tla, the eighth, whose commit (corpus.PIN_NORMS) it now links at. That commit descends from the
+other three.
 """
-from lib import Canvas, STATUS, text_width, linked, poster_link, POSTER_MODULE, STATE_NPVIC, AMENDED_NPVIC_A1
+from lib import Canvas, STATUS, text_width, linked, poster_link, POSTER_MODULE, STATE_NORMS, AMENDED_NORMS_A1
 import corpus as C
 
 ID, SLUG = "A1", "evidence-chain"
@@ -110,11 +111,11 @@ def build():
     tot_obl = sum(d["read"]["obligations"] for d in D.values())
     gaps = C.proof_gaps()
 
-    c = Canvas(ID, "How every count in the README is made: seven modules, two results files each, and the build "
+    c = Canvas(ID, "How every count in the README is made: eight modules, two results files each, and the build "
                "that checks the README against them",
                f"Each module is checked by TLC from its row list and proved by TLAPS in a proof module that extends "
                f"it; each run writes a dated results file that is never edited. **{n(tot_rows)} TLC rows, every one "
-               f"as expected, and {n(tot_obl)} proof obligations, every one proved**, read from the fourteen named "
+               f"as expected, and {n(tot_obl)} proof obligations, every one proved**, read from the sixteen named "
                f"files below when this diagram is built. The build fails if any README count, digest or file name "
                f"disagrees. **Liveness and `Government.tla`'s global reachability claims are checked, not proved**, "
                f"and none of it is a claim about law or practice.",
@@ -124,7 +125,7 @@ def build():
                ".github/workflows/checks.yml; docs/ASSESSMENT.md § Strengths, point 2; PROOF-GAPS.txt; "
                + "; ".join(f"{d['tf']}, {d['pf']}" for d in D.values())
                + "; specs/*.tla digests compared at build time",
-               state=STATE_NPVIC, note=AMENDED_NPVIC_A1, pin=C.PIN_NPVIC)
+               state=STATE_NORMS, note=AMENDED_NORMS_A1, pin=C.PIN_NORMS)
     X0, X1 = c.x0, c.x1
     WW = X1 - X0
     y = c.y
@@ -256,10 +257,10 @@ def build():
     for m in C.MODULES:
         r, d = readme[m], D[m]
         rd = d["read"]
-        rows.append([f"{m}.tla", linked(C.file_url(d["tf"], C.PIN_NPVIC), n(r["rows"])),
+        rows.append([f"{m}.tla", linked(C.file_url(d["tf"], C.PIN_NORMS), n(r["rows"])),
                      linked(poster_link(PID[m], "mutations"), str(r["mutations"])),
                      linked(poster_link(PID[m], "witnesses"), str(r["witnesses"])),
-                     linked(C.file_url(d["pf"], C.PIN_NPVIC), n(r["obligations"])),
+                     linked(C.file_url(d["pf"], C.PIN_NORMS), n(r["obligations"])),
                      f"[[teal|{n(rd['rows'])}]] rows · [[violet|{rd['mutations']}]] mutations · "
                      f"[[green|{rd['witnesses']}]] witnesses · [[blue|{n(rd['obligations'])}]] obligations: all "
                      f"equal",

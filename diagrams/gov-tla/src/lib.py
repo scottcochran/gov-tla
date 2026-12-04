@@ -45,6 +45,11 @@ AMENDED_MEDIUM_ROWS = ("amended 2026.11.29: four TLC rows at larger constants, o
 STATE_NPVIC = "State of record: gov-tla at 6229dd1 (2026.11.29, PR #24), tracked files only"
 AMENDED_NPVIC_A1 = (AMENDED_ELECTIONS + "; " + AMENDED_MEDIUM_ROWS + "; amended 2026.11.29: NPVIC.tla is the README summary table's seventh "
                     "module, with its two results files")
+# B8, drawn against the commit that holds GovernmentNorms.tla and its records (corpus.PIN_NORMS), and A1, amended
+# against it.
+STATE_NORMS = "State of record: gov-tla at a8b7cbb (2026.12.04, PR #36), tracked files only"
+AMENDED_NORMS_A1 = (AMENDED_NPVIC_A1 + "; amended 2026.12.04: GovernmentNorms.tla is the README summary table's "
+                    "eighth module, with its two results files")
 AMENDED_NPVIC_B4 = (AMENDED_MEDIUM_ROWS + "; amended 2026.11.29: README § Government.tla opens by naming Constitution.tla, Judiciary.tla "
                     "and Executive.tla, where it said \"The other three modules\"")
 
@@ -99,7 +104,7 @@ STATUS = {
 TOP = "top"
 HALO_PAD = 7
 POSTER_MODULE = {"B1": "Constitution", "B2": "Judiciary", "B3": "Executive", "B4": "Government",
-                 "B5": "Elections", "B6": "SenateRules", "B7": "NPVIC"}
+                 "B5": "Elections", "B6": "SenateRules", "B7": "NPVIC", "B8": "GovernmentNorms"}
 POSTERS, ANCHORS_OF = {}, {}          # from the manifest: poster id -> file; file -> its anchors
 _ANCHOR = re.compile(r"[A-Za-z_][\w.-]*")
 _KEY = re.compile(r"([A-Za-z_][\w.-]*)(?:\([^`]*\))?")
