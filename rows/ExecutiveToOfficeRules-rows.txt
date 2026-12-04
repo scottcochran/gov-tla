@@ -1,0 +1,27 @@
+# Rows for scripts/tlc_rows.py: name mut spec kind property expected [KEY=value ...]
+# module: ExecutiveToOfficeRules
+# title: ExecutiveToOfficeRules.tla - DRAFT: Executive.tla read as OfficeRules.tla (a refinement mapping; TLC only)
+# expected: Refines (K!Spec) and KSafety HOLD unmutated. Refines is COUNTEREXAMPLE under M_PLACEMEN and M_DISQUAL, which remove
+# expected: guards the kernel has, and under M_SAMEPERSON: one person elected President and Vice President, convicted, succeeds
+# expected: to the Presidency in the step that removes them, which the kernel's Convict forbids. It HOLDS under M_NOVP and
+# expected: M_ACTWHILEFILLED. (M_PREFVRA is not run: without the acting limit the day count is unbounded.)
+# expected: NeverMoves is COUNTEREXAMPLE.
+#
+# Constants: Executive's row list (one Senator, three others, one agency, the six known charters, no treaty).
+# const: Persons = {sen, f, g, o}
+# const: House = {}
+# const: Senate = {sen}
+# const: Eligible = {f, g}
+# const: Agencies = {a1}
+# const: Treaties = {}
+# const: ActingLimit = 1
+# const: NoOne = NoOne
+# cfg: CONSTANT Charters <- KnownCharters
+x-refines            none               Spec  PROPERTY  Refines   HOLDS
+x-ksafety            none               Spec  INVARIANT KSafety   HOLDS
+x-placemen           M_PLACEMEN         Spec  PROPERTY  Refines   COUNTEREXAMPLE
+x-disqual            M_DISQUAL          Spec  PROPERTY  Refines   COUNTEREXAMPLE
+x-sameperson         M_SAMEPERSON       Spec  PROPERTY  Refines   COUNTEREXAMPLE
+x-novp               M_NOVP             Spec  PROPERTY  Refines   HOLDS
+x-actwhilefilled     M_ACTWHILEFILLED   Spec  PROPERTY  Refines   HOLDS
+x-moves              none               Spec  PROPERTY  NeverMoves COUNTEREXAMPLE

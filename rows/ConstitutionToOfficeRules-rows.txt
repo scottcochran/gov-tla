@@ -1,0 +1,38 @@
+# Rows for scripts/tlc_rows.py: name mut spec kind property expected [KEY=value ...]
+# module: ConstitutionToOfficeRules
+# title: ConstitutionToOfficeRules.tla - DRAFT: Constitution.tla read as OfficeRules.tla (a refinement mapping; TLC only)
+# expected: Refines (K!Spec) and KSafety HOLD unmutated. Refines is COUNTEREXAMPLE under each mutation that removes a guard the
+# expected: kernel has (M_INCOMPAT, M_DQ, M_VP_RECHECK, M_CONSENT_RECHECK, M_NO_REMOVAL, M_BLOUNT) and HOLDS under each that
+# expected: removes a rule it does not have (M_ONE_PERSON, M_XXII, M_CONVICT_VOTE, M_XXV_SENATE, M_PRO_FORMA).
+# expected: NeverMoves is COUNTEREXAMPLE.
+#
+# Constants: Constitution's row list with the legislative and Article V machines off, as its own office rows run.
+# const: Persons = {h1, s1, p1, p2}
+# const: House = {h1}
+# const: Senate = {s1}
+# const: Eligible = {p1, p2}
+# const: States = {t1, t2, t3, t4}
+# const: Bills = {}
+# const: RevenueBills = {}
+# const: Offices = {o1}
+# const: Amendments = {}
+# const: SuffrageAmendments = {}
+# const: NoOne = NoOne
+# cfg: CONSTRAINT ElectionsBound
+c-refines            none               Spec  PROPERTY  Refines   HOLDS
+c-ksafety            none               Spec  INVARIANT KSafety   HOLDS
+# --- mutations of a guard the kernel has: each must break the refinement
+c-incompat           M_INCOMPAT         Spec  PROPERTY  Refines   COUNTEREXAMPLE
+c-dq                 M_DQ               Spec  PROPERTY  Refines   COUNTEREXAMPLE
+c-vprecheck          M_VP_RECHECK       Spec  PROPERTY  Refines   COUNTEREXAMPLE
+c-consentrecheck     M_CONSENT_RECHECK  Spec  PROPERTY  Refines   COUNTEREXAMPLE
+c-noremoval          M_NO_REMOVAL       Spec  PROPERTY  Refines   COUNTEREXAMPLE
+c-blount             M_BLOUNT           Spec  PROPERTY  Refines   COUNTEREXAMPLE
+# --- mutations of a rule the kernel does not have: none may break it
+c-oneperson          M_ONE_PERSON       Spec  PROPERTY  Refines   HOLDS
+c-xxii               M_XXII             Spec  PROPERTY  Refines   HOLDS
+c-convictvote        M_CONVICT_VOTE     Spec  PROPERTY  Refines   HOLDS
+c-xxvsenate          M_XXV_SENATE       Spec  PROPERTY  Refines   HOLDS
+c-proforma           M_PRO_FORMA        Spec  PROPERTY  Refines   HOLDS
+# --- witness
+c-moves              none               Spec  PROPERTY  NeverMoves COUNTEREXAMPLE
