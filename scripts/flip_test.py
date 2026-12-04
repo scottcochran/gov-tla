@@ -26,7 +26,7 @@ import sys
 import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from tlc_rows import ROOT, SPECS, extends_chain, run_group  # noqa: E402
+from tlc_rows import ROOT, SPECS, module_chain, run_group  # noqa: E402
 
 
 def statement_spans(text):
@@ -71,7 +71,7 @@ def main(argv):
     for mut in argv[1:]:
         tmp = tempfile.mkdtemp(prefix=f"flip_{module}_{mut}_")
         try:
-            for m in extends_chain(proof):
+            for m in module_chain(proof):
                 shutil.copy(os.path.join(SPECS, m + ".tla"), tmp)
             path = os.path.join(tmp, proof + ".tla")
             text = open(path).read()

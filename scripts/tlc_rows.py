@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Run a module's TLC row list and write its dated results file.
 
-usage: scripts/tlc_rows.py rows/<Module>-rows.txt [-j N] [--only a,b] [--dry-run | --out PATH]
+usage: scripts/tlc_rows.py rows/<Module>-rows.txt [-j N] [--only a,b] [--timeout S]
+                           [--dry-run | --out PATH]
 
 The row list is the only input. Its header comments give the module, a title,
 the prose expectation, the default constants and any extra .cfg lines; each
@@ -29,9 +30,9 @@ count is not reproducible and is not printed: TLC checks temporal properties
 at intervals of the clock, so the number of states it has when it finds a
 violated PROPERTY differs with the machine and its load, and so does whether
 the search ended first. Such a row says "count not recorded". The
-results file names the checker and every repository module (specs/) in the
-EXTENDS chain by sha256, prints the rows, and is written as
-results/<Module>-results-<YYYY.MM.DD>.txt. A file is never overwritten: a
+results file names by sha256 the checker and every repository module
+(specs/) the module EXTENDS or reaches by INSTANCE, prints the rows, and is
+written as results/<Module>-results-<YYYY.MM.DD>.txt. A file is never overwritten: a
 rerun that reproduces it byte for byte says so, a rerun that differs is
 written beside it with a letter suffix, and a run with any row not as
 expected writes nothing. The script exits non-zero if the
@@ -40,7 +41,10 @@ not the pinned one (unless TLC_UNPINNED=1). --only and --dry-run run rows
 without writing a results file. --out PATH writes the file to PATH instead
 of results/, whether or not every row is as expected, and touches nothing
 in results/: CI uses it to compare a fresh run with the committed file
-(scripts/compare_results.py).
+(scripts/compare_results.py). --timeout S stops any row still running after
+S seconds and reports it as TIMEOUT, which is never as expected: a run cut
+short writes no file to results/ and exits non-zero, so a time-boxed run
+bounds the wait and cannot become evidence.
 """
 import concurrent.futures as cf
 import datetime
@@ -75,17 +79,47 @@ def pin(name, key):
     raise SystemExit(f"tools/{name} has no {key} line")
 
 
-def extends_chain(module, seen=None):
-    """The module and every repository module it EXTENDS, dependencies first."""
+def strip_comments(text):
+    """text without its comments ((* ... *), which nest, and \\* to the end of
+    the line) and with every string emptied, so that neither a comment mark
+    inside a string nor a keyword inside either is read as the module's."""
+    out, depth, i = [], 0, 0
+    while i < len(text):
+        two = text[i:i + 2]
+        if two == "(*":
+            depth, i = depth + 1, i + 2
+        elif depth:
+            depth, i = (depth - 1, i + 2) if two == "*)" else (depth, i + 1)
+        elif two == "\\*":
+            j = text.find("\n", i)
+            i = len(text) if j < 0 else j
+        elif text[i] == '"':
+            j = text.find('"', i + 1)
+            j = len(text) if j < 0 else j + 1
+            out.append('""')
+            i = j
+        else:
+            out.append(text[i])
+            i += 1
+    return "".join(out)
+
+
+def module_chain(module, seen=None):
+    """The module and every repository module it depends on, dependencies first.
+
+    A dependency is a module named after EXTENDS or after INSTANCE (with or
+    without a name, LOCAL or a WITH), outside a comment. A refinement reaches
+    its target through INSTANCE alone, and the target's digest belongs on the
+    Modules: line as much as an extended module's does.
+    """
     seen = [] if seen is None else seen
     path = os.path.join(SPECS, module + ".tla")
     if module in seen or not os.path.exists(path):
         return seen
-    text = open(path).read()
-    m = re.search(r"^EXTENDS\s+([^\n]*)", text, re.M)
-    if m:
-        for dep in [d.strip() for d in m.group(1).split(",")]:
-            extends_chain(dep, seen)
+    text = strip_comments(open(path).read())
+    for m in re.finditer(r"\bEXTENDS\s+(\w+(?:\s*,\s*\w+)*)|\bINSTANCE\s+(\w+)", text):
+        for dep in re.split(r"\s*,\s*", m.group(1) or m.group(2)):
+            module_chain(dep, seen)
     seen.append(module)
     return seen
 
@@ -157,7 +191,7 @@ def default_consts(meta):
     return out
 
 
-def run_row(module, meta, row):
+def run_row(module, meta, row, timeout=None):
     tmp = tempfile.mkdtemp(prefix=f"tlc_{row['name']}_")
     try:
         consts = dict(default_consts(meta))
@@ -172,7 +206,7 @@ def run_row(module, meta, row):
         cfg.append(("PROPERTY " if row["kind"] == "PROPERTY" else "INVARIANT ") + row["prop"])
         # TLC runs on a copy of the module chain in the temp directory, so the
         # trace files it writes after a counterexample never land in the tree.
-        for m in extends_chain(module):
+        for m in module_chain(module):
             shutil.copy(os.path.join(SPECS, m + ".tla"), tmp)
         cfg_path = os.path.join(tmp, "MC.cfg")
         open(cfg_path, "w").write("\n".join(cfg) + "\n")
@@ -188,7 +222,10 @@ def run_row(module, meta, row):
             cmd += ["-deadlock", "-simulate", f"num={o.get('num', '10000')}",
                     "-depth", o.get("depth", "40"), "-seed", o.get("seed", "1")]
         cmd.append(module + ".tla")
-        p = subprocess.run(cmd, cwd=tmp, capture_output=True, text=True)
+        try:
+            p = subprocess.run(cmd, cwd=tmp, capture_output=True, text=True, timeout=timeout)
+        except subprocess.TimeoutExpired:
+            return "TIMEOUT", "", False, ""
         out = p.stdout + p.stderr
         if "Deadlock reached" in out:
             verdict = "DEADLOCK"
@@ -240,6 +277,7 @@ def main(argv):
     args = [a for a in argv if not a.startswith("-")]
     jobs = 1
     only = None
+    timeout = None
     out_path = None
     dry = "--dry-run" in argv
     for i, a in enumerate(argv):
@@ -247,6 +285,8 @@ def main(argv):
             jobs = int(argv[i + 1]); args.remove(argv[i + 1])
         if a == "--only":
             only = set(argv[i + 1].split(",")); args.remove(argv[i + 1])
+        if a == "--timeout":
+            timeout = float(argv[i + 1]); args.remove(argv[i + 1])
         if a == "--out":
             out_path = os.path.abspath(argv[i + 1]); args.remove(argv[i + 1])
     if len(args) != 1:
@@ -269,7 +309,7 @@ def main(argv):
 
     results = [None] * len(rows)
     with cf.ThreadPoolExecutor(max_workers=jobs) as ex:
-        futs = {ex.submit(run_row, module, meta, r): i for i, r in enumerate(rows)}
+        futs = {ex.submit(run_row, module, meta, r, timeout): i for i, r in enumerate(rows)}
         for fut in cf.as_completed(futs):
             i = futs[fut]
             verdict, states, ok, out = fut.result()
@@ -281,8 +321,9 @@ def main(argv):
 
     bad = [r["name"] for r, (v, s, ok) in zip(rows, results) if not ok]
     errors = [r["name"] for r, (v, s, ok) in zip(rows, results) if v == "ERROR"]
+    late = [r["name"] for r, (v, s, ok) in zip(rows, results) if v == "TIMEOUT"]
     date = datetime.date.today().strftime("%Y.%m.%d")
-    chain = extends_chain(module)
+    chain = module_chain(module)
     lines = [
         f"gov-tla - {' '.join(meta['title']) or module + '.tla'}",
         f"TLC results {date}, generated by scripts/tlc_rows.py from {os.path.relpath(rows_path, ROOT)}; never edited",
@@ -301,7 +342,8 @@ def main(argv):
               ""]
     lines += [format_row(r, *res) for r, res in zip(rows, results)]
     lines += ["", f"{len(rows)} rows: {len(rows) - len(bad)} as expected, {len(bad)} not"
-              + (f" ({', '.join(bad)})" if bad else "") + f", {len(errors)} ERROR"]
+              + (f" ({', '.join(bad)})" if bad else "") + f", {len(errors)} ERROR"
+              + (f", {len(late)} TIMEOUT after {timeout:g}s" if late else "")]
     text = "\n".join(lines) + "\n"
 
     if out_path and not dry:

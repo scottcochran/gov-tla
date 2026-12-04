@@ -10,7 +10,8 @@ status are read; a backend's failure line is noise when another backend
 closed the obligation.
 
 The results file, results/<Module>-proof-results-<YYYY.MM.DD>.txt, prints
-the sha256 of every repository module in the EXTENDS chain on one Modules:
+the sha256 of every repository module the proof EXTENDS or reaches by
+INSTANCE on one Modules:
 line (dependencies first, the proof module last), the prover's identity and
 digest on a Prover: line, the TLC results file that holds the mutations'
 counterexamples, the named assumptions, every THEOREM with its statement,
@@ -39,7 +40,7 @@ import sys
 import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from tlc_rows import ROOT, SPECS, extends_chain, pin, run_group, sha256  # noqa: E402
+from tlc_rows import ROOT, SPECS, module_chain, pin, run_group, sha256  # noqa: E402
 
 
 def prover_binary():
@@ -113,7 +114,7 @@ def main(argv):
 
     # Read what the results file will describe before the prover runs, so an
     # edit made during the run cannot make the file describe text it did not prove.
-    chain = extends_chain(proof)
+    chain = module_chain(proof)
     digests = [(m, sha256(os.path.join(SPECS, m + ".tla"))) for m in chain]
     text = open(proof_path).read()
     tlc = sorted(glob.glob(os.path.join(ROOT, "results", f"{module}-results-*.txt")))
