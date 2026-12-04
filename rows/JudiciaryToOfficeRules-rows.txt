@@ -1,0 +1,30 @@
+# Rows for scripts/tlc_rows.py: name mut spec kind property expected [KEY=value ...]
+# module: JudiciaryToOfficeRules
+# title: JudiciaryToOfficeRules.tla - Judiciary.tla read as OfficeRules.tla (a refinement mapping)
+# expected: Refines (K!Spec) and KSafety HOLD unmutated. Refines is COUNTEREXAMPLE under M_INCOMPAT and M_DISQUAL, which remove
+# expected: guards the kernel has, and under M_NOIMPEACH (a conviction with no impeachment). It HOLDS under M_CHASE (a vote),
+# expected: M_CONFIRM_RECHECK and M_CHIEF_RECHECK: a conviction here withdraws the convicted's nominations, so the re-checks
+# expected: guard a nominee seated elsewhere, which the kernel allows, and not one disqualified since.
+# expected: NeverMoves is COUNTEREXAMPLE.
+#
+# Constants: Judiciary's judge-side profile (two courts, one seat, no cases).
+# const: Persons = {p1, p2, s1}
+# const: House = {h1}
+# const: Senate = {s1}
+# const: States = {S1}
+# const: CourtIds = {SC, c1}
+# const: SupremeCourt = SC
+# const: Cases = {}
+# const: Kinds = {}
+# const: MaxSeats = 1
+# const: MaxSalary = 0
+# const: NoOne = NoOne
+j-refines            none               Spec  PROPERTY  Refines   HOLDS
+j-ksafety            none               Spec  INVARIANT KSafety   HOLDS
+j-incompat           M_INCOMPAT         Spec  PROPERTY  Refines   COUNTEREXAMPLE
+j-disqual            M_DISQUAL          Spec  PROPERTY  Refines   COUNTEREXAMPLE
+j-noimpeach          M_NOIMPEACH        Spec  PROPERTY  Refines   COUNTEREXAMPLE
+j-chase              M_CHASE            Spec  PROPERTY  Refines   HOLDS
+j-confirmrecheck     M_CONFIRM_RECHECK  Spec  PROPERTY  Refines   HOLDS
+j-chiefrecheck       M_CHIEF_RECHECK    Spec  PROPERTY  Refines   HOLDS
+j-moves              none               Spec  PROPERTY  NeverMoves COUNTEREXAMPLE

@@ -1,0 +1,60 @@
+# Rows for scripts/tlc_rows.py: name mut spec kind property expected [KEY=value ...]
+# module: OfficeRules
+# title: OfficeRules.tla - who may hold an office (incompatibility, disqualification, impeachment), as the detailed modules share it
+# expected: Mut = "none" HOLDS on TypeOK, Safety and each of the four properties.
+# expected: Each mutation is COUNTEREXAMPLE on the properties it is listed against and HOLDS on every other, and on TypeOK:
+# expected: M_INCOMPAT breaks Incompatibility and OnlyOfficersTried; M_DQ and M_RECHECK Disqualification;
+# expected: M_NO_REMOVAL ConvictionRemoves and Disqualification; M_BLOUNT OnlyOfficersTried.
+# expected: Every Never... witness is COUNTEREXAMPLE unmutated.
+#
+# Constants: two persons who are not members and one who is; two offices. CONSTRAINT OnePending: at most one nomination
+# pending, which cuts the space and removes no guard.
+# const: Persons = {p1, p2, m1}
+# const: Legislators = {m1}
+# const: Offices = {o1, o2}
+# cfg: CONSTRAINT OnePending
+# --- none
+k-type          none          Spec  INVARIANT TypeOK             HOLDS
+k-incompat      none          Spec  INVARIANT Incompatibility    HOLDS
+k-disq          none          Spec  INVARIANT Disqualification   HOLDS
+k-removes       none          Spec  INVARIANT ConvictionRemoves  HOLDS
+k-tried         none          Spec  INVARIANT OnlyOfficersTried  HOLDS
+k-safety        none          Spec  INVARIANT Safety             HOLDS
+# --- M_INCOMPAT: breaks Incompatibility and OnlyOfficersTried
+inc-type        M_INCOMPAT    Spec  INVARIANT TypeOK             HOLDS
+inc-incompat    M_INCOMPAT    Spec  INVARIANT Incompatibility    COUNTEREXAMPLE
+inc-disq        M_INCOMPAT    Spec  INVARIANT Disqualification   HOLDS
+inc-removes     M_INCOMPAT    Spec  INVARIANT ConvictionRemoves  HOLDS
+inc-tried       M_INCOMPAT    Spec  INVARIANT OnlyOfficersTried  COUNTEREXAMPLE
+# --- M_DQ: breaks Disqualification
+dq-type         M_DQ          Spec  INVARIANT TypeOK             HOLDS
+dq-incompat     M_DQ          Spec  INVARIANT Incompatibility    HOLDS
+dq-disq         M_DQ          Spec  INVARIANT Disqualification   COUNTEREXAMPLE
+dq-removes      M_DQ          Spec  INVARIANT ConvictionRemoves  HOLDS
+dq-tried        M_DQ          Spec  INVARIANT OnlyOfficersTried  HOLDS
+# --- M_RECHECK: breaks Disqualification
+re-type         M_RECHECK     Spec  INVARIANT TypeOK             HOLDS
+re-incompat     M_RECHECK     Spec  INVARIANT Incompatibility    HOLDS
+re-disq         M_RECHECK     Spec  INVARIANT Disqualification   COUNTEREXAMPLE
+re-removes      M_RECHECK     Spec  INVARIANT ConvictionRemoves  HOLDS
+re-tried        M_RECHECK     Spec  INVARIANT OnlyOfficersTried  HOLDS
+# --- M_NO_REMOVAL: breaks ConvictionRemoves and Disqualification
+nr-type         M_NO_REMOVAL  Spec  INVARIANT TypeOK             HOLDS
+nr-incompat     M_NO_REMOVAL  Spec  INVARIANT Incompatibility    HOLDS
+nr-disq         M_NO_REMOVAL  Spec  INVARIANT Disqualification   COUNTEREXAMPLE
+nr-removes      M_NO_REMOVAL  Spec  INVARIANT ConvictionRemoves  COUNTEREXAMPLE
+nr-tried        M_NO_REMOVAL  Spec  INVARIANT OnlyOfficersTried  HOLDS
+# --- M_BLOUNT: breaks OnlyOfficersTried
+bl-type         M_BLOUNT      Spec  INVARIANT TypeOK             HOLDS
+bl-incompat     M_BLOUNT      Spec  INVARIANT Incompatibility    HOLDS
+bl-disq         M_BLOUNT      Spec  INVARIANT Disqualification   HOLDS
+bl-removes      M_BLOUNT      Spec  INVARIANT ConvictionRemoves  HOLDS
+bl-tried        M_BLOUNT      Spec  INVARIANT OnlyOfficersTried  COUNTEREXAMPLE
+# --- witnesses: each must be violated
+w-seated        none          Spec  INVARIANT NeverSeated        COUNTEREXAMPLE
+w-nominated     none          Spec  INVARIANT NeverNominated     COUNTEREXAMPLE
+w-disqualified  none          Spec  INVARIANT NeverDisqualified  COUNTEREXAMPLE
+w-twooffices    none          Spec  INVARIANT NeverTwoOffices    COUNTEREXAMPLE
+w-nomineebarred none          Spec  INVARIANT NeverNomineeBarred COUNTEREXAMPLE
+w-twotrials     none          Spec  INVARIANT NeverTwoTrials     COUNTEREXAMPLE
+w-triedafter    none          Spec  INVARIANT NeverTriedAfterLeaving COUNTEREXAMPLE

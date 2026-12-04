@@ -1,0 +1,40 @@
+# Rows for scripts/tlc_rows.py: name mut spec kind property expected [KEY=value ...]
+# module: OfficeRulesToGovernment
+# title: OfficeRulesToGovernment.tla - which steps of OfficeRules.tla are acts of Government.tla (a table, not a refinement)
+# expected: HOLDS: SeatingIsElection, LeavingIsLeaving, SuccessionIsSucceed, VPNominationUnderXXV, VPConsentIsConfirm,
+# expected: FirstImpeachment, SimpleConviction, SimpleAcquittal: each kind of step, in its simple case, is the act named.
+# expected: COUNTEREXAMPLE: TwoSeatedAtOnce (Government seats one office a step), VPNominationIn1789 (the edge is Amend. XXV's),
+# expected: VPNominationNoPresident (the edge is the President's, and the kernel asks for none), AnyImpeachment, AnyConviction
+# expected: and AnyAcquittal (Government tries one office at a time; the kernel tries persons, any number, who may hold two
+# expected: offices or by then none).
+# expected: Each Never... witness is COUNTEREXAMPLE: every act the rows that hold name is some step of the kernel's.
+#
+# Constants: the two offices the text creates, under Government's names for them; two persons and a member.
+# const: Persons = {p1, p2, m1}
+# const: Legislators = {m1}
+# const: Offices = {"Executive", "VicePresident"}
+# cfg: CONSTRAINT OnePending
+g-seating        none  Spec  PROPERTY  SeatingIsElection        HOLDS
+g-leaving        none  Spec  PROPERTY  LeavingIsLeaving         HOLDS
+g-succession     none  Spec  PROPERTY  SuccessionIsSucceed      HOLDS
+g-twoatonce      none  Spec  PROPERTY  TwoSeatedAtOnce          COUNTEREXAMPLE
+g-vpnom-1789     none  Spec  PROPERTY  VPNominationIn1789       COUNTEREXAMPLE
+g-vpnom-xxv      none  Spec  PROPERTY  VPNominationUnderXXV     HOLDS
+g-vpnom-nopres   none  Spec  PROPERTY  VPNominationNoPresident  COUNTEREXAMPLE
+g-vpconsent      none  Spec  PROPERTY  VPConsentIsConfirm       HOLDS
+g-impeach-first  none  Spec  PROPERTY  FirstImpeachment         HOLDS
+g-impeach-any    none  Spec  PROPERTY  AnyImpeachment           COUNTEREXAMPLE
+g-convict-simple none  Spec  PROPERTY  SimpleConviction         HOLDS
+g-convict-any    none  Spec  PROPERTY  AnyConviction            COUNTEREXAMPLE
+g-acquit-simple  none  Spec  PROPERTY  SimpleAcquittal          HOLDS
+g-acquit-any     none  Spec  PROPERTY  AnyAcquittal             COUNTEREXAMPLE
+# --- witnesses: each act named above is some step here
+w-electpresident none  Spec  PROPERTY  NeverElectPresident      COUNTEREXAMPLE
+w-electvp        none  Spec  PROPERTY  NeverElectVicePresident  COUNTEREXAMPLE
+w-leaves         none  Spec  PROPERTY  NeverPresidentLeaves     COUNTEREXAMPLE
+w-succeed        none  Spec  PROPERTY  NeverSucceed             COUNTEREXAMPLE
+w-nominatevp     none  Spec  PROPERTY  NeverNominateVP          COUNTEREXAMPLE
+w-confirmvp      none  Spec  PROPERTY  NeverConfirmVP           COUNTEREXAMPLE
+w-impeach        none  Spec  PROPERTY  NeverImpeach             COUNTEREXAMPLE
+w-convict        none  Spec  PROPERTY  NeverConvict             COUNTEREXAMPLE
+w-acquit         none  Spec  PROPERTY  NeverAcquit              COUNTEREXAMPLE

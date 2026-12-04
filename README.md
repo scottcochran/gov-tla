@@ -75,12 +75,21 @@ practice.
 | `NPVIC.tla` | 117 | 9 | 14 | 791 |
 | `GovernmentNorms.tla` | 162 | 1 | 10 | 546 |
 
-A mapping relates two of these modules and has no mutations of its own:
-its rows run the mapped module's.
+`OfficeRules.tla` is a ninth module of a different kind: a kernel that
+states once the office rules three of the others each state for
+themselves. It has 38 TLC rows, 5 mutations, 7 witnesses and 217 proof
+obligations, all as expected and all proved.
+
+A mapping relates two modules and has no mutations of its own: its rows
+run the mapped module's.
 
 | Mapping | Reads | As | TLC rows (all as expected) | Witnesses | Proof obligations (all proved) |
 |---|---|---|---|---|---|
 | `SenateRulesToConstitution.tla` | `SenateRules.tla` | `Constitution.tla` | 19 | 3 | 259 |
+| `ConstitutionToOfficeRules.tla` | `Constitution.tla` | `OfficeRules.tla` | 14 | 1 | 339 |
+| `ExecutiveToOfficeRules.tla` | `Executive.tla` | `OfficeRules.tla` | 8 | 1 | 253 |
+| `JudiciaryToOfficeRules.tla` | `Judiciary.tla` | `OfficeRules.tla` | 9 | 1 | 329 |
+| `OfficeRulesToGovernment.tla` | `OfficeRules.tla` | acts of `Government.tla` (a table, not a refinement) | 23 | 9 | 134 |
 
 `NPVICToElections.tla` is a spike, not a mapping: seven TLC rows on the
 appointment of electors alone, and no proof. It shows where `NPVIC.tla`'s
@@ -905,6 +914,74 @@ else its reasoning reaches (a struck edge is struck for all); and the
 effect of a defiant act. An edge that was struck, re-enacted and then
 repealed counts as struck. Not modelled, and no claim either way: whether
 any official has defied or would defy a court.
+
+### `OfficeRules.tla` — the office rules the modules share
+
+`Constitution.tla`, `Executive.tla` and `Judiciary.tla` each say who may
+hold an office, each in its own variables. `OfficeRules.tla` says it once:
+persons, the offices they hold, pending nominations, impeachment and
+disqualification, and nothing else. Each of the three is then read as
+this module by a mapping, and the reading is proved. The three agree on
+these rules by proof, not by parallel wording.
+
+Every action is the weakest step the text requires. The module does not
+say how an office is filled. `Move` lets any persons take or leave any
+offices in one step, provided each newcomer may sit, so an election, a
+succession, a recess appointment and a resignation are all `Move`s.
+
+| Property | Text | Broken by |
+|---|---|---|
+| `Incompatibility` | Art. I §6 cl. 2 | `M_INCOMPAT` |
+| `Disqualification` | Art. I §3 cl. 7 | `M_DQ`, `M_RECHECK`, `M_NO_REMOVAL` |
+| `ConvictionRemoves` | Art. II §4 | `M_NO_REMOVAL` |
+| `OnlyOfficersTried` | Art. II §4; the Blount dismissal (1799) | `M_INCOMPAT`, `M_BLOUNT` |
+
+| Mapping | Theorem `Spec => K!Spec` assumes `Mut` is none of |
+|---|---|
+| `ConstitutionToOfficeRules.tla` | `M_INCOMPAT`, `M_DQ`, `M_VP_RECHECK`, `M_CONSENT_RECHECK`, `M_NO_REMOVAL`, `M_BLOUNT` |
+| `ExecutiveToOfficeRules.tla` | `M_PLACEMEN`, `M_DISQUAL`, `M_SAMEPERSON` |
+| `JudiciaryToOfficeRules.tla` | `M_INCOMPAT`, `M_DISQUAL`, `M_NOIMPEACH` |
+
+What it shows:
+
+- **These refinements notice their mutations.** TLC breaks each
+  refinement under each mutation its theorem excludes, and each flip test
+  fails in the refinement's own lemma. Mutations of a rule the kernel
+  lacks (a vote, a term limit, a session) leave the refinement standing.
+- **Where the modules differ.** `Executive.tla` and `Judiciary.tla` each
+  bar one person from two offices of their own; `Constitution.tla` does
+  not, and the kernel allows it (the witness `NeverTwoOffices` is
+  violated). `Executive.tla` tries one person at a time; the other two,
+  and the kernel, any number. A conviction in `Judiciary.tla` withdraws
+  the convicted's nominations; in `Constitution.tla` the nomination
+  stands and consent re-checks it.
+- **A person in both elected offices survives conviction.** Under
+  `Executive.tla`'s `M_SAMEPERSON` a convicted President who is also Vice
+  President succeeds to the Presidency in the step that removes them. The
+  kernel's `Convict` forbids it, so that mutation breaks the refinement
+  though it removes no guard of the kernel's.
+- **`Elections.tla` is not mapped.** It has no impeachment, and the
+  disability it follows is Amend. XIV §3's, which Congress may remove.
+
+`OfficeRulesToGovernment.tla` is the way out to the authority graph, for
+the Presidency and Vice Presidency. It is a table, not a refinement:
+`Government.tla` has no persons, seats one office a step, tries one office
+at a time, creates every other office by a bill, and records the edge an
+act fired. Eight rows hold and are proved: a step that fills one vacant
+office is `ElectPresident` or `ElectVicePresident`; one that vacates one
+is the matching `...Leaves`; a succession is `Succeed`; under Amend. XXV a
+nomination with a President seated is `NominateVP` and the consent
+`ConfirmVP`; and the first impeachment, a simple conviction and a simple
+acquittal are `Impeach`, `Convict` and `Acquit`. Six rows are violated, on
+purpose: both offices filled in one step, a Vice Presidential nomination
+on the text of 1789, one with no President, and an impeachment,
+conviction or acquittal in general. Nine witnesses show each named act is
+some step of the kernel's.
+
+Abstracted in the kernel: how an office is filled and by whom; votes;
+sessions; terms, death and inability; the creation of offices; and who the
+members of Congress are (a constant). See
+[`docs/OFFICE-RULES-FINDINGS-2026.12.04.md`](docs/OFFICE-RULES-FINDINGS-2026.12.04.md).
 
 ## Findings
 
