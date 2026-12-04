@@ -20,6 +20,10 @@
 (* WITH THE NORM AND WITHOUT IT                                            *)
 (*   NormTypeOKAlways        the type invariant                            *)
 (*   RulingsAreRecordedHolds whatever a Review step removes is in struck   *)
+(*   NormTextChangesOnlyByArticleV  Government's action property on the    *)
+(*                      text: a law step by its lemma there, and Defy      *)
+(*                      leaves the graph alone                             *)
+(*   NormStatutesChangeOnlyByLawOrCourt  the same, for its statutes        *)
 (*   SafeWithoutTheNorm      under Mut = "none", every conjunct of         *)
 (*                      Government_proof's LocalSafety except              *)
 (*                      ActsFollowEdges, whatever Norms is. Each conjunct  *)
@@ -37,11 +41,11 @@
 (* first conjunct is ActsFollowEdges. LawFlagInv is FlagInv without that   *)
 (* conjunct, and NextLawFlags is the proof of NextFlags run on it.         *)
 (*                                                                         *)
-(* NOT PROVED HERE. That RulingsBind and ActsFollowEdges fail without the  *)
-(* norm is TLC's counterexample (results/GovernmentNorms-results-*.txt);   *)
-(* WithoutTheNorm says which guard is gone. Liveness, and the two action   *)
-(* properties of Government.tla, are checked by TLC under both settings    *)
-(* and not proved here.                                                    *)
+(* NOT PROVED HERE. That RulingsBind, ActsFollowEdges and EveryActIsAnEdge *)
+(* fail without the norm is TLC's counterexample, in                       *)
+(* results/GovernmentNorms-results-*.txt; WithoutTheNorm says which guard  *)
+(* is gone. Liveness is checked by TLC under both settings and not proved  *)
+(* here.                                                                   *)
 (***************************************************************************)
 EXTENDS GovernmentNorms, Government_proof
 
@@ -606,6 +610,42 @@ THEOREM SafeWithoutTheNorm ==
   BY <1>1, <1>2, <1>3, <1>4, <1>5, <1>6, <1>7, <1>8, <1>9, <1>10, <1>11, <1>12, <1>13,
      <1>14, <1>15, <1>16, <1>17, <1>18, <1>19, <1>20, <1>21, <1>22, <1>23,
      PTL DEF SafetyWithoutTheNorm
+
+-----------------------------------------------------------------------------
+(* Government's two action properties, whatever Norms is: a step of the    *)
+(* law is covered by Government_proof's lemma, and Defy leaves edges alone *)
+
+THEOREM NormTextChangesOnlyByArticleV == NormSpec => TextChangesOnlyByArticleV
+<1>1. Shape /\ [NormNext]_normVars
+        => [TextOf(edges') # TextOf(edges) => last'.label = "Ratify"]_vars
+  <2> SUFFICES ASSUME Shape, [NormNext]_normVars
+               PROVE  [TextOf(edges') # TextOf(edges) => last'.label = "Ratify"]_vars
+    OBVIOUS
+  <2>1. CASE [Next]_vars
+    BY <2>1, TextStep
+  <2>2. ASSUME NEW e \in struck, Defy(e) PROVE TextOf(edges') = TextOf(edges)
+    BY <2>2, DefyFrame
+  <2> QED
+    BY <2>1, <2>2, NormStepCases
+<1> QED
+  BY ShapeAlwaysNorm, <1>1, PTL DEF NormSpec, TextChangesOnlyByArticleV
+
+THEOREM NormStatutesChangeOnlyByLawOrCourt == NormSpec => StatutesChangeOnlyByLawOrCourt
+<1>1. Shape /\ [NormNext]_normVars
+        => [StatuteOf(edges') # StatuteOf(edges) =>
+              last'.label \in {"Presentment", "Override", "Review"}]_vars
+  <2> SUFFICES ASSUME Shape, [NormNext]_normVars
+               PROVE  [StatuteOf(edges') # StatuteOf(edges) =>
+                         last'.label \in {"Presentment", "Override", "Review"}]_vars
+    OBVIOUS
+  <2>1. CASE [Next]_vars
+    BY <2>1, StatuteStep
+  <2>2. ASSUME NEW e \in struck, Defy(e) PROVE StatuteOf(edges') = StatuteOf(edges)
+    BY <2>2, DefyFrame
+  <2> QED
+    BY <2>1, <2>2, NormStepCases
+<1> QED
+  BY ShapeAlwaysNorm, <1>1, PTL DEF NormSpec, StatutesChangeOnlyByLawOrCourt
 
 -----------------------------------------------------------------------------
 (* What the norm's absence admits. The counterexamples are TLC's           *)

@@ -73,7 +73,7 @@ practice.
 | `Elections.tla` | 579 | 24 | 24 | 1,145 |
 | `SenateRules.tla` | 53 | 4 | 8 | 201 |
 | `NPVIC.tla` | 117 | 9 | 14 | 791 |
-| `GovernmentNorms.tla` | 162 | 1 | 10 | 516 |
+| `GovernmentNorms.tla` | 162 | 1 | 10 | 546 |
 
 Every flip test fails as required: with one mutation hypothesis flipped
 to `Mut = "M_X"`, each proof breaks in the lemma of the property that
@@ -821,11 +821,11 @@ What it shows:
 The proof (`GovernmentNorms_proof.tla`) extends `Government_proof.tla` and
 cites its lemmas. A norm is a hypothesis, as a mutation is: `RulingsBind`
 and the refinement assume `ComplyWithCourts`; the type invariant,
-`RulingsAreRecorded` and, under `Mut = "none"`, every proved safety
-property of `Government.tla` except `ActsFollowEdges` are proved whatever
-`Norms` is. That `ActsFollowEdges` fails without the norm is TLC's
-counterexample. Liveness and the two action properties of
-`Government.tla` are checked here, not proved.
+`RulingsAreRecorded`, the two action properties of `Government.tla` and,
+under `Mut = "none"`, every proved safety property of `Government.tla`
+except `ActsFollowEdges` are proved whatever `Norms` is. That
+`RulingsBind`, `ActsFollowEdges` and `EveryActIsAnEdge` fail without the
+norm is TLC's counterexample. Liveness is checked here, not proved.
 
 Abstracted: contempt, mandamus and every other means a court has to
 enforce a ruling; the difference between a party to a case and everyone
