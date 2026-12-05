@@ -1407,7 +1407,11 @@ LEMMA X_TypeOK ==
     BY <2>2, <2>3 DEF xOwn, XP!Seat,
         XP!Acting, XP!AgencyRecord, XP!Branches, XP!Executive, XP!TypeOK
 <1>3. ASSUME NEW p \in Persons, ImpeachC(p) \/ ImpeachJ(p) PROVE XP!TypeOK'
-  BY <1>3 DEF ImpeachC, ImpeachJ, Impeaches, xOwn,
+  <2>1. /\ impeached' = impeached \cup {p}
+        /\ UNCHANGED <<president, vicePresident, disqualified, inSession, xOwn>>
+    BY <1>3 DEF ImpeachC, ImpeachJ, Impeaches, xOwn
+  <2> QED
+    BY <2>1 DEF xOwn,
         XP!Acting, XP!AgencyRecord, XP!Branches, XP!Executive, XP!TypeOK
 <1> QED
   BY <1>1, <1>2, <1>3, StepX
@@ -1437,7 +1441,11 @@ LEMMA X_InvOE ==
         XP!Acting, XP!ActingSeated, XP!AgencyRecord, XP!Branches, XP!DistinctOffices,
         XP!Executive, XP!InvOE, XP!TypeOK
 <1>3. ASSUME NEW p \in Persons, ImpeachC(p) \/ ImpeachJ(p) PROVE XP!InvOE'
-  BY <1>3 DEF ImpeachC, ImpeachJ, Impeaches, xOwn,
+  <2>1. /\ impeached' = impeached \cup {p}
+        /\ UNCHANGED <<president, vicePresident, disqualified, inSession, xOwn>>
+    BY <1>3 DEF ImpeachC, ImpeachJ, Impeaches, xOwn
+  <2> QED
+    BY <2>1 DEF xOwn,
         XP!Acting, XP!ActingSeated, XP!AgencyRecord, XP!Branches, XP!DistinctOffices,
         XP!Executive, XP!InvOE, XP!TypeOK
 <1> QED
@@ -1467,7 +1475,11 @@ LEMMA X_InvInc ==
         XP!Acting, XP!AgencyRecord, XP!Branches, XP!Executive, XP!InOffice, XP!InvInc, XP!Live,
         XP!NotIn, XP!TypeOK
 <1>3. ASSUME NEW p \in Persons, ImpeachC(p) \/ ImpeachJ(p) PROVE XP!InvInc'
-  BY <1>3 DEF ImpeachC, ImpeachJ, Impeaches, xOwn,
+  <2>1. /\ impeached' = impeached \cup {p}
+        /\ UNCHANGED <<president, vicePresident, disqualified, inSession, xOwn>>
+    BY <1>3 DEF ImpeachC, ImpeachJ, Impeaches, xOwn
+  <2> QED
+    BY <2>1 DEF xOwn,
         XP!Acting, XP!AgencyRecord, XP!Branches, XP!Executive, XP!InOffice, XP!InvInc, XP!Live,
         XP!NotIn, XP!TypeOK
 <1> QED
@@ -1499,7 +1511,11 @@ LEMMA X_InvDis ==
         XP!Acting, XP!AgencyRecord, XP!Branches, XP!DistinctOffices, XP!Executive, XP!InOffice,
         XP!InvDis, XP!Live, XP!NotIn, XP!TypeOK
 <1>3. ASSUME NEW p \in Persons, ImpeachC(p) \/ ImpeachJ(p) PROVE XP!InvDis'
-  BY <1>3 DEF ImpeachC, ImpeachJ, Impeaches, xOwn,
+  <2>1. /\ impeached' = impeached \cup {p}
+        /\ UNCHANGED <<president, vicePresident, disqualified, inSession, xOwn>>
+    BY <1>3 DEF ImpeachC, ImpeachJ, Impeaches, xOwn
+  <2> QED
+    BY <2>1 DEF xOwn,
         XP!Acting, XP!AgencyRecord, XP!Branches, XP!DistinctOffices, XP!Executive, XP!InOffice,
         XP!InvDis, XP!Live, XP!NotIn, XP!TypeOK
 <1> QED
@@ -1528,7 +1544,11 @@ LEMMA X_InvANH ==
         XP!Acting, XP!ActingIsNotHead, XP!AgencyRecord, XP!Branches, XP!Executive, XP!InvANH,
         XP!Live, XP!TypeOK
 <1>3. ASSUME NEW p \in Persons, ImpeachC(p) \/ ImpeachJ(p) PROVE XP!InvANH'
-  BY <1>3 DEF ImpeachC, ImpeachJ, Impeaches, xOwn,
+  <2>1. /\ impeached' = impeached \cup {p}
+        /\ UNCHANGED <<president, vicePresident, disqualified, inSession, xOwn>>
+    BY <1>3 DEF ImpeachC, ImpeachJ, Impeaches, xOwn
+  <2> QED
+    BY <2>1 DEF xOwn,
         XP!Acting, XP!ActingIsNotHead, XP!AgencyRecord, XP!Branches, XP!Executive, XP!InvANH,
         XP!Live, XP!TypeOK
 <1> QED
@@ -1557,7 +1577,11 @@ LEMMA X_InvAT ==
         XP!Acting, XP!ActingIsTemporary, XP!AgencyRecord, XP!Branches, XP!Executive, XP!InvAT,
         XP!TypeOK
 <1>3. ASSUME NEW p \in Persons, ImpeachC(p) \/ ImpeachJ(p) PROVE XP!InvAT'
-  BY <1>3 DEF ImpeachC, ImpeachJ, Impeaches, xOwn,
+  <2>1. /\ impeached' = impeached \cup {p}
+        /\ UNCHANGED <<president, vicePresident, disqualified, inSession, xOwn>>
+    BY <1>3 DEF ImpeachC, ImpeachJ, Impeaches, xOwn
+  <2> QED
+    BY <2>1 DEF xOwn,
         XP!Acting, XP!ActingIsTemporary, XP!AgencyRecord, XP!Branches, XP!Executive, XP!InvAT,
         XP!TypeOK
 <1> QED
@@ -1586,7 +1610,11 @@ LEMMA X_InvEE ==
         XP!Acting, XP!AgencyRecord, XP!Branches, XP!ExecutionIsExecutive, XP!Executive,
         XP!InvEE, XP!Live, XP!TypeOK
 <1>3. ASSUME NEW p \in Persons, ImpeachC(p) \/ ImpeachJ(p) PROVE XP!InvEE'
-  BY <1>3 DEF ImpeachC, ImpeachJ, Impeaches, xOwn,
+  <2>1. /\ impeached' = impeached \cup {p}
+        /\ UNCHANGED <<president, vicePresident, disqualified, inSession, xOwn>>
+    BY <1>3 DEF ImpeachC, ImpeachJ, Impeaches, xOwn
+  <2> QED
+    BY <2>1 DEF xOwn,
         XP!Acting, XP!AgencyRecord, XP!Branches, XP!ExecutionIsExecutive, XP!Executive,
         XP!InvEE, XP!Live, XP!TypeOK
 <1> QED
@@ -1615,7 +1643,11 @@ LEMMA X_InvUE ==
         XP!Acting, XP!AgencyRecord, XP!Branches, XP!Executive, XP!InvUE, XP!Live, XP!TypeOK,
         XP!UnitaryExecutive
 <1>3. ASSUME NEW p \in Persons, ImpeachC(p) \/ ImpeachJ(p) PROVE XP!InvUE'
-  BY <1>3 DEF ImpeachC, ImpeachJ, Impeaches, xOwn,
+  <2>1. /\ impeached' = impeached \cup {p}
+        /\ UNCHANGED <<president, vicePresident, disqualified, inSession, xOwn>>
+    BY <1>3 DEF ImpeachC, ImpeachJ, Impeaches, xOwn
+  <2> QED
+    BY <2>1 DEF xOwn,
         XP!Acting, XP!AgencyRecord, XP!Branches, XP!Executive, XP!InvUE, XP!Live, XP!TypeOK,
         XP!UnitaryExecutive
 <1> QED
@@ -1641,12 +1673,18 @@ LEMMA X_InvNCA ==
     BY <1>2, <2>2 DEF ConfirmVP, CP!TypeOK, CP!Seat
   <2> QED
     BY <2>2, <2>3 DEF xOwn, XP!Seat,
-        XP!Acting, XP!AgencyRecord, XP!Branches, XP!CongressVestingOK, XP!Executive, XP!InvNCA,
-        XP!NoCongressionalAppointment, XP!TypeOK
+        XP!Acting, XP!AgencyRecord, XP!Branches, XP!Congress, XP!CongressVestingOK,
+        XP!Executive, XP!Inability, XP!InvNCA, XP!NoCongressionalAppointment, XP!Offences,
+        XP!Removal, XP!TreatyStates, XP!TypeOK, XP!VestOK, XP!Vestings
 <1>3. ASSUME NEW p \in Persons, ImpeachC(p) \/ ImpeachJ(p) PROVE XP!InvNCA'
-  BY <1>3 DEF ImpeachC, ImpeachJ, Impeaches, xOwn,
-        XP!Acting, XP!AgencyRecord, XP!Branches, XP!CongressVestingOK, XP!Executive, XP!InvNCA,
-        XP!NoCongressionalAppointment, XP!TypeOK
+  <2>1. /\ impeached' = impeached \cup {p}
+        /\ UNCHANGED <<president, vicePresident, disqualified, inSession, xOwn>>
+    BY <1>3 DEF ImpeachC, ImpeachJ, Impeaches, xOwn
+  <2> QED
+    BY <2>1 DEF xOwn,
+        XP!Acting, XP!AgencyRecord, XP!Branches, XP!Congress, XP!CongressVestingOK,
+        XP!Executive, XP!Inability, XP!InvNCA, XP!NoCongressionalAppointment, XP!Offences,
+        XP!Removal, XP!Seat, XP!TreatyStates, XP!TypeOK, XP!VestOK, XP!Vestings
 <1> QED
   BY <1>1, <1>2, <1>3, StepX
 
@@ -1674,7 +1712,11 @@ LEMMA X_InvCDR ==
         XP!Acting, XP!AgencyRecord, XP!Branches, XP!CongressDoesNotRemoveExecutors,
         XP!ExecutionIsExecutive, XP!Executive, XP!InvCDR, XP!Live, XP!TypeOK
 <1>3. ASSUME NEW p \in Persons, ImpeachC(p) \/ ImpeachJ(p) PROVE XP!InvCDR'
-  BY <1>3 DEF ImpeachC, ImpeachJ, Impeaches, xOwn,
+  <2>1. /\ impeached' = impeached \cup {p}
+        /\ UNCHANGED <<president, vicePresident, disqualified, inSession, xOwn>>
+    BY <1>3 DEF ImpeachC, ImpeachJ, Impeaches, xOwn
+  <2> QED
+    BY <2>1 DEF xOwn,
         XP!Acting, XP!AgencyRecord, XP!Branches, XP!CongressDoesNotRemoveExecutors,
         XP!ExecutionIsExecutive, XP!Executive, XP!InvCDR, XP!Live, XP!TypeOK
 <1> QED
@@ -1703,7 +1745,11 @@ LEMMA X_PardonScope ==
     BY <2>2, <2>3 DEF xOwn, XP!Seat,
         XP!PardonScope
 <1>3. ASSUME NEW p \in Persons, ImpeachC(p) \/ ImpeachJ(p) PROVE XP!PardonScope'
-  BY <1>3 DEF ImpeachC, ImpeachJ, Impeaches, xOwn,
+  <2>1. /\ impeached' = impeached \cup {p}
+        /\ UNCHANGED <<president, vicePresident, disqualified, inSession, xOwn>>
+    BY <1>3 DEF ImpeachC, ImpeachJ, Impeaches, xOwn
+  <2> QED
+    BY <2>1 DEF xOwn,
         XP!PardonScope
 <1> QED
   BY <1>1, <1>2, <1>3, StepX
@@ -1730,7 +1776,11 @@ LEMMA X_WarIsCongressional ==
     BY <2>2, <2>3 DEF xOwn, XP!Seat,
         XP!WarIsCongressional
 <1>3. ASSUME NEW p \in Persons, ImpeachC(p) \/ ImpeachJ(p) PROVE XP!WarIsCongressional'
-  BY <1>3 DEF ImpeachC, ImpeachJ, Impeaches, xOwn,
+  <2>1. /\ impeached' = impeached \cup {p}
+        /\ UNCHANGED <<president, vicePresident, disqualified, inSession, xOwn>>
+    BY <1>3 DEF ImpeachC, ImpeachJ, Impeaches, xOwn
+  <2> QED
+    BY <2>1 DEF xOwn,
         XP!WarIsCongressional
 <1> QED
   BY <1>1, <1>2, <1>3, StepX
@@ -1757,7 +1807,11 @@ LEMMA X_TreatiesByTwoThirds ==
     BY <2>2, <2>3 DEF xOwn, XP!Seat,
         XP!TreatiesByTwoThirds
 <1>3. ASSUME NEW p \in Persons, ImpeachC(p) \/ ImpeachJ(p) PROVE XP!TreatiesByTwoThirds'
-  BY <1>3 DEF ImpeachC, ImpeachJ, Impeaches, xOwn,
+  <2>1. /\ impeached' = impeached \cup {p}
+        /\ UNCHANGED <<president, vicePresident, disqualified, inSession, xOwn>>
+    BY <1>3 DEF ImpeachC, ImpeachJ, Impeaches, xOwn
+  <2> QED
+    BY <2>1 DEF xOwn,
         XP!TreatiesByTwoThirds
 <1> QED
   BY <1>1, <1>2, <1>3, StepX
