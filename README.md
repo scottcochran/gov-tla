@@ -949,10 +949,11 @@ What it shows:
 - **These refinements notice their mutations.** TLC breaks each
   refinement under each mutation its theorem excludes, and each flip test
   fails in the refinement's own lemma. Mutations of a rule the kernel
-  lacks (a vote, a term limit, a session) leave the refinement standing.
-  So do `Judiciary.tla`'s two re-check mutations, though the kernel has a
-  re-check: a conviction there withdraws the convicted's nominations, and
-  what its re-checks guard is a case the kernel allows.
+  lacks (a vote, a term limit, a session) leave the refinement standing,
+  with the one exception below. So do `Judiciary.tla`'s two re-check
+  mutations, though the kernel has a re-check: a conviction in
+  `Judiciary.tla` withdraws the convicted's nominations, and what its
+  re-checks guard is a case the kernel allows.
 - **Where the modules differ.** `Executive.tla` and `Judiciary.tla` each
   bar one person from two offices of their own; `Constitution.tla` does
   not, and the kernel allows it (the witness `NeverTwoOffices` is

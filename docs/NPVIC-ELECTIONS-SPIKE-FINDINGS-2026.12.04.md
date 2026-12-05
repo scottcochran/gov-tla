@@ -150,4 +150,7 @@ TLC accepts it. Whether the pinned prover does was not tried.
 
 ---
 
-**Corrected 2026.12.05**: the line numbers of the opening quotation.
+**Corrected 2026.12.05**: the line numbers of the opening quotation. The
+same day two sentences of the spike's header were reworded, and its rows
+run again with the same verdicts and counts; the newest file in
+`results/` is the one to read.
