@@ -1,0 +1,103 @@
+# Rows for scripts/tlc_rows.py: name mut spec kind property expected [KEY=value ...]
+# module: Combined
+# title: Combined.tla - Constitution.tla, Executive_A1.tla and Judiciary.tla run together over shared state
+# expected: Mut = "none": KRefines (K!Spec, OfficeRules.tla over every office of all three) and KSafety HOLD, and so do
+# expected: CSafety, XSafety and JSafety, each module's own Safety in company. CRefines, XRefines and JRefines are
+# expected: COUNTEREXAMPLE: this module refines none of the three, each taking another's impeachment for a step it has not got.
+# expected: M_SEPARATE_TRIALS (each module convicts alone) is COUNTEREXAMPLE on KSafety and KRefines.
+# expected: Each mutation of a guard OfficeRules.tla has is COUNTEREXAMPLE on KRefines, and each of a rule it lacks HOLDS,
+# expected: as in the three ...ToOfficeRules row lists; where a verdict differs in company the row says so.
+# expected: Every Never... witness is COUNTEREXAMPLE, but NeverConvictsBoth, which HOLDS unmutated and under M_SAME_PERSON:
+# expected: Constitution.tla and Executive_A1.tla disagree on who succeeds one person convicted in both elected offices, so
+# expected: joined they do not convict that person at all.
+#
+# Constants: one Representative, one Senator, two persons eligible to be President; one agency under one charter
+# (an executive department); one court of one seat; no bills, amendments, treaties, cases or Constitution.tla offices
+# (the o- rows add one office). CONSTRAINT QuietBound: Constitution.tla's bound on elections, and no war or pardon,
+# which have no constant to switch them off.
+# const: Persons = {h1, s1, p1, p2}
+# const: House = {h1}
+# const: Senate = {s1}
+# const: Eligible = {p1, p2}
+# const: NoOne = NoOne
+# const: States = {t1}
+# const: Bills = {}
+# const: RevenueBills = {}
+# const: Offices = {}
+# const: Amendments = {}
+# const: SuffrageAmendments = {}
+# const: Agencies = {a1}
+# const: Treaties = {}
+# const: ActingLimit = 1
+# const: CourtIds = {SC}
+# const: SupremeCourt = SC
+# const: Cases = {}
+# const: Kinds = {}
+# const: MaxSeats = 1
+# const: MaxSalary = 0
+# cfg: CONSTANT Charters <- OneDepartment
+# cfg: CONSTRAINT QuietBound
+# --- unmutated
+k-refines        none               Spec  PROPERTY  KRefines  HOLDS
+k-safety         none               Spec  INVARIANT KSafety   HOLDS
+c-safety         none               Spec  INVARIANT CSafety   HOLDS
+x-safety         none               Spec  INVARIANT XSafety   HOLDS
+j-safety         none               Spec  INVARIANT JSafety   HOLDS
+# --- this module refines none of the three
+c-refines        none               Spec  PROPERTY  CRefines  COUNTEREXAMPLE
+x-refines        none               Spec  PROPERTY  XRefines  COUNTEREXAMPLE
+j-refines        none               Spec  PROPERTY  JRefines  COUNTEREXAMPLE
+# --- its own mutation
+sep-ksafety      M_SEPARATE_TRIALS  Spec  INVARIANT KSafety   COUNTEREXAMPLE
+sep-krefines     M_SEPARATE_TRIALS  Spec  PROPERTY  KRefines  COUNTEREXAMPLE
+sep-csafety      M_SEPARATE_TRIALS  Spec  INVARIANT CSafety   HOLDS
+sep-xsafety      M_SEPARATE_TRIALS  Spec  INVARIANT XSafety   COUNTEREXAMPLE
+sep-jsafety      M_SEPARATE_TRIALS  Spec  INVARIANT JSafety   COUNTEREXAMPLE
+# --- a guard stated in more than one module, removed in each
+inc-ksafety      M_INCOMPAT         Spec  INVARIANT KSafety   COUNTEREXAMPLE
+inc-krefines     M_INCOMPAT         Spec  PROPERTY  KRefines  COUNTEREXAMPLE
+dq-ksafety       M_DQ               Spec  INVARIANT KSafety   COUNTEREXAMPLE
+dq-krefines      M_DQ               Spec  PROPERTY  KRefines  COUNTEREXAMPLE
+same-krefines    M_SAME_PERSON      Spec  PROPERTY  KRefines  HOLDS
+same-ksafety     M_SAME_PERSON      Spec  INVARIANT KSafety   HOLDS
+same-xsafety     M_SAME_PERSON      Spec  INVARIANT XSafety   COUNTEREXAMPLE
+same-csafety     M_SAME_PERSON      Spec  INVARIANT CSafety   COUNTEREXAMPLE
+# --- one module's mutation of a guard the kernel has
+c-vprecheck      M_VP_RECHECK       Spec  PROPERTY  KRefines  COUNTEREXAMPLE
+c-noremoval      M_NO_REMOVAL       Spec  PROPERTY  KRefines  COUNTEREXAMPLE
+c-blount         M_BLOUNT           Spec  PROPERTY  KRefines  COUNTEREXAMPLE
+j-noimpeach      M_NOIMPEACH        Spec  PROPERTY  KRefines  COUNTEREXAMPLE
+# --- one module's mutation of a rule the kernel lacks
+c-xxii           M_XXII             Spec  PROPERTY  KRefines  HOLDS
+c-convictvote    M_CONVICT_VOTE     Spec  PROPERTY  KRefines  HOLDS
+c-xxvsenate      M_XXV_SENATE       Spec  PROPERTY  KRefines  HOLDS
+x-novp           M_NOVP             Spec  PROPERTY  KRefines  HOLDS
+x-actwhilefilled M_ACTWHILEFILLED   Spec  PROPERTY  KRefines  HOLDS
+j-chase          M_CHASE            Spec  PROPERTY  KRefines  HOLDS
+j-confirmrecheck M_CONFIRM_RECHECK  Spec  PROPERTY  KRefines  HOLDS
+j-chiefrecheck   M_CHIEF_RECHECK    Spec  PROPERTY  KRefines  HOLDS
+# --- with one Constitution.tla office
+o-refines        none               Spec  PROPERTY  KRefines  HOLDS           Offices={o1}
+o-safety         none               Spec  INVARIANT KSafety   HOLDS           Offices={o1}
+o-consentrecheck M_CONSENT_RECHECK  Spec  PROPERTY  KRefines  COUNTEREXAMPLE  Offices={o1}
+o-proforma       M_PRO_FORMA        Spec  PROPERTY  KRefines  HOLDS           Offices={o1}
+# --- witnesses: each joined step happens
+w-elected        none               Spec  INVARIANT NeverElected            COUNTEREXAMPLE
+w-reelected      none               Spec  PROPERTY  NeverReelected          COUNTEREXAMPLE
+w-succeeded      none               Spec  PROPERTY  NeverSucceeded          COUNTEREXAMPLE
+w-vpvacates      none               Spec  PROPERTY  NeverVPVacates          COUNTEREXAMPLE
+w-adjourned      none               Spec  INVARIANT NeverAdjourned          COUNTEREXAMPLE
+w-presconvenes   none               Spec  PROPERTY  NeverPresidentConvenes  COUNTEREXAMPLE
+w-convicted      none               Spec  PROPERTY  NeverConvicted          COUNTEREXAMPLE
+w-acquitted      none               Spec  PROPERTY  NeverAcquitted          COUNTEREXAMPLE
+# --- witnesses: what the modules reach only together
+w-twobranches    none               Spec  INVARIANT NeverTwoBranches        COUNTEREXAMPLE
+w-judgepresident none               Spec  INVARIANT NeverJudgePresident     COUNTEREXAMPLE
+w-headisvp       none               Spec  INVARIANT NeverHeadIsVP           COUNTEREXAMPLE
+w-twotrials      none               Spec  INVARIANT NeverTwoTrials          COUNTEREXAMPLE
+w-mixedtrials    none               Spec  INVARIANT NeverMixedTrials        COUNTEREXAMPLE
+w-judgenopres    none               Spec  PROPERTY  NeverJudgeNoPresident   COUNTEREXAMPLE
+w-nomineeconvicted none             Spec  INVARIANT NeverNomineeConvicted   COUNTEREXAMPLE
+# --- the conviction that cannot happen
+b-convictsboth   none               Spec  PROPERTY  NeverConvictsBoth       HOLDS
+b-convictsboth-same M_SAME_PERSON   Spec  PROPERTY  NeverConvictsBoth       HOLDS
