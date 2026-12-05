@@ -17,9 +17,11 @@ Build-time reads and checks (each raises corpus.CorpusError, so the generator pr
   - README § OfficeRules.tla has the blocks README_SHAPE records, in order, and its two tables parse; the module
     header and the proof module header have the paragraphs HEADER_SHAPE and PROOF_HEADER_SHAPE record; findings
     §§ 1, 2 and 7 have the blocks FINDINGS_1, FINDINGS_2 and FINDINGS_7 record;
-  - the actions Next names are ACTIONS, and the findings' table lists the same six by their signatures; each names
-    the guards ACTION_GUARDS records; each mutation is the first disjunct of the one guard GUARD_OF records, and
-    MaySit is Qualified and Compatible;
+  - the actions Next names are ACTIONS, and the findings' table lists the same six by their signatures, with the
+    requirement of Impeach IMPEACH_REQUIRES records, which the module's Impeach bears out (IMPEACH_GUARDS); the
+    README's paragraph on the way out ends with WAY_OUT_ENDS, and findings §7's bullet on posters is POSTERS; each
+    names the guards ACTION_GUARDS records; each mutation is the first disjunct of the one guard GUARD_OF records,
+    and MaySit is Qualified and Compatible;
   - the mutations of Muts, the module header, the README's table, the row list's sections and the results file
     are the same five, and the header, Muts and the results file give them in one order;
   - the properties of the header, the README's table and Safety's conjuncts are PROPS; the witnesses of the
@@ -93,6 +95,11 @@ EXISTENTIAL = "**Witnesses and counterexamples** are existential, and stay with 
 WAY_OUT = ("`OfficeRulesToGovernment.tla` is the way out to the authority graph, for the Presidency and Vice "
            "Presidency. It is a table, not a refinement: `Government.tla` has no persons, seats one office a step, "
            "tries one office at a time, creates every other office by a bill, and records the edge an act fired.")
+WAY_OUT_ENDS = "Ten witnesses show each named act is some step of the kernel's."   # the paragraph's last sentence
+IMPEACH_REQUIRES = "`p` holds an office and is not already impeached"              # findings §2's table
+IMPEACH_GUARDS = ["  /\\ Impeachable(p)", "  /\\ p \\notin impeached"]              # the module's two, as written
+POSTERS = ("**Posters.** None drew these modules when this was written; B9 and C1 to C5 do since "
+           "(`diagrams/README.md`). The README still lists them outside the summary table that A1 reads.")
 
 
 # ---------------------------------------------------------------------------------------------- layout helpers
@@ -424,7 +431,8 @@ def build():
                        README_SHAPE)
     r_open, r_weak, r_props, r_maps = blocks[0][1], blocks[1][1], blocks[2][2], blocks[3][2]
     r_bullets, r_out, r_abs = blocks[5][1], blocks[6][1], blocks[7][1]
-    need(r_out.startswith(WAY_OUT), "README.md", "§ OfficeRules.tla: the paragraph on the way out has moved")
+    need(r_out.startswith(WAY_OUT) and r_out.endswith(WAY_OUT_ENDS), "README.md",
+         "§ OfficeRules.tla: the paragraph on the way out has moved")
     H = header_paras(SPEC, HEADER_SHAPE)
     PH = header_paras(PROOF, PROOF_HEADER_SHAPE)
     f1 = md_blocks(section(FIND, "## 1. Summary", ("## ",)), FIND, "§1", FINDINGS_1)
@@ -435,6 +443,7 @@ def build():
     f_state, f_rel, f_weak, f_acts, f_points = f2[0][1], f2[1][1], f2[2][1], f2[3][2], f2[5][1]
     f_live = f7[4]
     need(f_live == "**Liveness.** Every theorem is safety.", FIND, "§7: the bullet on liveness has moved")
+    need(f7[5] == POSTERS, FIND, "§7: the bullet on posters has moved")
 
     muts = C.mutations(T)
     wit_rows = C.witnesses(T)
@@ -557,6 +566,10 @@ def build():
          sorted(r[0].strip("`") for r in f_acts) == sorted(a["sig"] for a in acts.values()), FIND,
          "§2: the table's actions are not the module's six, by their signatures")
     order = [re.sub(r"\(.*\)$", "", r[0].strip("`")) for r in f_acts]
+    need([r[1] for r in f_acts if r[0] == "`Impeach(p)`"] == [IMPEACH_REQUIRES], FIND,
+         "§2: the table's requirement of Impeach has moved")
+    need(acts["Impeach"]["text"].split("\n")[1:3] == IMPEACH_GUARDS, SPEC,
+         "Impeach does not require Impeachable(p) and then p \\notin impeached")
     num = {a: i + 1 for i, a in enumerate(order)}
     f_tab = f1[1][2]
     krow = [r for r in f_tab if r[0] == f"`{MOD}.tla`"]
@@ -669,7 +682,8 @@ def build():
             label=lab("Consent", "the pair is pending and `StillQualified(p)`; `p` takes the office"),
             lw=gap - 80, lsize=13.5)
     c.arrow([(xs[1] + cw + 6, mid), (xs[2] - 6, mid)], "teal",
-            label=lab("Impeach", "requires `Impeachable(p)`: `p \\in Holders`"), lw=gap - 80, lsize=13.5)
+            label=lab("Impeach", "requires `Impeachable(p)`: `p \\in Holders`; and `p \\notin impeached`"),
+            lw=gap - 80, lsize=13.5)
     c.arrow([(xs[2] + cw + 6, mid), (xs[3] - 6, mid)], "teal",
             label=lab("Convict", "if `dq`, `p` joins `disqualified`"), lw=gap - 80, lsize=13.5)
     c.arrow([(xs[2] + cw * 0.25, ys + hs + 6), (xs[2] + cw * 0.25, yb), (xs[1] + cw / 2, yb),
@@ -1042,8 +1056,8 @@ def build():
             f"not this module's, though {len(shared)} of them bear a name one of the kernel's does "
             f"({', '.join(dict.fromkeys(shared))}; computed)."], "grey", {}),
         ("The way out (README § `OfficeRules.tla`, the paragraph's first two sentences)", [
-            q(WAY_OUT), "The paragraph goes on to the rows that hold, the rows violated on purpose and the nine "
-            f"witnesses: {c5} draws them."], "blue", {}),
+            q(WAY_OUT), "The paragraph goes on to the rows that hold, the rows violated on purpose and the ten "
+            f"witnesses, and ends: {q(WAY_OUT_ENDS)} {c5} draws them."], "blue", {}),
     ]
     ch = max(mh, max(c.card(0, 0, cwid, t, b, draw=False, size=13.5) for t, b, _, k in specs))
     c.table(X0, y, m2cols, mrows2, size=13.5, accent="blue")
@@ -1060,9 +1074,7 @@ def build():
          "grey", {"status": "abstracted"}),
         ("The module header, ABSTRACTED", [q(H[5]["whole"][len("ABSTRACTED. "):])], "grey",
          {"status": "abstracted"}),
-        (f"Findings §7, What is not here (all {len(f7)} bullets)", [md(b) for b in f7] + [
-            "The last bullet is true of the state of record, the commit this diagram links at; this diagram and "
-            "C1 to C5 are drawn after it."], "pink", {}),
+        (f"Findings §7, What is not here (all {len(f7)} bullets)", [md(b) for b in f7], "pink", {}),
     ], size=13.5, widths=[760, 1040, WW - 1800 - 48]) + 10
 
     if disagreements:

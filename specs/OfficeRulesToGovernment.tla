@@ -218,6 +218,7 @@ AnyAcquittal == [][AnyAcquittalStep]_vars
 NeverElectPresident     == [][~G(Electors("Executive"), FALSE)!ElectPresident]_vars
 NeverElectVicePresident == [][~G(Electors("VicePresident"), FALSE)!ElectVicePresident]_vars
 NeverPresidentLeaves    == [][~G(G0!NoEdge, FALSE)!PresidentLeaves]_vars
+NeverVicePresidentLeaves == [][~G(G0!NoEdge, FALSE)!VicePresidentLeaves]_vars
 NeverSucceed            == [][~G(Succession, FALSE)!Succeed]_vars
 NeverNominateVP         == [][~G(NominateEdge, TRUE)!NominateVP]_vars
 NeverConfirmVP          == [][~G(ConfirmEdge, TRUE)!ConfirmVP]_vars

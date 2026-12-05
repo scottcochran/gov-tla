@@ -177,8 +177,8 @@ proof is 259 obligations.
   and is not stated as a property.
 - The posters. `diagrams/` reads the README's summary table and requires
   its eight modules exactly, so this module is in a table of its own
-  below it, and no poster draws it yet. The generator reproduces the
-  committed diagrams with this change.
+  below it. No poster drew it when this was written; C2 does since. The
+  generator reproduces the committed diagrams with this change.
 
 ---
 
@@ -195,3 +195,15 @@ uv run python scripts/proof_sync.py
 ```
 
 The row list takes about two minutes at `-j 4`; the proof about one.
+
+---
+
+**Corrected 2026.12.05**: §7's entry on posters. The same day the README's
+step table and the module header were brought into line with §2's table:
+a `Pass` on a bill is `PassChamber(m, "Senate", n)` for some `n`
+(`diagrams/FINDINGS-2026.12.04.md`, item 2). The header is a comment, but
+the module's digest moved with it, so the rows and the proof were run
+again: `results/SenateRulesToConstitution-*-2026.12.05.txt`, with the same
+verdicts, state counts and obligations. §1's fourth point holds with one
+mutation in force at a time and that mutation not `M_TIME_LIMIT`, as §4
+says.

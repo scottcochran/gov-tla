@@ -19,9 +19,12 @@ Build-time reads and checks (each raises corpus.CorpusError, so the generator pr
     of SenateRules.tla that the right-hand sides read are READS, and those no line reads are UNREAD;
   - README § SenateRulesToConstitution.tla has the blocks README_SHAPE records; the module header and the proof
     header have the paragraphs HEADER_SHAPE and PROOF_HEADER_SHAPE record; the findings doc has the sections
-    FINDINGS_SECTIONS and, in those drawn, the blocks FINDINGS_SHAPE records;
-  - the README's step table is the module header's; the cases of StepRefines are STEP_CASES and its actions are
-    the actions of SenateRules.tla's Next;
+    FINDINGS_SECTIONS and, in those drawn, the blocks FINDINGS_SHAPE records, and it ends with the one paragraph
+    CORRECTED opens;
+  - the README's step table is the module header's in its first row; in its row for Pass the README's cell is
+    README_PASS and the header's is HEADER_PASS, both opening with STEP_PASS, and the findings doc's is
+    STEP_PASS_PROOF, the step lemma PassRefines proves; the cases of StepRefines are STEP_CASES and its actions
+    are the actions of SenateRules.tla's Next;
   - the row list's sections are ROW_SECTIONS, its rows are the results file's in order, the mutations are MUTS
     (SenateRules.tla's Muts) and the properties PROPS; the COUNTEREXAMPLEs among the property rows are exactly
     FAILS; the README property table's third column is README_UNDER and equals the rows' verdicts under
@@ -30,7 +33,7 @@ Build-time reads and checks (each raises corpus.CorpusError, so the generator pr
     header's list; the lemmas and theorems that assume the guard are NEEDS_GUARD;
   - Constitution.tla's named ASSUMEs are ASSUMPTIONS, each proved here as the lemma C<name>, and the README, the
     proof header and the findings doc count them alike; PassChamber names its count in its guard alone.
-A record that differs from another is drawn red, not failed.
+A record that differs from another is drawn red, not failed; at e94281c none drawn here does.
 """
 import re
 
@@ -98,6 +101,16 @@ FINDINGS_SHAPE = {
     "6. What the proof needed": [("ol", "**The instance has its own"), ("p", "The prover gate")],
     "7. What was not checked": [("ul", "Constants other than")],
 }
+# The row for Pass(m), m a bill, in three records: the README's cell and the module header's entry, whole, which
+# both open with STEP_PASS; and the findings doc's cell, which is the step lemma PassRefines proves.
+STEP_PASS = 'PassChamber(m, "Senate", n)'
+STEP_PASS_PROOF = 'PassChamber(m, "Senate", N)'
+README_PASS = ('`PassChamber(m, "Senate", n)` for some count `n`: the refinement fixes none. That `n` is '
+               '`support[m]` is `PassIsPassChamber`, below')
+HEADER_PASS = ('PassChamber(m, "Senate", n) for some n: the refinement fixes no count. That n is support[m] is '
+               'PassIsPassChamber, below, and needs the majority guard')
+CORRECTED = "**Corrected 2026.12.05**: §7's entry on posters."     # how the findings doc's closing note opens
+POSTERS = "No poster drew it when this was written; C2 does since."    # findings doc § 7, in its third point
 STEP_CASES = [  # the cases of StepRefines: (the step of SenateRules.tla's Next, the lemma its proof cites)
     ("UNCHANGED vars", "SameBillsStutter"), ("Proceed", "ProceedRefines"), ("InvokeCloture", "SameBillsStutter"),
     ("DebateExpires", "SameBillsStutter"), ("Pass", "PassRefines"), ("Reject", "SameBillsStutter"),
@@ -298,6 +311,12 @@ def findings():
     for name, body in secs:
         if name in FINDINGS_SHAPE:
             out[name[0]] = shaped(md_blocks(body, FIND, f"§ {name}"), FINDINGS_SHAPE[name], FIND, f"§ {name}")
+    last = md_blocks(secs[-1][1], FIND, f"§ {secs[-1][0]}")
+    notes = [b for b in last if b[0] == "p" and "Corrected" in b[1]]
+    need(len(notes) == 1 and last[-1] is notes[0] and notes[0][1].startswith(CORRECTED)
+         and sum(ln.startswith("**Corrected") for ln in lines) == 1, FIND,
+         f"it does not end with one closing note, the paragraph that opens {CORRECTED!r}")
+    out["corrected"] = notes[0][1]
     return join(head), out
 
 
@@ -847,12 +866,24 @@ def build():
                                          "SameBillsStutter")), PROOF, f"{nm} is not the two cases drawn")
     need(len(step_tab) == 3 and len(h_steps) == 3, "README.md", "the step table, or the header's, is not three rows")
     for (ha, hb), r in zip(h_steps[:2], step_tab[:2]):
-        need(r[0].replace("`", "") == ha and r[1].replace("`", "") == hb, "README.md",
+        need(r[0].replace("`", "") == ha, "README.md",
              f"§ {MOD}.tla: the step table's row {r} is not the module header's ({ha} / {hb})")
+    need(step_tab[0][1].replace("`", "") == h_steps[0][1], "README.md",
+         f"§ {MOD}.tla: the step table's first row {step_tab[0]} is not the module header's ({h_steps[0]})")
+    need(step_tab[1][1] == README_PASS and README_PASS.startswith(f"`{STEP_PASS}` for some "), "README.md",
+         f"§ {MOD}.tla: the step table gives Pass(m) as {step_tab[1][1]!r}, the diagram records {README_PASS!r}")
+    need(h_steps[1][1] == HEADER_PASS and HEADER_PASS.startswith(f"{STEP_PASS} for some "), SPEC,
+         f"header: the step table gives Pass(m) as {h_steps[1][1]!r}, the diagram records {HEADER_PASS!r}")
     need(step_tab[2][0] in h_steps[2][1] and "stutter" in step_tab[2][1] and "stutter" in h_steps[2][1], "README.md",
          f"§ {MOD}.tla: the step table's last row is not the module header's")
     f_given, f_steps, f_never = F["2"][0][2], F["2"][1][2], F["2"][2][1]
     need(len(f_steps) == 3, FIND, "§ 2: the step table is not three rows")
+    need(f_steps[1][1] == f"`{STEP_PASS_PROOF}`" and f_steps[1][2] == "`PassRefines`"
+         and f_steps[0][1] == step_tab[0][1] and [r[0] for r in f_steps[:2]] == [r[0] for r in step_tab[:2]], FIND,
+         f"§ 2: the step table's rows for a bill are {f_steps[:2]}: not the README's first row, and "
+         f"{STEP_PASS_PROOF} by PassRefines for Pass(m)")
+    need(f"`{STEP_PASS}` for some `n`" in F["corrected"], FIND,
+         f"its closing note does not give a Pass on a bill as {STEP_PASS} for some n")
 
     # ---- the findings doc against the files
     given = M["given"]
@@ -928,8 +959,8 @@ def build():
                W, f"README.md (opening; § How the specs are written and checked: the words, the mapping table; § "
                f"{MOD}.tla: every block, both tables); {SPEC} (header, every paragraph; the WITH clause; every "
                f"definition); {PROOF} (header, every paragraph; every lemma and theorem named); {ROWS} (header, "
-               f"sections, rows); {tf}; {pf}; {FIND} (opening; §§ 2 to 7, every block; §§ 1 and the appendix not "
-               f"drawn); {SEN} (header: the promise; CONSTANTS, VARIABLES, Muts, PassCarries, Pass, Next); {CON} "
+               f"sections, rows); {tf}; {pf}; {FIND} (opening; §§ 2 to 7, every block; its closing note of 2026.12.05; § 1 and the "
+               f"appendix not drawn); {SEN} (header: the promise; CONSTANTS, VARIABLES, Muts, PassCarries, Pass, Next); {CON} "
                "(CONSTANTS, VARIABLES, the named ASSUMEs, Init, Next, PassChamber); specs/ and rows/ digests "
                "compared at build time", state=STATE_COMPOSITION, pin=C.PIN_COMPOSITION)
     X0, X1 = c.x0, c.x1
@@ -1005,30 +1036,20 @@ def build():
     c.text(X0, y + 16, f"README § `{MOD}.tla`, its step table whole, beside the module header's and the findings "
            "doc's (§ 2), row for row", 16, "ink", bold=True)
     y += 30
-    srows = []
-    differ = []
-    for r, (ha, hb), fr in zip(step_tab, h_steps, f_steps):
-        same = codes(r[1]) == codes(fr[1])
-        cl = [md(r[0]), md(r[1]), q(ha), q(hb), md(fr[0]), md(fr[1]) if same else md(fr[1]) +
-              "\n[[red|not the README's count]]", md(fr[2])]
-        if not same:
-            differ.append((codes(r[1]), codes(fr[1])))
-        srows.append(cl if same else {"cells": cl, "accent": "red"})
+    srows = [[md(r[0]), md(r[1]), q(ha), q(hb), md(fr[0]), md(fr[1]), md(fr[2])]
+             for r, (ha, hb), fr in zip(step_tab, h_steps, f_steps)]
     scols = [("Step in `SenateRules.tla` (README)", 420), ("Step in `Constitution.tla` (README)", 440),
              ("Module header: the step", 300), ("Module header: what it is there", 640),
              ("Findings doc § 2: Step here", 330), ("Findings doc § 2: Step there", 400)]
     scols.append(("Findings doc § 2: Lemma", WW - sum(x[1] for x in scols)))
     y += c.table(X0, y, scols, srows, size=13.5, accent="teal") + 14
-    if differ:
-        y += c.para(X0, y, WW, "[[red|Two records, two counts.]] The README and the module header give the step for "
-                    f"`Pass(m)` as `{differ[0][0][0]}`; the findings doc gives `{differ[0][1][0]}`. Both are drawn "
-                    "as they stand. What the proof module says of each (read at build time): `PassRefines` proves "
-                    "the step with `N`, the whole Senate, as the ayes, and names no `Mut`, so it holds under every "
-                    "mutation; with the bill's own `support[m]` the step is the property `PassIsPassChamber`, "
-                    f"proved under `{GUARD_HYP}` and a COUNTEREXAMPLE under {nomaj} (row `p-nomaj`).", 13.5,
-                    "muted") + 22
-    else:
-        y += 8
+    y += c.para(X0, y, WW, f"**One step, some count.** The README and the module header give the step for `Pass(m)` "
+                f"as `{STEP_PASS}` for some `n`, and both say the refinement fixes none. The findings doc gives "
+                f"`{STEP_PASS_PROOF}`: that is the count the lemma it names, `PassRefines`, proves the step with, `N`, "
+                "the whole Senate, and it names no `Mut`, so it holds under every mutation (read at build time). "
+                "That the count is the bill's own `support[m]` is the property `PassIsPassChamber`, proved under "
+                f"`{GUARD_HYP}` and a COUNTEREXAMPLE under {nomaj} (row `p-nomaj`); the header alone adds that it "
+                f"needs the majority guard. The findings doc ends: {q(md(F['corrected']))}", 13.5, "muted") + 22
     c.text(X0, y + 16, "Every case of `StepRefines` (`TypeOK /\\ [Next]_vars => [C!Next]_C!vars`), read from "
            f"`{MOD}_proof.tla`: its actions are the actions of `SenateRules.tla`'s `Next`, in order (compared)", 16,
            "blue", bold=True)
@@ -1322,8 +1343,7 @@ def build():
          {"status": "abstracted"}),
         ("Findings doc § 5, What is not mapped (every point)", [md(x) for x in f5], "grey",
          {"status": "abstracted"}),
-        ("Findings doc § 7, What was not checked (every point)", [md(x) for x in f7] + [
-            "The third point is of the doc's date: this diagram is the poster of this module."], "grey", {}),
+        ("Findings doc § 7, What was not checked (every point)", [md(x) for x in f7], "grey", {}),
     ], size=13.5) + 10
-    need(len(f7) == 3 and "no poster draws it yet" in f7[2], FIND, "§ 7: its third point is not the one on posters")
+    need(len(f7) == 3 and POSTERS in f7[2], FIND, "§ 7: its third point is not the one on posters")
     return c
