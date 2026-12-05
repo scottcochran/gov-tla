@@ -111,6 +111,10 @@ POSTER_MODULE = {"B1": "Constitution", "B2": "Judiciary", "B3": "Executive", "B4
                  "B5": "Elections", "B6": "SenateRules", "B7": "NPVIC", "B8": "GovernmentNorms",
                  "B9": "OfficeRules", "C2": "SenateRulesToConstitution", "C3": "NPVICToElections",
                  "C5": "OfficeRulesToGovernment"}
+# A1, amended against the same commit: PROOF-GAPS.txt, which it reads, gained its one line with the spike.
+AMENDED_COMPOSITION_A1 = (AMENDED_NORMS_A1 + "; amended 2026.12.05: PROOF-GAPS.txt names one module with no proof "
+                          "module, NPVICToElections.tla, a spike that diagram C3 draws")
+
 # A diagram of several modules, each its own: C4, the three mappings into the kernel.
 POSTER_MODULES = {"C4": ("ConstitutionToOfficeRules", "ExecutiveToOfficeRules", "JudiciaryToOfficeRules")}
 # The other modules a diagram may link a name into, where only one of them has the name and the diagram's own do

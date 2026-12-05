@@ -80,7 +80,7 @@ repo = "scottcochran/gov-tla"
 
 [[pins.commit]]
 name = "PIN_COMPOSITION"
-what = "the commit B9 and C1 to C5 are drawn against (PR #40, the kernel, the mappings and the spike); their links out open it"
+what = "the commit B9 and C1 to C5 are drawn against, and A1 amended against (the kernel, the mappings and the spike, with the records corrected); their links out open it"
 repo = "scottcochran/gov-tla"
 
 [links]
