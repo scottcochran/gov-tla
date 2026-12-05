@@ -9,12 +9,13 @@ Build-time checks (each raises, so the generator prints ERROR, like a gate):
   - every digest on a results file's Modules: line equals the sha256 of that file in specs/ now;
   - a proof results file's TLC results line names the module's named TLC results file, by its sha256.
 
-Amended four times: 2026.11.25 for the Elections proof fix; 2026.11.29 for the rows at medium constants
-(docs/MEDIUM-CONSTANTS-FINDINGS-2026.11.29.md § 5); 2026.11.29 for NPVIC.tla, the seventh module; and 2026.12.04 for
-GovernmentNorms.tla, the eighth, whose commit (corpus.PIN_NORMS) it now links at. That commit descends from the
-other three.
+Amended five times: 2026.11.25 for the Elections proof fix; 2026.11.29 for the rows at medium constants
+(docs/MEDIUM-CONSTANTS-FINDINGS-2026.11.29.md § 5); 2026.11.29 for NPVIC.tla, the seventh module; 2026.12.04 for
+GovernmentNorms.tla, the eighth; and 2026.12.05 for PROOF-GAPS.txt's one line, the spike NPVICToElections.tla, at
+whose commit (corpus.PIN_COMPOSITION) it now links. That commit descends from the
+other four.
 """
-from lib import Canvas, STATUS, text_width, linked, poster_link, POSTER_MODULE, STATE_NORMS, AMENDED_NORMS_A1
+from lib import Canvas, STATUS, text_width, linked, poster_link, POSTER_MODULE, STATE_COMPOSITION, AMENDED_COMPOSITION_A1
 import corpus as C
 
 ID, SLUG = "A1", "evidence-chain"
@@ -125,7 +126,7 @@ def build():
                ".github/workflows/checks.yml; docs/ASSESSMENT.md § Strengths, point 2; PROOF-GAPS.txt; "
                + "; ".join(f"{d['tf']}, {d['pf']}" for d in D.values())
                + "; specs/*.tla digests compared at build time",
-               state=STATE_NORMS, note=AMENDED_NORMS_A1, pin=C.PIN_NORMS)
+               state=STATE_COMPOSITION, note=AMENDED_COMPOSITION_A1, pin=C.PIN_COMPOSITION)
     X0, X1 = c.x0, c.x1
     WW = X1 - X0
     y = c.y
@@ -142,7 +143,8 @@ def build():
                 "**Proved** means TLAPS discharged every obligation for every value of the constants the module's "
                 "named assumptions admit. **Sampled** means random simulation found no error, and is never cited "
                 "as a check. \"None of these is a claim about law or practice\" (README § How the specs are written "
-                "and checked). `PROOF-GAPS.txt` lists " + (f"{len(gaps)} modules" if gaps else "no module")
+                "and checked). `PROOF-GAPS.txt` lists " + (f"{len(gaps)} module{'s' if len(gaps) != 1 else ''} (" + ", ".join(f"`{g}.tla`" for g in gaps) + ")"
+                                                           if gaps else "no module")
                 + " without a proof module.", 14.5, "muted") + 34
 
     # ---- band 1: the pipeline
@@ -257,10 +259,10 @@ def build():
     for m in C.MODULES:
         r, d = readme[m], D[m]
         rd = d["read"]
-        rows.append([f"{m}.tla", linked(C.file_url(d["tf"], C.PIN_NORMS), n(r["rows"])),
+        rows.append([f"{m}.tla", linked(C.file_url(d["tf"], C.PIN_COMPOSITION), n(r["rows"])),
                      linked(poster_link(PID[m], "mutations"), str(r["mutations"])),
                      linked(poster_link(PID[m], "witnesses"), str(r["witnesses"])),
-                     linked(C.file_url(d["pf"], C.PIN_NORMS), n(r["obligations"])),
+                     linked(C.file_url(d["pf"], C.PIN_COMPOSITION), n(r["obligations"])),
                      f"[[teal|{n(rd['rows'])}]] rows · [[violet|{rd['mutations']}]] mutations · "
                      f"[[green|{rd['witnesses']}]] witnesses · [[blue|{n(rd['obligations'])}]] obligations: all "
                      f"equal",
