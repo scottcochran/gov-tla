@@ -1400,8 +1400,11 @@ LEMMA X_TypeOK ==
   <2>2. /\ vpNominee # NoOne
         /\ CMut = "M_VP_RECHECK" \/ vpNominee \notin disqualified
     BY <2>1 DEF C!ConfirmVP
+  <2>3. /\ vicePresident' = vpNominee /\ vpNominee \in Persons
+        /\ UNCHANGED <<president, impeached, disqualified, inSession, xOwn>>
+    BY <1>2, <2>2 DEF ConfirmVP, CP!TypeOK, CP!Seat
   <2> QED
-    BY <1>2, <2>2, NoOneWF DEF ConfirmVP, xOwn, CP!TypeOK, CP!Seat, XP!Seat,
+    BY <2>2, <2>3 DEF xOwn, XP!Seat,
         XP!Acting, XP!AgencyRecord, XP!Branches, XP!Executive, XP!TypeOK
 <1>3. ASSUME NEW p \in Persons, ImpeachC(p) \/ ImpeachJ(p) PROVE XP!TypeOK'
   BY <1>3 DEF ImpeachC, ImpeachJ, Impeaches, xOwn,
@@ -1426,8 +1429,11 @@ LEMMA X_InvOE ==
   <2>2. /\ vpNominee # NoOne
         /\ CMut = "M_VP_RECHECK" \/ vpNominee \notin disqualified
     BY <2>1 DEF C!ConfirmVP
+  <2>3. /\ vicePresident' = vpNominee /\ vpNominee \in Persons
+        /\ UNCHANGED <<president, impeached, disqualified, inSession, xOwn>>
+    BY <1>2, <2>2 DEF ConfirmVP, CP!TypeOK, CP!Seat
   <2> QED
-    BY <1>2, <2>2, NoOneWF DEF ConfirmVP, xOwn, CP!TypeOK, CP!Seat, XP!Seat, CP!PresidentNotVPInv,
+    BY <2>2, <2>3 DEF xOwn, XP!Seat, CP!PresidentNotVPInv,
         XP!Acting, XP!ActingSeated, XP!AgencyRecord, XP!Branches, XP!DistinctOffices,
         XP!Executive, XP!InvOE, XP!TypeOK
 <1>3. ASSUME NEW p \in Persons, ImpeachC(p) \/ ImpeachJ(p) PROVE XP!InvOE'
@@ -1453,8 +1459,11 @@ LEMMA X_InvInc ==
   <2>2. /\ vpNominee # NoOne
         /\ CMut = "M_VP_RECHECK" \/ vpNominee \notin disqualified
     BY <2>1 DEF C!ConfirmVP
+  <2>3. /\ vicePresident' = vpNominee /\ vpNominee \in Persons
+        /\ UNCHANGED <<president, impeached, disqualified, inSession, xOwn>>
+    BY <1>2, <2>2 DEF ConfirmVP, CP!TypeOK, CP!Seat
   <2> QED
-    BY <1>2, <2>2, NoOneWF DEF ConfirmVP, xOwn, CP!TypeOK, CP!Seat, XP!Seat, CP!IncompatPW, CP!Congress, XP!Congress,
+    BY <2>2, <2>3 DEF xOwn, XP!Seat, CP!IncompatPW, CP!Congress, XP!Congress,
         XP!Acting, XP!AgencyRecord, XP!Branches, XP!Executive, XP!InOffice, XP!InvInc, XP!Live,
         XP!NotIn, XP!TypeOK
 <1>3. ASSUME NEW p \in Persons, ImpeachC(p) \/ ImpeachJ(p) PROVE XP!InvInc'
@@ -1482,8 +1491,11 @@ LEMMA X_InvDis ==
   <2>2. /\ vpNominee # NoOne
         /\ CMut = "M_VP_RECHECK" \/ vpNominee \notin disqualified
     BY <2>1 DEF C!ConfirmVP
+  <2>3. /\ vicePresident' = vpNominee /\ vpNominee \in Persons
+        /\ UNCHANGED <<president, impeached, disqualified, inSession, xOwn>>
+    BY <1>2, <2>2 DEF ConfirmVP, CP!TypeOK, CP!Seat
   <2> QED
-    BY <1>2, <2>2, NoOneWF DEF ConfirmVP, xOwn, CP!TypeOK, CP!Seat, XP!Seat, CP!PresidentNotVPInv,
+    BY <2>2, <2>3 DEF xOwn, XP!Seat, CP!PresidentNotVPInv,
         XP!Acting, XP!AgencyRecord, XP!Branches, XP!DistinctOffices, XP!Executive, XP!InOffice,
         XP!InvDis, XP!Live, XP!NotIn, XP!TypeOK
 <1>3. ASSUME NEW p \in Persons, ImpeachC(p) \/ ImpeachJ(p) PROVE XP!InvDis'
@@ -1508,8 +1520,11 @@ LEMMA X_InvANH ==
   <2>2. /\ vpNominee # NoOne
         /\ CMut = "M_VP_RECHECK" \/ vpNominee \notin disqualified
     BY <2>1 DEF C!ConfirmVP
+  <2>3. /\ vicePresident' = vpNominee /\ vpNominee \in Persons
+        /\ UNCHANGED <<president, impeached, disqualified, inSession, xOwn>>
+    BY <1>2, <2>2 DEF ConfirmVP, CP!TypeOK, CP!Seat
   <2> QED
-    BY <1>2, <2>2, NoOneWF DEF ConfirmVP, xOwn, CP!TypeOK, CP!Seat, XP!Seat,
+    BY <2>2, <2>3 DEF xOwn, XP!Seat,
         XP!Acting, XP!ActingIsNotHead, XP!AgencyRecord, XP!Branches, XP!Executive, XP!InvANH,
         XP!Live, XP!TypeOK
 <1>3. ASSUME NEW p \in Persons, ImpeachC(p) \/ ImpeachJ(p) PROVE XP!InvANH'
@@ -1534,8 +1549,11 @@ LEMMA X_InvAT ==
   <2>2. /\ vpNominee # NoOne
         /\ CMut = "M_VP_RECHECK" \/ vpNominee \notin disqualified
     BY <2>1 DEF C!ConfirmVP
+  <2>3. /\ vicePresident' = vpNominee /\ vpNominee \in Persons
+        /\ UNCHANGED <<president, impeached, disqualified, inSession, xOwn>>
+    BY <1>2, <2>2 DEF ConfirmVP, CP!TypeOK, CP!Seat
   <2> QED
-    BY <1>2, <2>2, NoOneWF DEF ConfirmVP, xOwn, CP!TypeOK, CP!Seat, XP!Seat,
+    BY <2>2, <2>3 DEF xOwn, XP!Seat,
         XP!Acting, XP!ActingIsTemporary, XP!AgencyRecord, XP!Branches, XP!Executive, XP!InvAT,
         XP!TypeOK
 <1>3. ASSUME NEW p \in Persons, ImpeachC(p) \/ ImpeachJ(p) PROVE XP!InvAT'
@@ -1560,8 +1578,11 @@ LEMMA X_InvEE ==
   <2>2. /\ vpNominee # NoOne
         /\ CMut = "M_VP_RECHECK" \/ vpNominee \notin disqualified
     BY <2>1 DEF C!ConfirmVP
+  <2>3. /\ vicePresident' = vpNominee /\ vpNominee \in Persons
+        /\ UNCHANGED <<president, impeached, disqualified, inSession, xOwn>>
+    BY <1>2, <2>2 DEF ConfirmVP, CP!TypeOK, CP!Seat
   <2> QED
-    BY <1>2, <2>2, NoOneWF DEF ConfirmVP, xOwn, CP!TypeOK, CP!Seat, XP!Seat,
+    BY <2>2, <2>3 DEF xOwn, XP!Seat,
         XP!Acting, XP!AgencyRecord, XP!Branches, XP!ExecutionIsExecutive, XP!Executive,
         XP!InvEE, XP!Live, XP!TypeOK
 <1>3. ASSUME NEW p \in Persons, ImpeachC(p) \/ ImpeachJ(p) PROVE XP!InvEE'
@@ -1586,8 +1607,11 @@ LEMMA X_InvUE ==
   <2>2. /\ vpNominee # NoOne
         /\ CMut = "M_VP_RECHECK" \/ vpNominee \notin disqualified
     BY <2>1 DEF C!ConfirmVP
+  <2>3. /\ vicePresident' = vpNominee /\ vpNominee \in Persons
+        /\ UNCHANGED <<president, impeached, disqualified, inSession, xOwn>>
+    BY <1>2, <2>2 DEF ConfirmVP, CP!TypeOK, CP!Seat
   <2> QED
-    BY <1>2, <2>2, NoOneWF DEF ConfirmVP, xOwn, CP!TypeOK, CP!Seat, XP!Seat,
+    BY <2>2, <2>3 DEF xOwn, XP!Seat,
         XP!Acting, XP!AgencyRecord, XP!Branches, XP!Executive, XP!InvUE, XP!Live, XP!TypeOK,
         XP!UnitaryExecutive
 <1>3. ASSUME NEW p \in Persons, ImpeachC(p) \/ ImpeachJ(p) PROVE XP!InvUE'
@@ -1612,8 +1636,11 @@ LEMMA X_InvNCA ==
   <2>2. /\ vpNominee # NoOne
         /\ CMut = "M_VP_RECHECK" \/ vpNominee \notin disqualified
     BY <2>1 DEF C!ConfirmVP
+  <2>3. /\ vicePresident' = vpNominee /\ vpNominee \in Persons
+        /\ UNCHANGED <<president, impeached, disqualified, inSession, xOwn>>
+    BY <1>2, <2>2 DEF ConfirmVP, CP!TypeOK, CP!Seat
   <2> QED
-    BY <1>2, <2>2, NoOneWF DEF ConfirmVP, xOwn, CP!TypeOK, CP!Seat, XP!Seat,
+    BY <2>2, <2>3 DEF xOwn, XP!Seat,
         XP!Acting, XP!AgencyRecord, XP!Branches, XP!CongressVestingOK, XP!Executive, XP!InvNCA,
         XP!NoCongressionalAppointment, XP!TypeOK
 <1>3. ASSUME NEW p \in Persons, ImpeachC(p) \/ ImpeachJ(p) PROVE XP!InvNCA'
@@ -1639,8 +1666,11 @@ LEMMA X_InvCDR ==
   <2>2. /\ vpNominee # NoOne
         /\ CMut = "M_VP_RECHECK" \/ vpNominee \notin disqualified
     BY <2>1 DEF C!ConfirmVP
+  <2>3. /\ vicePresident' = vpNominee /\ vpNominee \in Persons
+        /\ UNCHANGED <<president, impeached, disqualified, inSession, xOwn>>
+    BY <1>2, <2>2 DEF ConfirmVP, CP!TypeOK, CP!Seat
   <2> QED
-    BY <1>2, <2>2, NoOneWF DEF ConfirmVP, xOwn, CP!TypeOK, CP!Seat, XP!Seat,
+    BY <2>2, <2>3 DEF xOwn, XP!Seat,
         XP!Acting, XP!AgencyRecord, XP!Branches, XP!CongressDoesNotRemoveExecutors,
         XP!ExecutionIsExecutive, XP!Executive, XP!InvCDR, XP!Live, XP!TypeOK
 <1>3. ASSUME NEW p \in Persons, ImpeachC(p) \/ ImpeachJ(p) PROVE XP!InvCDR'
@@ -1666,8 +1696,11 @@ LEMMA X_PardonScope ==
   <2>2. /\ vpNominee # NoOne
         /\ CMut = "M_VP_RECHECK" \/ vpNominee \notin disqualified
     BY <2>1 DEF C!ConfirmVP
+  <2>3. /\ vicePresident' = vpNominee /\ vpNominee \in Persons
+        /\ UNCHANGED <<president, impeached, disqualified, inSession, xOwn>>
+    BY <1>2, <2>2 DEF ConfirmVP, CP!TypeOK, CP!Seat
   <2> QED
-    BY <1>2, <2>2, NoOneWF DEF ConfirmVP, xOwn, CP!TypeOK, CP!Seat, XP!Seat,
+    BY <2>2, <2>3 DEF xOwn, XP!Seat,
         XP!PardonScope
 <1>3. ASSUME NEW p \in Persons, ImpeachC(p) \/ ImpeachJ(p) PROVE XP!PardonScope'
   BY <1>3 DEF ImpeachC, ImpeachJ, Impeaches, xOwn,
@@ -1690,8 +1723,11 @@ LEMMA X_WarIsCongressional ==
   <2>2. /\ vpNominee # NoOne
         /\ CMut = "M_VP_RECHECK" \/ vpNominee \notin disqualified
     BY <2>1 DEF C!ConfirmVP
+  <2>3. /\ vicePresident' = vpNominee /\ vpNominee \in Persons
+        /\ UNCHANGED <<president, impeached, disqualified, inSession, xOwn>>
+    BY <1>2, <2>2 DEF ConfirmVP, CP!TypeOK, CP!Seat
   <2> QED
-    BY <1>2, <2>2, NoOneWF DEF ConfirmVP, xOwn, CP!TypeOK, CP!Seat, XP!Seat,
+    BY <2>2, <2>3 DEF xOwn, XP!Seat,
         XP!WarIsCongressional
 <1>3. ASSUME NEW p \in Persons, ImpeachC(p) \/ ImpeachJ(p) PROVE XP!WarIsCongressional'
   BY <1>3 DEF ImpeachC, ImpeachJ, Impeaches, xOwn,
@@ -1714,8 +1750,11 @@ LEMMA X_TreatiesByTwoThirds ==
   <2>2. /\ vpNominee # NoOne
         /\ CMut = "M_VP_RECHECK" \/ vpNominee \notin disqualified
     BY <2>1 DEF C!ConfirmVP
+  <2>3. /\ vicePresident' = vpNominee /\ vpNominee \in Persons
+        /\ UNCHANGED <<president, impeached, disqualified, inSession, xOwn>>
+    BY <1>2, <2>2 DEF ConfirmVP, CP!TypeOK, CP!Seat
   <2> QED
-    BY <1>2, <2>2, NoOneWF DEF ConfirmVP, xOwn, CP!TypeOK, CP!Seat, XP!Seat,
+    BY <2>2, <2>3 DEF xOwn, XP!Seat,
         XP!TreatiesByTwoThirds
 <1>3. ASSUME NEW p \in Persons, ImpeachC(p) \/ ImpeachJ(p) PROVE XP!TreatiesByTwoThirds'
   BY <1>3 DEF ImpeachC, ImpeachJ, Impeaches, xOwn,
