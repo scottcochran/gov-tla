@@ -536,6 +536,7 @@ def build():
                f"Appoint; its line count); {ELECTIONS_PROOF} (line count only); "
                f"{C.RESULTS['Elections'][0]} (row count only); specs/ and rows/ digests compared at build time",
                state=STATE_COMPOSITION, pin=C.PIN_COMPOSITION)
+    c.group_rules = False   # column rules stop at group rows, whose labels run across
     X0, X1 = c.x0, c.x1
     WW = X1 - X0
     y = c.y
@@ -553,7 +554,8 @@ def build():
     y += c.para(X0, y, WW, "**Checked** means TLC explored every reachable state at the constants in the row list. "
                 "**Proved** would mean TLAPS discharged every obligation, and nothing on this diagram is: the "
                 "results file's own words are \"" + T["words"] + "\". A row that is a counterexample on purpose is "
-                "a checked result too: the row list expects it, and it shows where the appointment is not a step. "
+                "a checked result too: the row list expects it, and it shows where the appointment is not a step or, "
+                "on `a-late-f`, is a late one. "
                 "\"None of these is a claim about law or practice\" (README § How the specs are written and "
                 "checked).", 14.5, "muted") + 34
 
@@ -606,12 +608,12 @@ def build():
 
     drows = [[k, f"\"{defs[k][1]}\"" if defs[k][1] else "no comment of its own", join([defs[k][0].split("==", 1)[1]])]
              for k in SPIKE_DEFS]
-    w1, w2 = 640, 940
-    dcols = [("The spike's definition", 150, {"mono": True, "bold": True}), ("The comment above it", 300)]
-    dcols.append(("As the module writes it", WW - w1 - w2 - 60 - 450, {"mono": True}))
+    w1, w2 = 480, 1100
+    dcols = [("The spike's definition", 180, {"mono": True, "bold": True}), ("The comment above it", 300)]
+    dcols.append(("As the module writes it", WW - w1 - w2 - 60 - 480, {"mono": True}))
     dh = c.table(0, 0, dcols, drows, size=13.5, draw=False)
     qbody = ["\"" + D[1] + "\"",
-             f"So `{NPVIC}` has it at lines {actual[0]}–{actual[1]} of the file in the tree (read at build time)."]
+             f"`{NPVIC}` has it at lines {actual[0]}–{actual[1]} of the file in the tree (read at build time)."]
     if cited != actual:
         qbody.append(f"[[red|The findings cite lines {cited[0]}–{cited[1]}]]: \"{D[2]}\" Two records disagree; "
                      "both are drawn.")
@@ -675,9 +677,10 @@ def build():
     rcols.append(("Its rows (results)", RW - 40 - sum(x[1] for x in rcols)))
     rth = c.table(0, 0, rcols, rrows, size=13, draw=False)
     lane_h = 50 + 44 + 34 + 38 + 18 + 38 + 30
-    note_r = ("The table's last four columns are the diagram's evaluation of `StageA`, `Calendar`, `Elections.tla`'s "
-              "`AppointmentOpen` and the line `" + LATE_LINE + "` of its `Appoint`, each compared with the module at "
-              "build time, and with the verdict of the reading's `Block` row.")
+    note_r = ("The table's fourth, fifth and sixth columns are the diagram's evaluation of `StageA`, `Calendar`, "
+              "`Elections.tla`'s `AppointmentOpen` and the line `" + LATE_LINE + "` of its `Appoint`, each compared "
+              "with the module at build time, and with the verdict of the reading's `Block` row. The last column is "
+              "read from the results file.")
     rh_note = c.para(0, 0, RW - 40, note_r, 13, draw=False)
     r_need = lane_h + 30 + rth + 14 + rh_note + 14
 
@@ -820,7 +823,7 @@ def build():
                  "pink", size=S) + 24
     c.text(RX, yb + 15, "Findings §3, its table whole, beside the results file", 16, "pink", bold=True)
     yb += 28
-    t3cols = [("Reading", 330), (md(FINDINGS_SHAPE[20][1].split("|")[2].strip()), 330), ("Row", 400),
+    t3cols = [("Reading", 330), (md(FINDINGS_SHAPE[20][1].split("|")[2].strip()), 330), ("Row", 340),
               ("Verdict", 330)]
     t3cols.append(("Results file (read)", RW - sum(x[1] for x in t3cols)))
     yb += c.table(RX, yb, t3cols, t3rows, size=13.5, accent="pink")
@@ -855,6 +858,8 @@ def build():
             how, acc = "[[green|the witness: violated, as required]]", "green"
         elif r["verdict"] == "HOLDS":
             how, acc = "[[teal|checked: it holds at these constants]]", None
+        elif r["prop"] == "OnElectionDayF":
+            how, acc = "[[red|a counterexample on purpose: by the calendar the appointment is a late one]]", "red"
         else:
             how, acc = "[[red|a counterexample on purpose: where the appointment is not a step]]", "red"
         cl = [r["name"], section[r["name"]], ", ".join(f"`{o}`" for o in r["overrides"]) or "the row list's default",
@@ -902,7 +907,7 @@ def build():
             f"tree now; and `{ROWS}`, also equal (checked at build time).",
             f"Checker: {T['checker'].split(' sha256')[0]}. Flags: {T['flags']}.",
             "\"" + T["words"] + "\""], "teal", {"status": "checked"}),
-    ], size=S, widths=[880, 760, WW - 880 - 760 - 48]) + 50
+    ], size=S, widths=[900, 600, WW - 900 - 600 - 48]) + 50
 
     # ---- band 5: the findings
     y = band(c, X0, y, "The findings document: what it concludes, and what it leaves open "
@@ -924,8 +929,8 @@ def build():
 
     c.text(X0, y + 15, "Findings §4. Options, its table whole", 16, "pink", bold=True)
     y += 28
-    ow = 1900
-    oh = c.table(X0, y, [("Option", 520), ("Costs", 700), ("Gets", ow - 1220)], [[md(x) for x in r] for r in D[26][1]],
+    ow = 1660
+    oh = c.table(X0, y, [("Option", 520), ("Costs", 620), ("Gets", ow - 1140)], [[md(x) for x in r] for r in D[26][1]],
                  size=S, accent="pink")
     costs = " ".join(r[1] for r in D[26][1])
     m1 = re.search(r"\(([\d,]+) lines, ([\d,]+) of proof, ([\d,]+) rows\)", costs)

@@ -123,6 +123,8 @@ a sampled row is never drawn as checked.
 
 **Redrawn 2026.12.05** against the corrected records. Commits `e94281c` and `3679df4` fixed what the drawing had found: a tenth witness in `OfficeRulesToGovernment.tla` (24 rows), the count in the Senate mapping's step table, a citation, and several sentences of the README and the three findings documents; the three modules whose text changed have results files of 2026.12.05. `corpus.PIN_COMPOSITION` and `corpus.RESULTS` moved to the second of them and to those files, and B9 and C1 to C5 are drawn against it: what they drew in red is gone, and C5 draws ten witnesses. No release held the first drawing, so these are not marked as amended. A1 and B1 to B8 read nothing that changed and regenerate byte for byte.
 
+**Read through 2026.12.05.** B9 and C1 to C5 were each read whole at full size in both themes, by one reader per diagram that had not drawn it, and what read badly was fixed in the diagram's own module: sentences that said the opposite of what they meant or miscounted, labels cut by a table's rules, words orphaned on a line, cards left half empty. No check was loosened and no record changed. In these six diagrams a table's column rules now stop at its group rows (`Canvas.group_rules`); A1 and B1 to B8 are drawn as before and regenerate byte for byte.
+
 ## What is checked
 
 The diagrams are a second reading of the records, and the generator is strict about it. Every reader in
