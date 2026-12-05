@@ -817,7 +817,7 @@
   ],
   "links": 223,
   "links_out": 30,
-  "links_ext": 105
+  "links_ext": 106
  },
  "C1": {
   "file": "C1-how-the-modules-join-2026.11.25.svg",
@@ -842,7 +842,7 @@
    "theorems"
   ],
   "links": 0,
-  "links_out": 159,
+  "links_out": 160,
   "links_ext": 29
  },
  "C2": {
@@ -901,7 +901,7 @@
    "w-senatepassed",
    "witnesses"
   ],
-  "links": 134,
+  "links": 136,
   "links_out": 52,
   "links_ext": 192
  },
@@ -928,7 +928,7 @@
    "s-onestep",
    "witnesses"
   ],
-  "links": 32,
+  "links": 33,
   "links_out": 68,
   "links_ext": 114
  },
@@ -1095,8 +1095,8 @@
    "w-vpleaves",
    "witnesses"
   ],
-  "links": 247,
-  "links_out": 41,
-  "links_ext": 122
+  "links": 246,
+  "links_out": 39,
+  "links_ext": 121
  }
 }

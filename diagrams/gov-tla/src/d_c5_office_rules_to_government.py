@@ -681,6 +681,7 @@ def build():
                "bullet and the summary table's row; § 5, whole; § 6: the last bullet); specs/Government.tla (its "
                "declarations, the acts named, ImpeachEdge, NoEdge); specs/ and rows/ digests compared at build "
                "time", state=STATE_COMPOSITION, pin=C.PIN_COMPOSITION)
+    c.group_rules = False   # column rules stop at group rows, whose labels run across
     X0, X1 = c.x0, c.x1
     WW = X1 - X0
     y = c.y
@@ -850,13 +851,12 @@ def build():
              "state read as its offices and `last` read as the edge each row names")
     defname = {"seatedBar": "seatedBar", "nominatedBar": "nominatedBar", "trialBar": "trialBar",
                "Am(x25)": "Am", "G0!TextFor(Am(x25))": "Text"}
-    irows = [{"group": "Constants of `Government.tla`: the same in both instances", "accent": "teal"}]
+    irows = [{"group": "Constants: the same in both", "accent": "teal"}]
     seen_var = False
     for name, kind, com in decl:
         if kind == "variable" and not seen_var:
             seen_var = True
-            irows.append({"group": "Variables of `Government.tla`: never used in `G0`; in `G(e, x25)`, the kernel's "
-                          "state read as the graph's", "accent": "teal"})
+            irows.append({"group": "Variables: unused in `G0`", "accent": "teal"})
         v0, v1 = dict(g0)[name], dict(g1)[name]
         note = ""
         if v1 in defname and defname[v1] in defs and v1 != "G0!TextFor(Am(x25))":
@@ -898,7 +898,7 @@ def build():
         ("`OfficesAre`, the one hypothesis", [f"`OfficesAre == {OFFICES}` (`{MOD}_proof.tla`)",
                                              "Proof module header: \"the kernel's offices are Government's "
                                              "\"Executive\" and \"VicePresident\"\".",
-                                             f"The rows set the same constant: `{OFFICES}` (`{ROWS}`, `# const:`)."],
+                                             f"The row list sets the same constant, on a `# const:` line: `{OFFICES}`."],
          "blue", {"bullets": False}),
     ]
     need("trial is read as an office the person impeached holds, which is one of the things the rows test." in h_map,
@@ -916,12 +916,11 @@ def build():
         return [r["name"], f"`{r['prop']}`", f"`{r['spec']}`", r["kind"], f"`Mut={r['mut']}`", exp[r["name"]],
                 verdict(r), n(r["states"]), "as expected" if r["ok"] else "[[red|NOT as expected]]", status]
 
-    rrows = ([{"group": f"Step properties that hold ({nh_}): each kind of step, in its simple case, is the act "
-               "named", "accent": "blue"}] +
+    rrows = ([{"group": f"Step properties that hold ({nh_})", "accent": "blue"}] +
              [trow(r, f"checked, and proved: `{proved[r['prop']]}`") for r in hold_rows] +
-             [{"group": f"Rows violated on purpose ({nv}): there is no act", "accent": "red"}] +
+             [{"group": f"Violated on purpose ({nv})", "accent": "red"}] +
              [{"cells": trow(r, "checked; no theorem"), "accent": "red"} for r in viol_rows] +
-             [{"group": f"Witnesses ({nw_}): {ROW_SECTION} (row list)", "accent": "green"}] +
+             [{"group": f"Witnesses ({nw_})", "accent": "green"}] +
              [trow(r, "checked; a witness is never proved") for r in wit_rows])
     rcols = [("Row", 200, {"mono": True, "bold": True}), ("Property", 290), ("Spec", 80), ("Kind", 110),
              ("Mut", 120), ("Expected (row list)", 180), ("Verdict (results)", 180), ("Distinct states", 170),
@@ -941,7 +940,9 @@ def build():
         f"witnesses, {mp['obligations']} obligations (equal to the results files, checked at build time).",
         "A row that holds explored every reachable state: each records the same count. A counterexample stops the "
         "search, and these rows record no count.",
-        "The README's paragraph states the three sizes in words; the build compares them."], "teal", size=13.5)
+        "The README's paragraph states the three sizes in words; the build compares them.",
+        f"The row list has one section heading, and exactly the witnesses are under it: {q(ROW_SECTION)}."],
+        "teal", size=13.5)
     need(len({r["states"] for r in hold_rows}) == 1 and all(r["states"] is None for r in viol_rows + wit_rows), tf,
          "the holding rows do not record one count, or a violated row records one")
     h2 = c.card(cx + cw + 24, y, cw, f"The constants (`{ROWS}`, header; results file)",
@@ -971,16 +972,17 @@ def build():
         wrows.append([f"`{w_}`", f"`{rn}`", "\n".join(code(join([defs[w_][0]]))), f"`{act}`",
                       f"`G({e_}, {'TRUE' if x else 'FALSE'})`" + (", some office `o`" if "(o)" in e_ else ""),
                       names(named_by[act]), verdict(r), n(r["states"]), "checked: violated, as required"])
+    WT = 2760
     wcols = [("Witness", 270, {"bold": True}), ("Row", 190), ("Its definition, as written", 800),
              ("The act of `Government.tla` it denies", 250), ("Read through", 380),
              ("The holding row that names the act (the diagram's own cross-reference)", 300), ("Verdict", 170),
              ("Distinct states", 170)]
-    wcols.append(("Status", 2900 - sum(x[1] for x in wcols)))
+    wcols.append(("Status", WT - sum(x[1] for x in wcols)))
     th_ = c.table(X0, y, wcols, wrows, size=13, anchor="witnesses", accent="green")
-    cx = X0 + 2900 + 30
+    cx = X0 + WT + 30
     cw = X1 - cx
     th_ += 20
-    th_ += c.card(X0, y + th_, 2900, "The module on its witnesses", [
+    th_ += c.card(X0, y + th_, WT, "The module on its witnesses", [
         q(h_wit) + " (module header)",
         q(join([ln.strip()[2:-2] for ln in spec.splitlines() if ln.startswith("(* Witnesses:") or
                 ln.startswith("(* implications;")])) + " (the comment above them)",
@@ -1033,7 +1035,7 @@ def build():
     yy += c.table(X0, yy, lcols, lrows, size=13, accent="blue")
     cx = X0 + 2360 + 30
     cw = X1 - cx
-    hh = c.card(cx, y, cw, "No theorem uses `Spec` beyond its form (proof module header, whole)", [
+    hh = c.card(cx, y, cw, "No theorem uses `Spec` beyond its form (proof module header, the paragraph whole)", [
         q(join(PH[2])),
         "Checked at build time: every theorem is `Spec => P` under `OfficesAre` alone; its proof is its step "
         "lemma and `PTL`; and no lemma names `Spec`.",
@@ -1041,7 +1043,7 @@ def build():
         size=13.5) + 20
     need(f5_close.count(F5_WITNESSES) == 1 and "no step lemma names `Spec`" in f5_close, FINDINGS,
          "§ 5: the closing paragraph moved")
-    hh += c.card(cx, y + hh, cw, "What each proof rests on (proof module header, whole)", [
+    hh += c.card(cx, y + hh, cw, "The proof module header: its opening, THEOREMS and WHAT EACH PROOF RESTS ON, each whole", [
         q(join(PH[0])), q(join(PH[1])), q(join(PH[3]))], "blue", size=13.5) + 20
     hh += c.card(cx, y + hh, cw, "The prover, and the parameterized instance", [
         "Proof module header: " + q(join(PH[4])),
@@ -1092,5 +1094,5 @@ def build():
                                        "Findings § 5, reason 4: " + q(md(reasons[3])),
                                        "None of it is a claim about law or practice: the table says which steps "
                                        "of one model are acts of another."], "grey", {"status": "abstracted"}),
-    ], size=13.5) + 10
+    ], size=13.5, widths=[1160, 560, 760, WW - 2480 - 72]) + 10
     return c

@@ -51,7 +51,7 @@ ROWS = "rows/SenateRulesToConstitution-rows.txt"
 SEN = "specs/SenateRules.tla"
 CON = "specs/Constitution.tla"
 FIND = "docs/SENATE-REFINEMENT-FINDINGS-2026.12.04.md"
-NBSP = " "
+NBSP = " "
 
 # What the records are expected to say. Each is compared with them at build time.
 WITH = [  # the WITH clause, line for line: (Constitution.tla's name, what it is given as)
@@ -674,7 +674,8 @@ def draw_mapping(c, X0, y, WW, M):
             "`NoOne` is this module's own constant.",
             f"Variables: `bill <- billBar` is the one that moves. The other {len(M['held'])} are each given the value "
             "`Constitution.tla`'s `Init` gives it, with the constants substituted (compared, textually, for each).",
-            f"{nlit} of the {len(M['got'])} right-hand sides are literals. The others read "
+            f"{nlit} of the {len(M['got'])} right-hand sides read no name on the left: each is a literal, or a "
+            "function over `{}`. The others read "
             + ", ".join(f"`{x}`" for x in READS) + ", and through them " + ", ".join(f"`{x}`" for x in READ_STATE)
             + " of `SenateRules.tla`.",
             "[[red|No line reads]] " + ", ".join(f"`{x}`" for x in UNREAD) + ". `support` is the count of every "
@@ -963,6 +964,7 @@ def build():
                f"appendix not drawn); {SEN} (header: the promise; CONSTANTS, VARIABLES, Muts, PassCarries, Pass, Next); {CON} "
                "(CONSTANTS, VARIABLES, the named ASSUMEs, Init, Next, PassChamber); specs/ and rows/ digests "
                "compared at build time", state=STATE_COMPOSITION, pin=C.PIN_COMPOSITION)
+    c.group_rules = False   # column rules stop at group rows, whose labels run across
     X0, X1 = c.x0, c.x1
     WW = X1 - X0
     y = c.y
@@ -999,11 +1001,12 @@ def build():
              "`SenateRules.tla`'s")
     y += draw_mapping(c, X0, y, WW, M) + 14
     y += c.legend(X0, y, [
-        ("box", "teal", "read by the substitution: state of `SenateRules.tla`, or defined over it"),
+        ("box", "teal", "read by the substitution: a name of `SenateRules.tla`, this module's `NoOne`, or a "
+         "definition over them"),
         ("box", "grey", "dashed: a name of `SenateRules.tla` that no line of the substitution reads", "5 4"),
         ("box", "red", "`support`: the count of the vote; no line reads it"),
-        ("arrow", "teal", "a line whose right-hand side reads the Senate's state"),
-        ("arrow", "grey", "a line whose right-hand side is a literal"),
+        ("arrow", "teal", "a line whose right-hand side reads one of them"),
+        ("arrow", "grey", "a line whose right-hand side reads none: a literal, or a function over `{}`"),
         ("box", "blue", "`Constitution.tla`'s name, instantiated as specified (`Mut <- \"none\"`)")]) + 22
     y += row_cards(c, X0, y, WW, 24, [
         ("The module header, opening and THE MAPPING", [q(h_intro), q(h_map)], "teal", {}),
@@ -1039,14 +1042,15 @@ def build():
     srows = [[md(r[0]), md(r[1]), q(ha), q(hb), md(fr[0]), md(fr[1]), md(fr[2])]
              for r, (ha, hb), fr in zip(step_tab, h_steps, f_steps)]
     scols = [("Step in `SenateRules.tla` (README)", 420), ("Step in `Constitution.tla` (README)", 440),
-             ("Module header: the step", 300), ("Module header: what it is there", 640),
+             ("Module header: the step", 300), ("Module header: what it is there", 840),
              ("Findings doc § 2: Step here", 330), ("Findings doc § 2: Step there", 400)]
     scols.append(("Findings doc § 2: Lemma", WW - sum(x[1] for x in scols)))
     y += c.table(X0, y, scols, srows, size=13.5, accent="teal") + 14
     y += c.para(X0, y, WW, f"**One step, some count.** The README and the module header give the step for `Pass(m)` "
                 f"as `{STEP_PASS}` for some `n`, and both say the refinement fixes none. The findings doc gives "
-                f"`{STEP_PASS_PROOF}`: that is the count the lemma it names, `PassRefines`, proves the step with, `N`, "
-                "the whole Senate, and it names no `Mut`, so it holds under every mutation (read at build time). "
+                f"`{STEP_PASS_PROOF}`: `N`, the whole Senate, is the count with which the lemma it names, "
+                "`PassRefines`, proves the step. That lemma names no `Mut`, so it holds under every mutation (read "
+                "at build time). "
                 "That the count is the bill's own `support[m]` is the property `PassIsPassChamber`, proved under "
                 f"`{GUARD_HYP}` and a COUNTEREXAMPLE under {nomaj} (row `p-nomaj`); the header alone adds that it "
                 f"needs the majority guard. The findings doc ends: {q(md(F['corrected']))}", 13.5, "muted") + 22
@@ -1097,9 +1101,9 @@ def build():
               f"`{t_['name']}`: " + ("under " + ", ".join(f"`{a}`" for a in t_["assume"]) if t_["assume"] else
                                      "no hypothesis: every mutation")]
         prow.append({"cells": cl, "accent": "red"} if r[2] == "fails" else cl)
-    pcols = [("Property (README)", 250), ("Says (README)", 520), (f"Under {GUARD_MUT} (README)", 190),
-             (f"The row under {GUARD_MUT} (read from the results file)", 380), ("README and row", 130),
-             ("Its definition, as written", 880)]
+    pcols = [("Property (README)", 250), ("Says (README)", 520), (f"Under {GUARD_MUT} (README)", 260),
+             (f"The row under {GUARD_MUT} (read from the results file)", 450), ("README and row", 160),
+             ("Its definition, as written", 780)]
     pcols.append(("Proved as (read from the proof results file)", WW - sum(x[1] for x in pcols)))
     y += c.table(X0, y, pcols, prow, size=13.5, accent="teal") + 26
     c.text(X0, y + 16, f"Each property under each mutation of `SenateRules.tla`: verdict and distinct states, read "
@@ -1127,7 +1131,7 @@ def build():
                 "`Spec`. The results file records no state count for the temporal properties TLC refutes ("
                 + ", ".join(f"`{r['name']}`" for r in rows if r["states"] is None) + "). "
                 f"The mutations are `SenateRules.tla`'s, drawn on {b6('mutations', 'B6')}; the property "
-                f"rows that do not hold are exactly `PassIsPassChamber` under {nomaj} (compared with `FAILS`).",
+                f"rows that do not hold are exactly `PassIsPassChamber` under {nomaj} (compared at build time).",
                 13.5, "muted") + 46
 
     # ---- band 4: the rows and the witnesses
@@ -1160,7 +1164,7 @@ def build():
         need(r["prop"] in defs and "\n" not in defs[r["prop"]][0], SPEC, f"{r['prop']} is not a one-line definition")
         wrows.append([f"`{r['prop']}`", f"`{join([defs[r['prop']][0]])}`", q(h_wit[r["prop"]]),
                       f"`{r['name']}`: {verdict(r)} · {n(r['states'])}"])
-    wcols = [("Witness", 210), ("Its definition, as written", 500), ("Module header: what is reached", 300)]
+    wcols = [("Witness", 180), ("Its definition, as written", 630), ("Module header: what is reached", 300)]
     wcols.append(("Row, verdict, distinct states (read)", wr - sum(x[1] for x in wcols)))
     yr += c.table(xr, yr, wcols, wrows, size=13, anchor="witnesses", accent="green") + 16
     yr += c.card(xr, yr, wr, "What a witness is here", [
@@ -1219,7 +1223,8 @@ def build():
             f"**{n(P['obligations'])} obligations, all proved**, {P['date']}. Prover: "
             f"{P['prover'].split(' sha256')[0]}; backends: {P['backends']}.",
             "Modules by sha256: " + ", ".join(f"`{k}`" for k in P["modules"]) + ", each equal to the tree now "
-            f"(checked at build time). Names `{P['tlc_file'][8:]}` by its sha256, also equal now.",
+            f"(checked at build time). The proof results file names `{P['tlc_file'][8:]}` by its sha256, also equal "
+            "now.",
             f"Lemmas ({len(P['lemmas'])}, read): " + ", ".join(f"`{x}`" for x in P["lemmas"]),
             q(P["words"]) + " (results file, Words)"], "blue", {"status": "proved"}),
     ], size=13) + 50
@@ -1250,10 +1255,10 @@ def build():
     r_ref, r_pass = cell[("Refines", GUARD_MUT)], cell[("PassIsPassChamber", GUARD_MUT)]
     c.arrow([(xa + cwl + 6, ys + hs * 0.27), (xb - 6, ys + hs * 0.27)], "blue",
             label="`Refines`: some count carries. `PassRefines` names `N`, the whole Senate, as the ayes: "
-            "`C!PassChamber(m, \"Senate\", N)`. [[blue|Proved]] with no hypothesis on `Mut`; TLC: "
+            "`C!PassChamber(m, \"Senate\", N)`.\n[[blue|Proved]] with no hypothesis on `Mut`; TLC: "
             f"`{r_ref['name']}` {r_ref['verdict']}, {n(r_ref['states'])} states", lw=gap - 200, lsize=13.5)
     c.arrow([(xa + cwl + 6, ys + hs * 0.73), (xb - 6, ys + hs * 0.73)], "red", dash="7 5",
-            label="`PassIsPassChamber`: the count is the bill's own, `C!PassChamber(m, \"Senate\", support[m])`. "
+            label="`PassIsPassChamber`: the count is the bill's own, `C!PassChamber(m, \"Senate\", support[m])`.\n"
             f"Under `{GUARD_MUT}`, TLC: `{r_pass['name']}` [[red|{r_pass['verdict']}]]. Proved only under "
             f"`{GUARD_HYP}`", lw=gap - 200, lsize=13.5)
     y = fbot + 14
@@ -1271,8 +1276,8 @@ def build():
     for r in f3[3][2]:
         row = next(x for x in rows if x["name"] == r[0].strip("`"))
         f3rows.append([r[0], r[1], r[2], r[3], f"{row['verdict']} · {n(row['states'])}"])
-    f3cols = [("Row", 130), ("Mutation", 200), ("Property", 210), ("Verdict", 230)]
-    f3cols.append(("Results file (read)", 250))
+    f3cols = [("Row", 130), ("Mutation", 200), ("Property", 210), ("Verdict", 200)]
+    f3cols.append(("Results file (read)", 300))
     tw3 = sum(x[1] for x in f3cols)
     c.text(X0, y + 16, f"`{FIND}` § 3, {q(FINDINGS_SECTIONS[2][3:])}, and § 4, {q(FINDINGS_SECTIONS[3][3:])}: every "
            "block", 16, "pink", bold=True)
@@ -1302,10 +1307,10 @@ def build():
         lem = L["C" + nm][0].split("\n")
         arows.append([f"`{a}`", f"`{join([body])}`", f"`{substitute(join([body]), M['cgiven'])}`", f"`C{nm}`",
                       "\n".join(code("\n".join(lem[1:])))])
-    acols = [("`Constitution.tla`'s ASSUME", 260), ("As written there", 720),
-             ("With the constants replaced by what they are given as (computed here, textually)", 660),
-             ("Lemma here: `C!<name>`", 250)]
-    acols.append(("Its proof, as written", 620))
+    acols = [("`Constitution.tla`'s ASSUME", 260), ("As written there", 560),
+             ("With the constants replaced by what they are given as (computed here, textually)", 600),
+             ("Lemma here, `C<name> == C!<name>`", 290)]
+    acols.append(("Its proof, as written", 520))
     ta = sum(x[1] for x in acols)
     th = c.table(X0, y, acols, arows, size=13, accent="blue")
     xr = X0 + ta + 24
@@ -1337,7 +1342,7 @@ def build():
     ns_items = [x.strip() for x in ns[len("Not shown: "):].rsplit(" See ", 1)[0].rstrip(".").split("; ")]
     f5, f7 = F["5"][0][1], F["7"][0][1]
     y += row_cards(c, X0, y, WW, 24, [
-        (f"README § `{MOD}.tla`, Not shown (its last paragraph, whole, by its semicolons)",
+        (f"README § `{MOD}.tla`, Not shown (whole, by its semicolons)",
          [q(x) for x in ns_items] + [f"It ends: \"See `{FIND}`.\""], "grey", {"status": "abstracted"}),
         ("The module header, NOT SHOWN (each entry whole)", [q(x) for x in h_not], "grey",
          {"status": "abstracted"}),

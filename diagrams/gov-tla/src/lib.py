@@ -360,6 +360,10 @@ class Canvas:
         self.module = POSTER_MODULE.get(ident)
         self.own = POSTER_MODULES.get(ident, (self.module,) if self.module else ())   # the modules it is a diagram of
         self.reads = POSTER_READS.get(ident)
+        # A table's column rules run through its group rows, and cut a group label longer than the first column.
+        # A diagram that sets this False has them stop at each group row. A1 and B1 to B8 were drawn with them
+        # running through, and regenerate byte for byte only so.
+        self.group_rules = True
         self.pin = pin      # the commit its links out open; None: corpus.PIN_COMMIT, the family's state of record
         self.anchors = []  # ids of anchored groups, in the order drawn: the manifest lists them
         self.links = self.links_out = self.links_ext = 0   # made by link(): on this poster, to another, out
@@ -592,6 +596,7 @@ class Canvas:
         tw = sum(c[1] for c in cols)
         cy = y
         parts = []
+        groups = []   # (top, bottom) of each group row
 
         def cell_lines(s, cw, opt):
             s = s if s is not None else ""
@@ -622,6 +627,7 @@ class Canvas:
                                  f'{fs(gacc + "-t", "line")} stroke-width="1"/>')
                     for i, ln in enumerate(gl):
                         parts.append(render_line(x + pad, cy + pad + size - 2 + i * lead, ln, size, gacc, bold=True))
+                groups.append((cy, cy + gh))
                 cy += gh
                 continue
             racc, rdash = None, False
@@ -658,7 +664,15 @@ class Canvas:
             cx = x
             for c in cols[:-1]:
                 cx += c[1]
-                parts.append(f'<line x1="{cx}" y1="{y}" x2="{cx}" y2="{cy:.1f}" {sonly("line")} stroke-width="1"/>')
+                if self.group_rules:
+                    spans = [(y, cy)]
+                else:
+                    edges = [y] + [v for g in groups for v in g] + [cy]
+                    spans = [(a, b) for a, b in zip(edges[::2], edges[1::2]) if b - a > 0.05]
+                for a, b in spans:
+                    a = f"{a:.1f}" if a != y else f"{y}"
+                    parts.append(f'<line x1="{cx}" y1="{a}" x2="{cx}" y2="{b:.1f}" {sonly("line")} '
+                                 f'stroke-width="1"/>')
             parts.append(f'<rect x="{x}" y="{y}" width="{tw}" height="{cy - y:.1f}" {sonly(accent)} '
                          f'stroke-width="1.4"/>')
             mark = self.open_anchor(anchor, explicit=True) if anchor else None

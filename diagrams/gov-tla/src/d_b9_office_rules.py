@@ -176,6 +176,19 @@ def code(text):
     return [f"`{ln.replace(' ', NBSP)}`" for ln in text.split("\n")]
 
 
+def times(k):
+    return "" if k == 1 else (" twice" if k == 2 else f" {k} times")
+
+
+def spread(avail, weights, floor):
+    """Card widths in proportion to the text each card holds, none narrower than `floor`."""
+    ws = [avail * w / sum(weights) for w in weights]
+    low = [w < floor for w in ws]
+    rest = avail - floor * sum(low)
+    tot = sum(w for w, lo in zip(weights, low) if not lo)
+    return [floor if lo else rest * w / tot for w, lo in zip(weights, low)]
+
+
 def codes(names):
     return ", ".join(f"`{x}`" for x in names)
 
@@ -586,7 +599,8 @@ def build():
                "disqualification, \"and nothing else\" (README § `OfficeRules.tla`); \"every action is the weakest "
                f"step the text requires\". **TLC checks {T['total']} rows, every one as expected: {len(muts)} "
                f"mutations, each removing one guard, and {len(wit_rows)} witnesses. TLAPS proves {thm_n} theorems "
-               f"in {obl} obligations**, each `Spec => []P` under exactly the mutations that break `P`. Every "
+               f"in {obl} obligations**, each `Spec => []P` with exactly the mutations that break `P` excluded by "
+               "hypothesis. Every "
                "theorem is safety. This is an exercise, not law (README, opening).",
                W, "README.md (opening; § How the specs are written and checked: the words, the sentence on the "
                "kernel, the flip-test sentence, What is not proved; § OfficeRules.tla: every block, both tables); "
@@ -596,6 +610,7 @@ def build():
                f"sections, rows); {tf}; {pf}; {FIND} (§1: the table; §2, whole; §7, whole); the results files the "
                "findings' table counts, for its other rows; specs/ and rows/ digests compared at build time",
                state=STATE_COMPOSITION, pin=C.PIN_COMPOSITION)
+    c.group_rules = False   # column rules stop at group rows, whose labels run across
     X0, X1 = c.x0, c.x1
     WW = X1 - X0
     y = c.y
@@ -631,7 +646,8 @@ def build():
                        "`pending \\subseteq Seats` (`TypeOK`); `pending = {}` at `Init`.",
                        "A relation: a set of `<<person, office>>` pairs (findings §2).",
                        "`Nominate` adds a pair; `Consent` takes the pair it acts on; `Move`, `Consent` and "
-                       "`Convict` may each drop others (`pending'" + NBSP + "\\in" + NBSP + "SUBSET" + NBSP + "…`)."], "teal"),
+                       "`Convict` may each drop others: `pending'" + NBSP + "\\in" + NBSP + "SUBSET" + NBSP +
+                       "…`."], "teal"),
         ("`holds`", [f"Declared: {q(decl['holds'])} (its comment).",
                      "`holds \\subseteq Seats` (`TypeOK`), where `" + one_line(defs, "Seats", SPEC).split("\\*")[0]
                      .strip() + "`.",
@@ -700,7 +716,7 @@ def build():
          all("ConvictionRemoves" not in res_breaks[m_] for m_ in muts if m_ != "M_NO_REMOVAL"), tf,
          "ConvictionRemoves is not broken by M_NO_REMOVAL alone, on the row nr-removes")
     c.arrow([(xs[2] + cw / 2, ys + hs + 6), (xs[2] + cw / 2, f_bottom - 22)], "teal", dash="7 5",
-            label=lab("Acquit", "`p` leaves `impeached`; nothing else changes"), lw=330, lsize=13.5, lpos=0.72)
+            label=lab("Acquit", "`p` leaves `impeached`; nothing else changes"), lw=420, lsize=13.5, lpos=0.72)
     y = f_bottom + 14
     y += c.legend(X0, y, [("arrow", "teal", "solid: a step that adds (a nomination, an office, an impeachment, a "
                            "disqualification)"),
@@ -860,7 +876,8 @@ def build():
     def rows_of(secs):
         out = []
         for title, fs_ in secs:
-            out.append({"group": f"# --- {title}", "accent": "green" if title.startswith("witnesses") else
+            short = title.split(":")[0] + ": …" if ":" in title else title     # whole, it runs under the rules
+            out.append({"group": f"# --- {short}", "accent": "green" if title.startswith("witnesses") else
                         ("teal" if title == "none" else "violet")})
             for f in fs_:
                 r = by_name[f[0]]
@@ -872,10 +889,13 @@ def build():
     h1 = c.table(X0, y, rcols, rows_of(sections[:4]), size=13, accent="teal")
     h2 = c.table(X0 + LW + 40, y, rcols, rows_of(sections[4:]), size=13, accent="teal")
     c.close_anchor(mark, X0, y, WW, max(h1, h2), "amber")
-    y += max(h1, h2) + 50
+    y += max(h1, h2) + 22
+    y += c.para(X0, y, WW, "The groups are the row list's sections, each named by the start of its heading. The "
+                "headings of the first " + str(len(sections) - 1) + " are drawn whole in the last column of the "
+                f"matrix above; the last is \"# --- {sections[-1][0]}\".", 13.5, "muted") + 40
 
     # ---- band 5b: the witnesses
-    y = band(c, X0, y, "Witnesses: each `Never…` must be violated unmutated, so what it describes is reachable in "
+    y = band(c, X0, y, "Witnesses: each `Never…` must be violated unmutated, so what it rules out is reachable in "
              "the model", status="checked", extra="existential, never proved")
     xr, yr, RW = X0, y, WW
     wrows = []
@@ -1017,11 +1037,13 @@ def build():
             f"The other {len(other_lemmas)} lemmas (read): " + codes(other_lemmas) + ".",
             q(PH[0]["whole"]) + " (proof module header)"], "blue", {"status": "proved"}),
     ]
-    ch = max(fh, max(c.card(0, 0, cwid, t, b, draw=False, size=13.5, status=k.get("status")) for t, b, _, k in specs))
+    cws = spread(3 * cwid, [sum(len(x) for x in b) + (120 if k.get("status") else 0) for _, b, _, k in specs], 500)
+    ch = max(fh, max(c.card(0, 0, cw_, t, b, draw=False, size=13.5, status=k.get("status"))
+                     for cw_, (t, b, _, k) in zip(cws, specs)))
     c.table(X0, y, fcols, ftab_rows, size=13, accent="pink")
-    for t, b, acc, k in specs:
-        c.card(cx, y, cwid, t, b, accent=acc, h=ch, size=13.5, **k)
-        cx += cwid + 24
+    for cw_, (t, b, acc, k) in zip(cws, specs):
+        c.card(cx, y, cw_, t, b, accent=acc, h=ch, size=13.5, **k)
+        cx += cw_ + 24
     y += ch + 50
 
     # ---- band 7: the mappings, the findings, what is abstracted
@@ -1047,17 +1069,18 @@ def build():
     cx = X0 + MT + 24
     cwid = (X1 - cx - 24) / 2
     c4, c5 = linked(poster_link("C4"), "diagram C4"), linked(poster_link("C5"), "diagram C5")
+    c5_cap = linked(poster_link("C5"), "Diagram C5")
     specs = [
         ("Where the mappings are drawn", [
             f"Into this module, three refinements: `ConstitutionToOfficeRules.tla`, `ExecutiveToOfficeRules.tla` "
             f"and `JudiciaryToOfficeRules.tla`, drawn on {c4}.",
             f"Out of it, a table: `OfficeRulesToGovernment.tla`, drawn on {c5}.",
             "The mutation names in the table at the left are set plain: they are the mapped modules' mutations, "
-            f"not this module's, though {len(shared)} of them bear a name one of the kernel's does "
-            f"({', '.join(dict.fromkeys(shared))}; computed)."], "grey", {}),
+            f"not this module's, though {len(shared)} of the entries are names the kernel uses too "
+            f"({', '.join(x + times(shared.count(x)) for x in dict.fromkeys(shared))}; computed)."], "grey", {}),
         ("The way out (README § `OfficeRules.tla`, the paragraph's first two sentences)", [
             q(WAY_OUT), "The paragraph goes on to the rows that hold, the rows violated on purpose and the ten "
-            f"witnesses, and ends: {q(WAY_OUT_ENDS)} {c5} draws them."], "blue", {}),
+            f"witnesses, and ends: {q(WAY_OUT_ENDS)} {c5_cap} draws them."], "blue", {}),
     ]
     ch = max(mh, max(c.card(0, 0, cwid, t, b, draw=False, size=13.5) for t, b, _, k in specs))
     c.table(X0, y, m2cols, mrows2, size=13.5, accent="blue")
@@ -1066,7 +1089,8 @@ def build():
         cx += cwid + 24
     y += ch + 26
     y += row_cards(c, X0, y, WW, 24, [(f"README § `OfficeRules.tla`, What it shows, {i + 1} of {len(r_bullets)}",
-                                       [q(md(b))], "pink", {}) for i, b in enumerate(r_bullets)], size=13.5) + 26
+                                       [q(md(b))], "pink", {}) for i, b in enumerate(r_bullets)], size=13.5,
+                   widths=spread(WW - 24 * (len(r_bullets) - 1), [len(b) for b in r_bullets], 500)) + 26
     need(r_abs.startswith("Abstracted in the kernel: ") and H[5]["whole"].startswith("ABSTRACTED. "), "README.md",
          "the paragraphs on what is abstracted do not open as drawn")
     y += row_cards(c, X0, y, WW, 24, [

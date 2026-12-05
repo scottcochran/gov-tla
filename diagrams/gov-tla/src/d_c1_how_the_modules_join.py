@@ -135,6 +135,11 @@ def flat(s):
     return " ".join(s.split())
 
 
+def count(k, word):
+    """'1 witness', '3 witnesses': a count with its noun in the right number."""
+    return f"{n(k)} {word}" if k == 1 else f"{n(k)} {word}s"
+
+
 def quote(key, table):
     """A sentence a findings document must hold, as recorded; raises when it no longer does."""
     doc, s = table[key]
@@ -343,6 +348,7 @@ def build():
                + "; ".join(", ".join(x for x in (d["tf"], d["pf"]) if x) for d in D.values())
                + "; specs/*.tla and rows/*.txt digests compared at build time",
                state=STATE_COMPOSITION, pin=PIN)
+    c.group_rules = False   # column rules stop at group rows, whose labels run across
     X0, X1 = c.x0, c.x1
     WW = X1 - X0
     y = c.y
@@ -391,7 +397,7 @@ def build():
         body = [f"EXTENDS `{a}.tla`, INSTANCE of `{b}.tla`; edits neither."]
         if KIND[m] == "refinement":
             th = [x for x in R["thm_rows"] if x["module"] == m and x["prop"] == "Refines"][0]
-            body.append(f"**Proved:** `{th['th']['prove']}` (`{th['th']['name']}`), "
+            body.append(f"**Proved:** `{th['th']['prove']}`, theorem `{th['th']['name']}`, "
                         + (f"assuming `Mut` is none of {len(th['away'])} mutations." if th["away"]
                            else "with no hypothesis."))
         elif KIND[m] == "table":
@@ -399,10 +405,10 @@ def build():
                         f"{len(d['p']['theorems'])} step properties, each a named act on a named edge.")
         else:
             body.append("[[red|A spike, not a mapping; no proof module]] (README; `PROOF-GAPS.txt`). It shows "
-                        f"where `{a}.tla`'s `Appoint` is not a step of `{b}.tla`'s.")
+                        f"where `{a}.tla`'s `Appoint` is not an `Appoint` of `{b}.tla`.")
         body.append(f"[[teal|{n(d['read']['rows'])} rows]], all as expected"
                     + (f" · [[blue|{n(d['read']['obligations'])} obligations]], all proved." if d["p"] else "."))
-        title = {"refinement": "refinement", "table": "a table of acts", "spike": "a spike"}[KIND[m]]
+        title = {"refinement": "refinement", "table": "a table", "spike": "a spike"}[KIND[m]]
         acc = "red" if KIND[m] == "spike" else "blue"
         return (f"`{m}.tla` · {title}", body, acc, {"dash": "6 4"} if KIND[m] == "spike" else {})
 
@@ -477,9 +483,9 @@ def build():
             s += f"[[violet|{rd['mutations']}]] mutations · "
         elif rd["mutations"]:
             s += f"[[violet|{rd['mutations']}]] of `{JOINS[m][0]}.tla`'s mutations run · "
-        s += f"[[green|{rd['witnesses']}]] witnesses"
+        s += f"[[green|{rd['witnesses']}]] witness" + ("" if rd["witnesses"] == 1 else "es")
         s += f" · [[blue|{n(rd['obligations'])}]] obligations" if D[m]["p"] else " · [[red|no proof]]"
-        return s + ": all the README states are equal"
+        return s + ": equal to every count the README states"
 
     def table_row(m, cells):
         d = D[m]
@@ -498,25 +504,33 @@ def build():
                 linked(C.file_url(d["pf"], PIN), n(said["obligations"])) if "obligations" in said
                 else "[[red|no proof]]"]
 
-    rows = [{"group": f"The kernel: the README's sentence below its summary table (\"It has {R['kernel']['rows']} "
-                      f"TLC rows, {R['kernel']['mutations']} mutations, {R['kernel']['witnesses']} witnesses and "
-                      f"{R['kernel']['obligations']} proof obligations, all as expected and all proved.\")",
-             "accent": "blue"},
+    kernel_sentence = (f"It has {R['kernel']['rows']} TLC rows, {R['kernel']['mutations']} mutations, "
+                       f"{R['kernel']['witnesses']} witnesses and {R['kernel']['obligations']} proof obligations, "
+                       f"all as expected and all proved.")
+    if kernel_sentence not in flat(C.read("README.md")):
+        raise C.CorpusError(f"README.md: no longer says {kernel_sentence[:60]!r}")
+    spike_wit = sum(D[m]["read"]["witnesses"] for m in C.SPIKES)
+    # A group label longer than the first column is cut through by the column rules: the sentences are quoted below.
+    rows = [{"group": "The kernel: the README's sentence", "accent": "blue"},
             table_row(C.KERNEL, ["—", "—"] + counts(C.KERNEL, R["kernel"])),
             {"group": "The mappings: the README's mapping table", "accent": "blue"}]
     for m in C.MAPPINGS:
         r = R["mappings"][m]
         rows.append(table_row(m, [r["reads"], r["as_"]] + counts(m, r)))
-    rows.append({"group": f"The spike: the README's sentence below its mapping table (\"{SPIKE_SENTENCE}\")",
-                 "accent": "red"})
+    rows.append({"group": "The spike: the README's sentence", "accent": "red"})
     for m in C.SPIKES:
         rows.append({"cells": table_row(m, ["—", "—"] + counts(m, D[m]["said"])), "accent": "red"})
     rows.append({"cells": ["Total", "", "", f"**{n(tot_rows)}**",
                            f"**{sum(d['read']['witnesses'] for d in D.values())}**", f"**{n(tot_obl)}**",
-                           "Totals are the diagram's sums; the README states none.", "", "", "", ""],
+                           "Totals are the diagram's sums of the counts read; the README states none."
+                           + (f" The {sum(d['read']['witnesses'] for d in D.values())} witnesses include the "
+                              f"spike's {spike_wit}, which the README does not count." if spike_wit else ""),
+                           "", "", "", ""],
                  "accent": "grey"})
     y += c.table(X0, y, cols, rows, size=13.5) + 24
-    y += c.para(X0, y, WW, "A witness is counted as an unmutated row on a `Never…` property, and a mutation as each "
+    y += c.para(X0, y, WW, "The README's sentence on the kernel, below its summary table: \"" + kernel_sentence
+                + "\" Its sentence on the spike, below its mapping table: \"" + SPIKE_SENTENCE + "\" "
+                "A witness is counted as an unmutated row on a `Never…` property, and a mutation as each "
                 "`Mut` value other than `\"none\"` that a results file runs (A1's two readings). The README counts "
                 "no witnesses for the spike and no mutations for a mapping: \"" + MAPPING_SENTENCE + "\" Since "
                 "`scripts/tlc_rows.py` and `scripts/proof_results.py` follow `INSTANCE` as well as `EXTENDS`, each "
@@ -559,9 +573,9 @@ def build():
     y = band(c, X0, y, "What is proved, under which hypotheses, and what TLC's rows say of the same property",
              status="proved")
     cols = [("Module", 300, {"mono": True}), ("Theorem (proof results file)", 330, {"mono": True, "bold": True}),
-            ("Proves", 320, {"mono": True}), ("Assumes", 760),
+            ("Proves", 320, {"mono": True}), ("Assumes", 920),
             ("TLC breaks the property under (COUNTEREXAMPLE rows; the build requires these to be the mutations "
-             "assumed away)", 640),
+             "assumed away)", 680),
             ("TLC rows on it that hold under a mutation (the diagram's reading of the row list)", 0)]
     cols[-1] = (cols[-1][0], WW - sum(x[1] for x in cols[:-1]))
     rows = []
@@ -571,9 +585,9 @@ def build():
         if m != last:
             what = {"refinement": "a refinement", "table": "a table of acts, not a refinement"}.get(
                 KIND.get(m), "the kernel")
-            rows.append({"group": f"{m}.tla: {what} · {len(D[m]['p']['theorems'])} theorems, "
-                                  f"{len(D[m]['p']['lemmas'])} lemmas, {n(D[m]['read']['obligations'])} "
-                                  f"obligations · flip tests: "
+            rows.append({"group": f"{m}.tla: {what} · {count(len(D[m]['p']['theorems']), 'theorem')}, "
+                                  f"{count(len(D[m]['p']['lemmas']), 'lemma')}, "
+                                  f"{count(D[m]['read']['obligations'], 'obligation')} · flip tests: "
                                   + (ftab[m][2].replace("`", "") if m in ftab else "1, as required") + " (findings)",
                          "accent": "blue"})
             last = m

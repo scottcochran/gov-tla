@@ -659,6 +659,7 @@ def build():
                + ", ".join(C.RESULTS[d["det"]][0] for d in M) + " (each detailed module's mutations, compared); "
                + FINDINGS + " (§§ 1, 3, 4, 6, 7); specs/ and rows/ digests compared at build time",
                state=STATE_COMPOSITION, pin=C.PIN_COMPOSITION)
+    c.group_rules = False   # column rules stop at group rows, whose labels run across
     X0, X1 = c.x0, c.x1
     WW = X1 - X0
     y = c.y
@@ -821,7 +822,7 @@ def build():
         if name in ("Offices", "holds", "pending"):
             same = len({d["defs"][rhs][0] for d in M}) == 1
             return (f"The same line in all three. `{rhs}` is " +
-                    ("the same definition in all three." if same else "[[blue|three definitions]], one a module."))
+                    ("the same definition in all three." if same else "[[blue|three definitions]], one in each module."))
         if name == "Legislators":
             return "The same line, and the same definition of `Congress` in the three detailed modules (read)."
         if name == "Mut":
@@ -922,9 +923,7 @@ def build():
     for x, d, (th, hs_) in zip(XS, M, col_h):
         yy = y + th + 16
         specs = under(d)
-        for i, ((t, b, acc, k), h_) in enumerate(zip(specs, hs_)):
-            if i == len(specs) - 1:
-                h_ = y + bottom - yy
+        for (t, b, acc, k), h_ in zip(specs, hs_):      # each card its own height: the columns end ragged
             c.card(x, yy, CW3, t, b, acc, h=h_, size=13.5, **k)
             yy += h_ + 16
     y += bottom + 14
@@ -968,7 +967,7 @@ def build():
     row1[2][1].append(f"Read: no row of `{xd['tf'][8:]}` runs `M_PREFVRA`, which `Executive.tla`'s own results file "
                       "does run. Row list header: \"(M_PREFVRA is not run: without the acting limit the day count "
                       "is unbounded.)\" It is not a hypothesis either, so the theorem is proved under it.")
-    y += row_cards(c, X0, y, WW, 24, row1, size=13.5) + 24
+    y += row_cards(c, X0, y, WW, 24, row1, size=13.5, widths=[1010, 1560, WW - 2570 - 48]) + 24
     cd, ed = by["ConstitutionToOfficeRules"], by["ExecutiveToOfficeRules"]
     y += row_cards(c, X0, y, WW, 24, [
         ("Findings § 3, below its table", [md(F3[1][1]), md(F3[4][1]),
@@ -985,7 +984,7 @@ def build():
          ["In the first the Vice President who is the convicted is removed before succeeding; in the second "
           "`vicePresident` succeeds as it stands. No record sets the two side by side."], "grey",
          {"bullets": False}),
-    ], size=13.5, widths=[900, 1000, WW - 1900 - 48]) + 50
+    ], size=13.5, widths=[700, 1100, WW - 1800 - 48]) + 50
 
     # ---- band 3: witnesses, and KSafety
     y = band(c, X0, y, "The witness in each mapping, and `KSafety`: checked, and not theorems of these modules",
@@ -1072,7 +1071,8 @@ def build():
     y += dch + 24
     y += row_cards(c, X0, y, WW, 24, [
         (f"README § `OfficeRules.tla`, What it shows, {i + 1} of {len(r_shows)}", [md(b)], "pink",
-         {"bullets": False}) for i, b in enumerate(r_shows)], size=13.5) + 16
+         {"bullets": False}) for i, b in enumerate(r_shows)], size=13.5,
+        widths=[1000, 900, 820, WW - 2720 - 72]) + 16
     y += c.para(X0, y, WW, "README § `OfficeRules.tla` opens: " + q(md(r_open)) + " The four cells of § 4's table "
                 "on the kernel are the kernel's own (" + on("B9", "B9") + "); `NeverTwoOffices` is its witness, "
                 "not these modules'.", 13.5, "muted") + 50
@@ -1094,7 +1094,7 @@ def build():
         ("Why the rows could not see it (findings § 6, quoted)", [md(F6[3][1])], "pink", {"bullets": False}),
         ("Other things the proofs needed (findings § 6, quoted)", [md(F6[4][1])] + [md(x) for x in F6[5][1]],
          "pink", {}),
-    ], size=13.5, widths=[820, 820, 520, WW - 2160 - 72]) + 50
+    ], size=13.5, widths=[820, 820, 440, WW - 2080 - 72]) + 50
 
     # ---- band 7: what is not here
     y = band(c, X0, y, "What is not here (findings § 7, every entry)", accent="red")
@@ -1102,5 +1102,5 @@ def build():
     y += row_cards(c, X0, y, WW, 20, [
         (f"Findings § 7, {i + 1} of {len(nh)}", [md(b)],
          "red" if i < 2 else "grey", {"bullets": False, "status": "notwritten" if i < 2 else None})
-        for i, b in enumerate(nh)], size=13.5, widths=[620, 620, 500, 580, 360, WW - 2680 - 100]) + 10
+        for i, b in enumerate(nh)], size=13.5, widths=[760, 680, 500, 460, 270, WW - 2670 - 100]) + 10
     return c
