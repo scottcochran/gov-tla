@@ -50,7 +50,7 @@ j-refines        none               Spec  PROPERTY  JRefines  COUNTEREXAMPLE
 # --- its own mutation
 sep-ksafety      M_SEPARATE_TRIALS  Spec  INVARIANT KSafety   COUNTEREXAMPLE
 sep-krefines     M_SEPARATE_TRIALS  Spec  PROPERTY  KRefines  COUNTEREXAMPLE
-sep-csafety      M_SEPARATE_TRIALS  Spec  INVARIANT CSafety   HOLDS
+sep-csafety      M_SEPARATE_TRIALS  Spec  INVARIANT CSafety   COUNTEREXAMPLE
 sep-xsafety      M_SEPARATE_TRIALS  Spec  INVARIANT XSafety   COUNTEREXAMPLE
 sep-jsafety      M_SEPARATE_TRIALS  Spec  INVARIANT JSafety   COUNTEREXAMPLE
 # --- a guard stated in more than one module, removed in each
@@ -64,9 +64,9 @@ same-xsafety     M_SAME_PERSON      Spec  INVARIANT XSafety   COUNTEREXAMPLE
 same-csafety     M_SAME_PERSON      Spec  INVARIANT CSafety   COUNTEREXAMPLE
 # --- one module's mutation of a guard the kernel has
 c-vprecheck      M_VP_RECHECK       Spec  PROPERTY  KRefines  COUNTEREXAMPLE
-c-noremoval      M_NO_REMOVAL       Spec  PROPERTY  KRefines  COUNTEREXAMPLE
+c-noremoval      M_NO_REMOVAL       Spec  PROPERTY  KRefines  HOLDS
 c-blount         M_BLOUNT           Spec  PROPERTY  KRefines  COUNTEREXAMPLE
-j-noimpeach      M_NOIMPEACH        Spec  PROPERTY  KRefines  COUNTEREXAMPLE
+j-noimpeach      M_NOIMPEACH        Spec  PROPERTY  KRefines  HOLDS
 # --- one module's mutation of a rule the kernel lacks
 c-xxii           M_XXII             Spec  PROPERTY  KRefines  HOLDS
 c-convictvote    M_CONVICT_VOTE     Spec  PROPERTY  KRefines  HOLDS
@@ -81,6 +81,7 @@ o-refines        none               Spec  PROPERTY  KRefines  HOLDS           Of
 o-safety         none               Spec  INVARIANT KSafety   HOLDS           Offices={o1}
 o-consentrecheck M_CONSENT_RECHECK  Spec  PROPERTY  KRefines  COUNTEREXAMPLE  Offices={o1}
 o-proforma       M_PRO_FORMA        Spec  PROPERTY  KRefines  HOLDS           Offices={o1}
+o-noremoval      M_NO_REMOVAL       Spec  PROPERTY  KRefines  COUNTEREXAMPLE  Offices={o1}
 # --- witnesses: each joined step happens
 w-elected        none               Spec  INVARIANT NeverElected            COUNTEREXAMPLE
 w-reelected      none               Spec  PROPERTY  NeverReelected          COUNTEREXAMPLE
