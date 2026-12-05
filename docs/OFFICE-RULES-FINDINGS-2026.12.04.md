@@ -17,8 +17,9 @@ extended and not edited
   shows break each refinement.
 - **These refinements discriminate (§3).** Step 1a's refinement survived
   its mutation, because its target recorded no vote. Here every mutation
-  of a guard the kernel has breaks the refinement, and every flip test
-  fails in the refinement's lemma.
+  of a guard the kernel has breaks the refinement, but for two re-checks
+  of `Judiciary.tla`'s that guard a case the kernel allows (§3), and
+  every flip test fails in the refinement's lemma.
 - **The modules differ in four places the kernel had to allow for (§4).**
   None makes a module wrong; each is now written down.
 - **The way out to `Government.tla` is a table, not a refinement (§5).**
@@ -34,7 +35,7 @@ extended and not edited
 | `ConstitutionToOfficeRules.tla` | 14 | 339 | 6, all as required |
 | `ExecutiveToOfficeRules.tla` | 8 | 253 | 3, all as required |
 | `JudiciaryToOfficeRules.tla` | 9 | 329 | 3, all as required |
-| `OfficeRulesToGovernment.tla` | 23 | 134 | none: no theorem has a `Mut` hypothesis |
+| `OfficeRulesToGovernment.tla` | 24 | 134 | none: no theorem has a `Mut` hypothesis |
 
 ---
 
@@ -53,7 +54,7 @@ Every action is the weakest step the text requires:
 | `Move` | each newcomer may sit: not disqualified, not in Congress | who takes and leaves what; a nomination may lapse |
 | `Nominate(p, o)` | `p` may sit | who nominates |
 | `Consent(p, o)` | the nomination is pending; `p` is still not disqualified; no one but `p` is new | what else `p` takes; who leaves |
-| `Impeach(p)` | `p` holds an office | — |
+| `Impeach(p)` | `p` holds an office and is not already impeached | — |
 | `Convict(p, dq)` | `p` is impeached; `p` holds nothing after; newcomers may sit and are not `p` | who succeeds in the same step |
 | `Acquit(p)` | `p` is impeached | — |
 
@@ -167,9 +168,10 @@ What stands between this and a refinement:
    kernel's offices are a constant. That is why the table stops at the
    two offices the text creates.
 
-Each proved row is an implication between two states, with no use of
-`Spec`. The nine `Never...` witnesses show that each named act is in fact
-some step of the kernel's.
+Each proved row rests on an implication between two states. Its theorem
+is `Spec => P` in form only: no step lemma names `Spec`. The ten
+`Never...` witnesses show that each named act is in fact some step of the
+kernel's.
 
 ---
 
@@ -221,8 +223,9 @@ Other things the proofs needed, beyond step 1a's list:
 - **Sessions and recess appointments** in the kernel: a recess
   appointment is a `Move`.
 - **Liveness.** Every theorem is safety.
-- **Posters.** No poster draws these modules; the README lists them
-  outside the summary table the posters read.
+- **Posters.** None drew these modules when this was written; B9 and C1
+  to C5 do since (`diagrams/README.md`). The README still lists them
+  outside the summary table that A1 reads.
 
 ---
 
@@ -241,3 +244,11 @@ uv run python scripts/proof_sync.py
 
 Each row list runs in under a minute and each proof in one to three
 minutes in the image under emulation.
+
+---
+
+**Corrected 2026.12.05**, after the diagrams were drawn
+(`diagrams/FINDINGS-2026.12.04.md`): §1's sentence on which mutations
+break a refinement, and its row count for `OfficeRulesToGovernment.tla`,
+now 24 with a tenth witness, `NeverVicePresidentLeaves`; §2's requirement
+of `Impeach`; §5's closing paragraph; §7's entry on posters.

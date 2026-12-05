@@ -32,6 +32,7 @@ g-acquit-any     none  Spec  PROPERTY  AnyAcquittal             COUNTEREXAMPLE
 w-electpresident none  Spec  PROPERTY  NeverElectPresident      COUNTEREXAMPLE
 w-electvp        none  Spec  PROPERTY  NeverElectVicePresident  COUNTEREXAMPLE
 w-leaves         none  Spec  PROPERTY  NeverPresidentLeaves     COUNTEREXAMPLE
+w-vpleaves       none  Spec  PROPERTY  NeverVicePresidentLeaves COUNTEREXAMPLE
 w-succeed        none  Spec  PROPERTY  NeverSucceed             COUNTEREXAMPLE
 w-nominatevp     none  Spec  PROPERTY  NeverNominateVP          COUNTEREXAMPLE
 w-confirmvp      none  Spec  PROPERTY  NeverConfirmVP           COUNTEREXAMPLE

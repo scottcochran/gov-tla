@@ -4,7 +4,7 @@
 > cited by digest and frozen; a later refinement would show that every
 > Appoint here is an Appoint there.
 
-(`specs/NPVIC.tla`, header, lines 14–16.)
+(`specs/NPVIC.tla`, header, lines 15–17.)
 
 **2026.12.04** · findings · step 1b of the composition plan, a spike ·
 `specs/NPVICToElections.tla` and its seven TLC rows
@@ -147,3 +147,7 @@ uv run python scripts/tlc_rows.py rows/NPVICToElections-rows.txt -j 4   # about 
 The module uses a parameterized instance, `E(mut, stg, late) == INSTANCE
 Elections WITH ...`, so that the three readings share one substitution.
 TLC accepts it. Whether the pinned prover does was not tried.
+
+---
+
+**Corrected 2026.12.05**: the line numbers of the opening quotation.

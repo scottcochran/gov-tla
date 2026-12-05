@@ -89,7 +89,7 @@ run the mapped module's.
 | `ConstitutionToOfficeRules.tla` | `Constitution.tla` | `OfficeRules.tla` | 14 | 1 | 339 |
 | `ExecutiveToOfficeRules.tla` | `Executive.tla` | `OfficeRules.tla` | 8 | 1 | 253 |
 | `JudiciaryToOfficeRules.tla` | `Judiciary.tla` | `OfficeRules.tla` | 9 | 1 | 329 |
-| `OfficeRulesToGovernment.tla` | `OfficeRules.tla` | acts of `Government.tla` (a table, not a refinement) | 23 | 9 | 134 |
+| `OfficeRulesToGovernment.tla` | `OfficeRules.tla` | acts of `Government.tla` (a table, not a refinement) | 24 | 10 | 134 |
 
 `NPVICToElections.tla` is a spike, not a mapping: seven TLC rows on the
 appointment of electors alone, and no proof. It shows where `NPVIC.tla`'s
@@ -585,7 +585,7 @@ then Pending, and the Senate is in its `passed` set when its stage is
 | Step in `SenateRules.tla` | Step in `Constitution.tla` |
 |---|---|
 | `Proceed(m, n)`, `m` a bill | `Introduce(m, "Senate")` |
-| `Pass(m)`, `m` a bill | `PassChamber(m, "Senate", support[m])` |
+| `Pass(m)`, `m` a bill | `PassChamber(m, "Senate", n)` for some count `n`: the refinement fixes none. That `n` is `support[m]` is `PassIsPassChamber`, below |
 | cloture, the debate limit, a rejection, a change of threshold, and every step on a nomination | none (a stutter) |
 
 | Property | Says | Under `M_NO_MAJORITY` |
@@ -608,8 +608,10 @@ What it shows:
   under `Mut # "M_NO_MAJORITY"`, TLC breaks it under `M_NO_MAJORITY`, and
   the flip test fails in its lemma.
 - **Outside reconciliation, the majority at passage is a second check.**
-  Debate on a bill or a nomination closes only by cloture, and cloture at
-  either threshold is at least a majority. So `ConfirmIsConsentVote` holds
+  One mutation is in force at a time. Unless it is `M_TIME_LIMIT`, debate
+  on a bill or a nomination closes only by cloture, and cloture at either
+  threshold is at least a majority; under `M_TIME_LIMIT` the majority
+  guard at passage is itself in force. So `ConfirmIsConsentVote` holds
   under every mutation, and with no reconciliation bill
   `PassIsPassChamber` holds under `M_NO_MAJORITY` too. The guard matters
   only for the one kind of measure whose debate ends without a vote.
@@ -948,6 +950,9 @@ What it shows:
   refinement under each mutation its theorem excludes, and each flip test
   fails in the refinement's own lemma. Mutations of a rule the kernel
   lacks (a vote, a term limit, a session) leave the refinement standing.
+  So do `Judiciary.tla`'s two re-check mutations, though the kernel has a
+  re-check: a conviction there withdraws the convicted's nominations, and
+  what its re-checks guard is a case the kernel allows.
 - **Where the modules differ.** `Executive.tla` and `Judiciary.tla` each
   bar one person from two offices of their own; `Constitution.tla` does
   not, and the kernel allows it (the witness `NeverTwoOffices` is
@@ -975,12 +980,14 @@ nomination with a President seated is `NominateVP` and the consent
 acquittal are `Impeach`, `Convict` and `Acquit`. Six rows are violated, on
 purpose: both offices filled in one step, a Vice Presidential nomination
 on the text of 1789, one with no President, and an impeachment,
-conviction or acquittal in general. Nine witnesses show each named act is
+conviction or acquittal in general. Ten witnesses show each named act is
 some step of the kernel's.
 
 Abstracted in the kernel: how an office is filled and by whom; votes;
-sessions; terms, death and inability; the creation of offices; and who the
-members of Congress are (a constant). See
+sessions; terms, death and inability; the creation of offices; who the
+members of Congress are (a constant, so the other half of Art. I §6 cl. 2
+is not expressed); and the rule that the President and Vice President are
+two persons. See
 [`docs/OFFICE-RULES-FINDINGS-2026.12.04.md`](docs/OFFICE-RULES-FINDINGS-2026.12.04.md).
 
 ## Findings
