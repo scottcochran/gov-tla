@@ -815,9 +815,9 @@
    "w-twotrials",
    "witnesses"
   ],
-  "links": 222,
-  "links_out": 28,
-  "links_ext": 104
+  "links": 223,
+  "links_out": 30,
+  "links_ext": 105
  },
  "C1": {
   "file": "C1-how-the-modules-join-2026.11.25.svg",
@@ -901,9 +901,9 @@
    "w-senatepassed",
    "witnesses"
   ],
-  "links": 133,
+  "links": 134,
   "links_out": 52,
-  "links_ext": 189
+  "links_ext": 192
  },
  "C3": {
   "file": "C3-npvic-to-elections-2026.11.25.svg",
@@ -930,7 +930,7 @@
   ],
   "links": 32,
   "links_out": 68,
-  "links_ext": 113
+  "links_ext": 114
  },
  "C4": {
   "file": "C4-office-rules-refinements-2026.11.25.svg",
@@ -990,8 +990,8 @@
    "x-sameperson"
   ],
   "links": 26,
-  "links_out": 65,
-  "links_ext": 83
+  "links_out": 69,
+  "links_ext": 84
  },
  "C5": {
   "file": "C5-office-rules-to-government-2026.11.25.svg",
@@ -1024,6 +1024,7 @@
    "NeverNominateVP",
    "NeverPresidentLeaves",
    "NeverSucceed",
+   "NeverVicePresidentLeaves",
    "NoTrial",
    "NoTrialNext",
    "NominateVP",
@@ -1091,10 +1092,11 @@
    "w-leaves",
    "w-nominatevp",
    "w-succeed",
+   "w-vpleaves",
    "witnesses"
   ],
-  "links": 243,
+  "links": 247,
   "links_out": 41,
-  "links_ext": 123
+  "links_ext": 122
  }
 }

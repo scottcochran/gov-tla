@@ -39,17 +39,17 @@ RESULTS = {
                         "results/GovernmentNorms-proof-results-2026.12.04c.txt"),
     # The kernel, the mappings and the spike (README, below its summary table). A spike has no proof results file.
     "OfficeRules": ("results/OfficeRules-results-2026.12.04.txt", "results/OfficeRules-proof-results-2026.12.04.txt"),
-    "SenateRulesToConstitution": ("results/SenateRulesToConstitution-results-2026.12.04.txt",
-                                  "results/SenateRulesToConstitution-proof-results-2026.12.04.txt"),
+    "SenateRulesToConstitution": ("results/SenateRulesToConstitution-results-2026.12.05.txt",
+                                  "results/SenateRulesToConstitution-proof-results-2026.12.05.txt"),
     "ConstitutionToOfficeRules": ("results/ConstitutionToOfficeRules-results-2026.12.04.txt",
                                   "results/ConstitutionToOfficeRules-proof-results-2026.12.04.txt"),
     "ExecutiveToOfficeRules": ("results/ExecutiveToOfficeRules-results-2026.12.04.txt",
                                "results/ExecutiveToOfficeRules-proof-results-2026.12.04.txt"),
     "JudiciaryToOfficeRules": ("results/JudiciaryToOfficeRules-results-2026.12.04.txt",
                                "results/JudiciaryToOfficeRules-proof-results-2026.12.04.txt"),
-    "OfficeRulesToGovernment": ("results/OfficeRulesToGovernment-results-2026.12.04.txt",
-                                "results/OfficeRulesToGovernment-proof-results-2026.12.04.txt"),
-    "NPVICToElections": ("results/NPVICToElections-results-2026.12.04.txt", None),
+    "OfficeRulesToGovernment": ("results/OfficeRulesToGovernment-results-2026.12.05.txt",
+                                "results/OfficeRulesToGovernment-proof-results-2026.12.05.txt"),
+    "NPVICToElections": ("results/NPVICToElections-results-2026.12.05b.txt", None),
 }
 
 
@@ -71,10 +71,11 @@ PIN_NPVIC = "6229dd175b2423d24c34c8f838341144e1574d4d"
 # B8 is drawn, and A1 is amended, against the commit of PR #36 that holds GovernmentNorms.tla, its proof, its row
 # list, its newest results files of 2026.12.04 and its README section. It descends from PIN_NPVIC.
 PIN_NORMS = "c11baa12473b38e404ec8092bc7cc20fc4fb538d"
-# B9 and C1 to C5 are drawn against the merge of PR #40 into main: it holds OfficeRules.tla, the five mappings and
-# the spike, with their proofs, row lists, results files of 2026.12.04, README sections and findings. It descends
-# from PIN_NORMS.
-PIN_COMPOSITION = "67e83a1e22c50166d422acaed00c77751df3538f"
+# B9 and C1 to C5 are drawn against the commit that corrects the records they first found loose or wrong
+# (diagrams/FINDINGS-2026.12.04.md): it holds OfficeRules.tla, the five mappings and the spike, with their proofs,
+# row lists, newest results files (2026.12.04 and 2026.12.05), README sections and findings. They were first drawn
+# against 67e83a1, the merge of PR #40, and no release holds that drawing. It descends from PIN_NORMS.
+PIN_COMPOSITION = "3679df4202f07a4b7669bdf1d45691011afe117d"
 
 
 def blob(pin=PIN_COMMIT):

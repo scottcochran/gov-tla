@@ -26,10 +26,12 @@ Build-time reads and checks (each raises corpus.CorpusError, so the generator pr
     StageA and Calendar send the stages STAGE_A and CALENDAR to "Appointing"; NPVIC.tla's Appoint is guarded by
     APPOINT_STAGE; Elections.tla's AppointmentOpen is APPOINTMENT_OPEN and its Appoint has LATE_LINE; the
     diagram's evaluation of AppointmentOpen under each reading agrees with the Block row's verdict;
-  - the module header has the paragraphs HEADER_SHAPE and the PROPERTIES entries HEADER_PROPS; the spike's own
-    definitions before the instance are SPIKE_DEFS;
+  - the module header has the paragraphs HEADER_SHAPE (its PROPERTIES heading whole) and the PROPERTIES entries
+    HEADER_PROPS; its mapping paragraph ends with HEADER_DIFFER; the spike's own definitions before the instance
+    are SPIKE_DEFS;
   - the findings document has the blocks FINDINGS_SHAPE, in order; its three tables parse; the sentence it quotes
-    is in NPVIC.tla's header, word for word.
+    is in NPVIC.tla's header, word for word; its closing "Corrected 2026.12.05" note is FINDINGS_SHAPE's, whole,
+    and the line under its title names one results file of this module (drawn beside the one read).
 Drawn red, not failed, because they are disagreements between two records: a row of the findings' tables whose
 verdict or count is not the results file's; the lines the findings cite for the header sentence, where the tree
 has it elsewhere; a number in the findings' options table that is not the tree's.
@@ -91,7 +93,9 @@ APPOINTMENT_OPEN = ('AppointmentOpen == IF Mut = "M_FAILED_CHOICE" THEN stage \\
                     'ELSE stage = "Appointing"')
 LATE_LINE = "lateAppointment' = (lateAppointment \\/ stage # \"Appointing\")"
 HEADER_SHAPE = ["A SPIKE, checked by TLC only", "THE MAPPING, of the appointment only.", "A the stage at which NPVIC appoints",
-                "PROPERTIES, each an action property", "CONSTANT added:"]
+                "PROPERTIES, action properties over Appoint(s) and one state predicate", "CONSTANT added:"]
+HEADER_DIFFER = ("Reading A differs from B and F in the stage Elections is read to be in; F differs from B in "
+                 "Elections' mutation and its late flag:")       # the mapping paragraph's last sentence, as reworded 2026.12.05
 HEADER_PROPS = ["OneStepA", "BlockA, BlockB, BlockF", "OnElectionDayF"]
 SPIKE_DEFS = ["StateOf", "pledgeBar", "StageA", "Calendar", "SomeAppointed"]
 FINDINGS_SHAPE = [  # (kind, text the block starts with): the document's blocks in order
@@ -108,6 +112,9 @@ FINDINGS_SHAPE = [  # (kind, text the block starts with): the document's blocks 
     ("h2", "4. Options"), ("table", "| Option | Costs | Gets |"), ("p", "Option 3 proves the least"), ("hr", ""),
     ("h2", "5. What was not checked"), ("ul", "Anything after the appointment"), ("hr", ""),
     ("h2", "Appendix. Reproducing"), ("code", "uv run python"), ("p", "The module uses a parameterized instance"),
+    ("hr", ""), ("p", "**Corrected 2026.12.05**: the line numbers of the opening quotation. The same day two sentences of the "
+           "spike's header were reworded, and its rows run again with the same verdicts and counts; the newest "
+           "file in `results/` is the one to read."),
 ]
 
 
@@ -232,6 +239,9 @@ def read_header():
             cur = []
     need(len(paras) == len(HEADER_SHAPE) and all(join(p).startswith(s) for p, s in zip(paras, HEADER_SHAPE)), SPEC,
          f"the header's paragraphs do not start as HEADER_SHAPE records: {[join(p)[:30] for p in paras]}")
+    need(join(paras[1]).endswith(" " + HEADER_DIFFER), SPEC,
+         "the mapping paragraph does not end with HEADER_DIFFER, the sentence on how the readings differ")
+    need(join(paras[3][:1]) == HEADER_SHAPE[3], SPEC, "the PROPERTIES heading is not HEADER_SHAPE's, whole")
     readings = []
     for ln in paras[2]:
         m = re.match(r"^   ([A-Z])   (\S.*)$", ln)
@@ -897,7 +907,14 @@ def build():
     # ---- band 5: the findings
     y = band(c, X0, y, "The findings document: what it concludes, and what it leaves open "
              "(`" + DOC + "`)", "pink")
-    y += c.para(X0, y, WW, "\"" + md(D[3]) + "\" (the document, under its title).", 13.5, "muted") + 14
+    need(D[36] == FINDINGS_SHAPE[36][1], DOC, "the closing note is not FINDINGS_SHAPE's, whole")
+    named = re.findall(r"`(results/" + MOD + r"-results-[\d.]+\.txt)`", D[3])
+    need(len(named) == 1, DOC, f"the line under the title names {named}, not one results file of {MOD}")
+    under = "\"" + md(D[3]) + "\" (the document, under its title). "
+    under += ("That is the results file this diagram reads. " if named[0] == tf else
+              f"This diagram reads `{tf}`, the file `corpus.RESULTS` names; the document names the earlier one. ")
+    y += c.para(X0, y, WW, under + "\"" + md(D[36]) + "\" (its last line; the citation it corrects is drawn "
+                "beside the quotation, above).", 13.5, "muted") + 14
     y += row_cards(c, X0, y, WW, 24, [
         ("§1. Summary", ["\"" + md(x) + "\"" for x in D[6]] + ["\"" + md(D[7]) + "\""], "pink", {}),
         ("§5. What was not checked", ["\"" + md(x) + "\"" for x in D[30]], "red", {"status": "open"}),

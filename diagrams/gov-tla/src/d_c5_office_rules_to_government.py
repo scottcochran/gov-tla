@@ -3,7 +3,7 @@
 The table as a picture: for each of the eight step properties that hold, the kernel step in its simple case, the
 act of Government.tla it is proved to be, and the edge that act fires; for each of the six rows violated on
 purpose, the step in general and why there is no act. Then how the two modules are joined (G0 and G(e, x25), every
-substitution), every TLC row in three groups, the nine witnesses, the eight theorems with the step lemma each rests
+substitution), every TLC row in three groups, the ten witnesses, the eight theorems with the step lemma each rests
 on, and what the findings, the README and the module headers say, whole.
 
 Build-time reads and checks (each raises corpus.CorpusError, so the generator prints ERROR):
@@ -26,8 +26,8 @@ Build-time reads and checks (each raises corpus.CorpusError, so the generator pr
     header have the paragraphs HEADER_SHAPE and PROOF_HEADER_SHAPE record; findings § 5 has the blocks F5_SHAPE
     records and the four reasons REASONS; findings § 6 ends with PROVER_NOTE;
   - G0 and G(e, x25) substitute for every constant and variable Government.tla declares, and the constants alike.
-The acts the holding rows name that no witness denies are ACTS_WITHOUT_WITNESS: drawn red, not failed, because it
-is a disagreement between the module header's sentence and its definitions.
+The acts the holding rows name that no witness denies are ACTS_WITHOUT_WITNESS, which is empty: each named act has
+its witness, as the module header, the README and findings § 5 say.
 """
 import re
 
@@ -82,6 +82,7 @@ WITNESSES = [
     ("NeverElectPresident", "w-electpresident", "ElectPresident"),
     ("NeverElectVicePresident", "w-electvp", "ElectVicePresident"),
     ("NeverPresidentLeaves", "w-leaves", "PresidentLeaves"),
+    ("NeverVicePresidentLeaves", "w-vpleaves", "VicePresidentLeaves"),
     ("NeverSucceed", "w-succeed", "Succeed"),
     ("NeverNominateVP", "w-nominatevp", "NominateVP"),
     ("NeverConfirmVP", "w-confirmvp", "ConfirmVP"),
@@ -89,7 +90,7 @@ WITNESSES = [
     ("NeverConvict", "w-convict", "Convict"),
     ("NeverAcquit", "w-acquit", "Acquit"),
 ]
-ACTS_WITHOUT_WITNESS = ["VicePresidentLeaves"]   # named by a holding row, denied by no Never... witness
+ACTS_WITHOUT_WITNESS = []   # named by a holding row, denied by no Never... witness: none
 THEOREM_ASSUME = ["OfficesAre"]
 README_PARA = "`OfficeRulesToGovernment.tla` is the way out to the authority graph"
 README_WORDS = [("holding", r"(\w+) rows hold and are proved"), ("violated", r"(\w+) rows are violated, on purpose"),
@@ -108,11 +109,12 @@ F5_SHAPE = [
     ("table", "| Row that is violated | Why there is no act |"),
     ("p", "What stands between this and a refinement:"),
     ("ol", "**`Government.tla` has no persons.**"),
-    ("p", "Each proved row is an implication between two states"),
+    ("p", "Each proved row rests on an implication between two states"),
 ]
 REASONS = ["**`Government.tla` has no persons.**", "**It records the edge fired in `last`.**",
            "**It tries an office; the kernel tries a person.**",
            "**Every other office is created by a bill passed and signed.**"]
+F5_WITNESSES = " The ten `Never...` witnesses"     # where § 5's closing paragraph turns to the witnesses
 F6_HEAD = "## 6. What the prover caught"
 PROVER_NOTE = ("**A parameterized instance works in the pinned prover**, with one warning: the instanced module's "
                "assumptions become axioms it hides.")
@@ -717,9 +719,7 @@ def build():
     EW = X1 - PADR - xe
 
     def witness_line(a):
-        if a in wit_act:
-            return f"`{a}` occurs: witness `{wit_act[a][0]}` is violated (checked, not proved)."
-        return f"`{a}`: [[red|no witness denies it]], so no row shows it is some step of the kernel's."
+        return f"`{a}` occurs: witness `{wit_act[a][0]}` is violated (checked, not proved)."
 
     prow = []
     for (p_, rn, th, lm, acts, expr, x25), frow in zip(HOLDING, tab1):
@@ -971,9 +971,6 @@ def build():
         wrows.append([f"`{w_}`", f"`{rn}`", "\n".join(code(join([defs[w_][0]]))), f"`{act}`",
                       f"`G({e_}, {'TRUE' if x else 'FALSE'})`" + (", some office `o`" if "(o)" in e_ else ""),
                       names(named_by[act]), verdict(r), n(r["states"]), "checked: violated, as required"])
-    for a in unwitnessed:
-        wrows.append({"cells": ["[[red|no witness]]", "—", "—", f"`{a}`", "—", names(named_by[a]), "—", "—",
-                                "[[red|not shown to occur]]: no row denies it"], "accent": "red"})
     wcols = [("Witness", 270, {"bold": True}), ("Row", 190), ("Its definition, as written", 800),
              ("The act of `Government.tla` it denies", 250), ("Read through", 380),
              ("The holding row that names the act (the diagram's own cross-reference)", 300), ("Verdict", 170),
@@ -994,18 +991,17 @@ def build():
          "README.md", "§ What is not proved: the sentence on witnesses moved")
     need("(* Witnesses: each must be violated." in spec and "(* implications; these show" in spec, SPEC,
          "the comment above the witnesses moved")
-    if unwitnessed:
-        hh += c.card(cx, y + hh, cw, f"{len(acts_named)} acts are named, {nw_} are witnessed (computed; the records disagree)", [
-            f"The {nh_} holding step formulas name {len(acts_named)} acts of `Government.tla` (read): "
-            + names(acts_named) + ".",
-            "[[red|No witness denies]] " + names(unwitnessed) + f": the module defines {nw_} `Never…` properties "
-            "and the row list runs those.",
-            "The module header says \"one for each act the rows that hold name\"; the README, \"Nine witnesses "
-            "show each named act is some step of the kernel's\"; findings § 5, \"each named act\". Drawn as the "
-            "records stand, and not reconciled."], "red", size=13.5, dash="6 4")
-        need(len(acts_named) == 10 and "one for each act the rows that hold name" in h_wit
-             and "each named act is in fact some step of the kernel's" in f5_close, SPEC,
-             "the sentences on the witnesses are not as drawn")
+    hh += c.card(cx, y + hh, cw, f"{len(acts_named)} acts are named, {nw_} are witnessed (computed)", [
+        f"The {nh_} holding step formulas name {len(acts_named)} acts of `Government.tla` (read): "
+        + names(acts_named) + ".",
+        f"The module defines {nw_} `Never…` properties, each denying one of them alone, and the row list runs "
+        "those: no named act is without its witness (checked at build time).",
+        "The module header says \"one for each act the rows that hold name\"; the README, "
+        + q(re.search(r"\w+ witnesses show each named act is some step of the kernel's", rpara).group(0))
+        + "; findings § 5, \"each named act\"."], "green", size=13.5)
+    need(len(acts_named) == nw_ and "one for each act the rows that hold name" in h_wit
+         and "each named act is in fact some step of the kernel's" in f5_close, SPEC,
+         "the sentences on the witnesses are not as drawn")
     y += max(th_, hh) + 50
 
     # ---- band 6: the theorems
@@ -1041,10 +1037,10 @@ def build():
         q(join(PH[2])),
         "Checked at build time: every theorem is `Spec => P` under `OfficesAre` alone; its proof is its step "
         "lemma and `PTL`; and no lemma names `Spec`.",
-        f"Findings § 5 puts it more shortly: {q(md(f5_close.split(' The nine')[0]))} [[red|As stated, each theorem "
-        "is]] `Spec => P`; it is the step lemma that has no `Spec`."], "blue", status="proved",
+        f"Findings § 5 says the same: {q(md(f5_close.split(F5_WITNESSES)[0]))}"], "blue", status="proved",
         size=13.5) + 20
-    need(" The nine" in f5_close, FINDINGS, "§ 5: the closing paragraph moved")
+    need(f5_close.count(F5_WITNESSES) == 1 and "no step lemma names `Spec`" in f5_close, FINDINGS,
+         "§ 5: the closing paragraph moved")
     hh += c.card(cx, y + hh, cw, "What each proof rests on (proof module header, whole)", [
         q(join(PH[0])), q(join(PH[1])), q(join(PH[3]))], "blue", size=13.5) + 20
     hh += c.card(cx, y + hh, cw, "The prover, and the parameterized instance", [

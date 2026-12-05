@@ -78,8 +78,9 @@ ACCENTS = {
     "green":  ("#2e7d32", "#edf6ee", "#85c98a", "#17291a"),   # subtraction, safe direction
 }
 
-# B9 and C1 to C5, drawn against the merge of PR #40 (corpus.PIN_COMPOSITION): the kernel, the mappings and the spike.
-STATE_COMPOSITION = "State of record: gov-tla main at 67e83a1 (2026.12.04, PR #40), tracked files only"
+# B9 and C1 to C5, drawn against the commit that corrects the records (corpus.PIN_COMPOSITION): the kernel, the
+# mappings and the spike.
+STATE_COMPOSITION = "State of record: gov-tla at 3679df4 (2026.12.05), tracked files only"
 
 STATUS = {
     # key: (label, accent, dash). The words are the README's (How the specs are written and checked):

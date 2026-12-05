@@ -28,9 +28,12 @@ Build-time reads and checks (each raises corpus.CorpusError, so the generator pr
   - each module header has the paragraphs HEADER_SHAPE records and the steps ACTION_MAP records; each proof module
     header has the paragraphs PROOF_HEADER_SHAPE records;
   - README § OfficeRules.tla has the blocks README_SHAPE records, and findings §§ 1, 3, 4, 6 and 7 the blocks
-    FINDINGS_SHAPE records; § 3's three unexpected entries are UNEXPECTED and the rows bear them out; § 6's
-    definition as first written is FIRST_DRAFT, and the module's definition now is that with one pair of
-    parentheses; § 7's bullets start as NOT_HERE.
+    FINDINGS_SHAPE records; § 3's three unexpected entries are UNEXPECTED and the rows bear them out; the README's
+    first "What it shows" entry ends with RECHECK_README and findings § 1's second entry with RECHECK_F1 (that
+    Judiciary's two re-check mutations leave the refinement standing); § 6's definition as first written is
+    FIRST_DRAFT, and the module's definition now is that with one pair of parentheses; § 7's bullets start as
+    NOT_HERE and its entry on posters is POSTERS_ENTRY, whole. The findings' closing "Corrected 2026.12.05" note
+    is in its appendix, which this diagram does not read.
 """
 import re
 
@@ -132,6 +135,13 @@ UNEXPECTED = ["**`M_SAMEPERSON` breaks the Executive refinement.**",
               "**`M_PREFVRA` cannot be run.**"]
 BREAKS_UNEXPECTED = ("ExecutiveToOfficeRules", "M_SAMEPERSON")
 HOLD_UNEXPECTED = ("JudiciaryToOfficeRules", ["M_CONFIRM_RECHECK", "M_CHIEF_RECHECK"])
+# the two records that say, since 2026.12.05, that those two leave the refinement standing: the sentence of each
+RECHECK_README = ("So do `Judiciary.tla`'s two re-check mutations, though the kernel has a re-check: a conviction "
+                  "in `Judiciary.tla` withdraws the convicted's nominations, and what its re-checks guard is a case the kernel "
+                  "allows.")
+RECHECK_F1 = ("Here every mutation of a guard the kernel has breaks the refinement, but for two re-checks of "
+              "`Judiciary.tla`'s that guard a case the kernel allows (§3), and every flip test fails in the "
+              "refinement's lemma.")
 NOT_RUN = ("ExecutiveToOfficeRules", "M_PREFVRA")
 DIFFER_ROWS = ["One person, two offices", "Persons awaiting trial", "A nominee convicted before consent",
                "A President convicted"]
@@ -143,6 +153,9 @@ PROVER_NEEDED = ["**Name clashes.**", "**Set-valued mappings are argued pair by 
                  "**A parameterized instance works in the pinned prover**"]
 NOT_HERE = ["**`Elections.tla`.**", "**Interleaving.**", "**Offices created by statute, in the table.**",
             "**Sessions and recess appointments**", "**Liveness.**", "**Posters.**"]
+# § 7's entry on posters, whole (corrected 2026.12.05; this diagram is one of those it names)
+POSTERS_ENTRY = ("**Posters.** None drew these modules when this was written; B9 and C1 to C5 do since "
+                 "(`diagrams/README.md`). The README still lists them outside the summary table that A1 reads.")
 # the diagram's own cross-reference: the two modules' rule that the President and Vice President are two persons
 ONE_PERSON = {"Constitution": ("M_ONE_PERSON", "HOLDS",
                                ["  /\\ LET vp == IF RemovedBy(p, vicePresident) THEN NoOne ELSE vicePresident",
@@ -580,6 +593,11 @@ def build():
          f"{BREAKS_UNEXPECTED[1]} does not break Refines")
     need(all(x in by[HOLD_UNEXPECTED[0]]["holds"] for x in HOLD_UNEXPECTED[1]), by[HOLD_UNEXPECTED[0]]["tf"],
          f"{HOLD_UNEXPECTED[1]} do not leave Refines standing")
+    need(len(HOLD_UNEXPECTED[1]) == 2 and r_shows[0].endswith(" " + RECHECK_README), "README.md",
+         "§ OfficeRules.tla, What it shows, first entry: it does not end with the sentence on Judiciary's two "
+         "re-check mutations")
+    need(F1[0][1][1].startswith("**These refinements discriminate (§3).**") and F1[0][1][1].endswith(" " + RECHECK_F1),
+         FINDINGS, "§ 1, second entry: its sentence on which mutations break a refinement is not RECHECK_F1")
     xd = by[NOT_RUN[0]]
     need(NOT_RUN[1] in xd["not_run"] and f"({NOT_RUN[1]} is not run:" in " ".join(xd["expected"]), xd["rows"],
          f"{NOT_RUN[1]} is run, or is not a mutation of Executive.tla's, or the row list does not say why not")
@@ -606,6 +624,8 @@ def build():
          "no step 'holdsBar = A \\cup B' in HoldsIs, or § 6 does not name it")
     starts(F6[5][1], PROVER_NEEDED, FINDINGS, "§ 6, other things the proofs needed")
     starts(F7[0][1], NOT_HERE, FINDINGS, "§ 7")
+    need(F7[0][1][-1] == POSTERS_ENTRY and ID in ("B9", "C1", "C2", "C3", "C4", "C5"), FINDINGS,
+         "§ 7: the entry on posters is not POSTERS_ENTRY")
     # the diagram's own cross-reference
     for det, (mut, v, lines_) in ONE_PERSON.items():
         d = by[f"{det}ToOfficeRules"]
@@ -942,6 +962,9 @@ def build():
                       q(xd["h_refines"]))
     row1[1][1].append("Read: `j-confirmrecheck` and `j-chiefrecheck` are [[teal|HOLDS]], and neither mutation is a "
                       f"hypothesis of `{jd['thm']['name']}`. Proof module header: " + q(jd["ph"][2]))
+    row1[1][1].append("README § `OfficeRules.tla` (What it shows, first entry, drawn below) and findings § 1 "
+                      "(second entry) say the same of these two: " + q(md(RECHECK_F1)) + " (findings § 1; checked "
+                      "at build time).")
     row1[2][1].append(f"Read: no row of `{xd['tf'][8:]}` runs `M_PREFVRA`, which `Executive.tla`'s own results file "
                       "does run. Row list header: \"(M_PREFVRA is not run: without the acting limit the day count "
                       "is unbounded.)\" It is not a hypothesis either, so the theorem is proved under it.")
@@ -1077,9 +1100,7 @@ def build():
     y = band(c, X0, y, "What is not here (findings § 7, every entry)", accent="red")
     nh = F7[0][1]
     y += row_cards(c, X0, y, WW, 20, [
-        (f"Findings § 7, {i + 1} of {len(nh)}", [md(b)] +
-         (["This diagram is drawn after that sentence was written; the README still lists these modules below "
-           "its summary table (read)."] if b.startswith("**Posters.**") else []),
+        (f"Findings § 7, {i + 1} of {len(nh)}", [md(b)],
          "red" if i < 2 else "grey", {"bullets": False, "status": "notwritten" if i < 2 else None})
         for i, b in enumerate(nh)], size=13.5, widths=[620, 620, 500, 580, 360, WW - 2680 - 100]) + 10
     return c
