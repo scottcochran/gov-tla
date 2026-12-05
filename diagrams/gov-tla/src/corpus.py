@@ -18,6 +18,14 @@ ROOT = pathlib.Path(__file__).resolve().parents[3]
 MODULES = ["Constitution", "Judiciary", "Executive", "Government", "Elections", "SenateRules", "NPVIC",
            "GovernmentNorms"]
 
+# The modules the README lists below its summary table, which A1 does not draw and C1 gates: the kernel, the
+# mappings in the order of the README's mapping table, and the spike, which PROOF-GAPS.txt names.
+KERNEL = "OfficeRules"
+MAPPINGS = ["SenateRulesToConstitution", "ConstitutionToOfficeRules", "ExecutiveToOfficeRules",
+            "JudiciaryToOfficeRules", "OfficeRulesToGovernment"]
+SPIKES = ["NPVICToElections"]
+COMPOSITION = [KERNEL] + MAPPINGS + SPIKES
+
 # The results drawn, per module: (TLC results, TLAPS proof results). Move one only together with an amendment.
 RESULTS = {
     "Constitution": ("results/Constitution-results-2026.11.18.txt", "results/Constitution-proof-results-2026.11.18.txt"),
@@ -29,6 +37,19 @@ RESULTS = {
     "NPVIC":        ("results/NPVIC-results-2026.11.29b.txt", "results/NPVIC-proof-results-2026.11.29.txt"),
     "GovernmentNorms": ("results/GovernmentNorms-results-2026.12.04b.txt",
                         "results/GovernmentNorms-proof-results-2026.12.04c.txt"),
+    # The kernel, the mappings and the spike (README, below its summary table). A spike has no proof results file.
+    "OfficeRules": ("results/OfficeRules-results-2026.12.04.txt", "results/OfficeRules-proof-results-2026.12.04.txt"),
+    "SenateRulesToConstitution": ("results/SenateRulesToConstitution-results-2026.12.04.txt",
+                                  "results/SenateRulesToConstitution-proof-results-2026.12.04.txt"),
+    "ConstitutionToOfficeRules": ("results/ConstitutionToOfficeRules-results-2026.12.04.txt",
+                                  "results/ConstitutionToOfficeRules-proof-results-2026.12.04.txt"),
+    "ExecutiveToOfficeRules": ("results/ExecutiveToOfficeRules-results-2026.12.04.txt",
+                               "results/ExecutiveToOfficeRules-proof-results-2026.12.04.txt"),
+    "JudiciaryToOfficeRules": ("results/JudiciaryToOfficeRules-results-2026.12.04.txt",
+                               "results/JudiciaryToOfficeRules-proof-results-2026.12.04.txt"),
+    "OfficeRulesToGovernment": ("results/OfficeRulesToGovernment-results-2026.12.04.txt",
+                                "results/OfficeRulesToGovernment-proof-results-2026.12.04.txt"),
+    "NPVICToElections": ("results/NPVICToElections-results-2026.12.04.txt", None),
 }
 
 
@@ -50,6 +71,10 @@ PIN_NPVIC = "6229dd175b2423d24c34c8f838341144e1574d4d"
 # B8 is drawn, and A1 is amended, against the commit of PR #36 that holds GovernmentNorms.tla, its proof, its row
 # list, its newest results files of 2026.12.04 and its README section. It descends from PIN_NPVIC.
 PIN_NORMS = "c11baa12473b38e404ec8092bc7cc20fc4fb538d"
+# B9 and C1 to C5 are drawn against the merge of PR #40 into main: it holds OfficeRules.tla, the five mappings and
+# the spike, with their proofs, row lists, results files of 2026.12.04, README sections and findings. It descends
+# from PIN_NORMS.
+PIN_COMPOSITION = "67e83a1e22c50166d422acaed00c77751df3538f"
 
 
 def blob(pin=PIN_COMMIT):
@@ -274,6 +299,52 @@ def readme_summary():
     return out
 
 
+_KERNEL = re.compile(r"`(\w+)\.tla` is a ninth module of a different kind: .*? It has (\d+) TLC rows, (\d+) mutations, "
+                     r"(\d+) witnesses and ([\d,]+) proof obligations, all as expected and all proved\.", re.S)
+_MAPHEAD = "| Mapping | Reads | As | TLC rows (all as expected) | Witnesses | Proof obligations (all proved) |"
+_SPIKE = re.compile(r"`(\w+)\.tla` is a spike, not a mapping: (\w+) TLC rows on the")
+
+
+def readme_kernel():
+    """The README's sentence on the kernel, below its summary table. Returns
+    (module, dict(rows, mutations, witnesses, obligations))."""
+    m = _KERNEL.search(" ".join(read("README.md").split()))
+    _need(m, "README.md", "the sentence counting the kernel's rows, mutations, witnesses and obligations not found")
+    n = [int(g.replace(",", "")) for g in m.groups()[1:]]
+    _need(m.group(1) == KERNEL, "README.md", f"the kernel is {m.group(1)}, not {KERNEL}")
+    return m.group(1), dict(rows=n[0], mutations=n[1], witnesses=n[2], obligations=n[3])
+
+
+def readme_mappings():
+    """The README's mapping table. Returns {mapping: dict(reads, as_, rows, witnesses, obligations)}, in table
+    order; reads and as_ are the cells as written."""
+    lines = read("README.md").splitlines()
+    _need(_MAPHEAD in lines, "README.md", "mapping table header not found")
+    i = lines.index(_MAPHEAD) + 2
+    out = {}
+    while i < len(lines) and lines[i].startswith("| `"):
+        cells = [c.strip() for c in lines[i].strip("|").split("|")]
+        m = re.fullmatch(r"`(\w+)\.tla`", cells[0])
+        _need(m and len(cells) == 6, "README.md", f"mapping row does not parse: {lines[i]!r}")
+        n = [int(c.replace(",", "")) for c in cells[3:]]
+        out[m.group(1)] = dict(reads=cells[1], as_=cells[2], rows=n[0], witnesses=n[1], obligations=n[2])
+        i += 1
+    _need(list(out) == MAPPINGS, "README.md", f"mapping table modules {list(out)} are not {MAPPINGS}")
+    return out
+
+
+_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9,
+          "ten": 10}
+
+
+def readme_spike():
+    """The README's sentence on the spike. Returns (module, rows)."""
+    m = _SPIKE.search(" ".join(read("README.md").split()))
+    _need(m and m.group(2) in _WORDS, "README.md", "the sentence on the spike not found")
+    _need([m.group(1)] == SPIKES, "README.md", f"the spike is {m.group(1)}, not {SPIKES}")
+    return m.group(1), _WORDS[m.group(2)]
+
+
 def proof_gaps():
     """PROOF-GAPS.txt: modules with no proof module. Returns {module: reason}."""
     out = {}
@@ -360,13 +431,24 @@ def module_links(module, pin=PIN_COMMIT):
     return links
 
 
-def source_links(module=None, pin=PIN_COMMIT):
+def source_links(module=None, pin=PIN_COMMIT, own=None, reads=None):
     """The links out a poster's code runs may take: its module's names (module_links), or, for a poster of no one
-    module, every name that only one module defines or runs."""
-    if module:
-        return module_links(module, pin)
-    seen = {}
-    for m in MODULES:
-        for k, v in module_links(m, pin).items():
-            seen.setdefault(k, set()).add(v)
-    return {k: next(iter(v)) for k, v in sorted(seen.items()) if len(v) == 1}
+    module, every name that only one module defines or runs.
+    own: the modules of a poster of several (C4), whose names are theirs where only one of them has the name.
+    reads: the other modules such a poster, or a mapping's, may link a name into, where only one of them has it
+    and the poster's own modules do not. For a poster of no module (C1), reads replaces MODULES."""
+    def unique(mods):
+        seen = {}
+        for m in mods:
+            for k, v in module_links(m, pin).items():
+                seen.setdefault(k, set()).add(v)
+        return {k: next(iter(v)) for k, v in sorted(seen.items()) if len(v) == 1}
+
+    if own is None and reads is None:
+        return module_links(module, pin) if module else unique(MODULES)
+    own = tuple(own or ((module,) if module else ()))
+    mine = module_links(own[0], pin) if len(own) == 1 else unique(own)
+    taken = set()
+    for m in own:
+        taken |= set(module_links(m, pin))
+    return {**{k: v for k, v in unique(reads or ()).items() if k not in taken}, **mine}

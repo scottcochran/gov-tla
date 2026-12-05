@@ -78,6 +78,9 @@ ACCENTS = {
     "green":  ("#2e7d32", "#edf6ee", "#85c98a", "#17291a"),   # subtraction, safe direction
 }
 
+# B9 and C1 to C5, drawn against the merge of PR #40 (corpus.PIN_COMPOSITION): the kernel, the mappings and the spike.
+STATE_COMPOSITION = "State of record: gov-tla main at 67e83a1 (2026.12.04, PR #40), tracked files only"
+
 STATUS = {
     # key: (label, accent, dash). The words are the README's (How the specs are written and checked):
     # checked = TLC explored every reachable state at the row list's constants; proved = TLAPS discharged every
@@ -104,7 +107,27 @@ STATUS = {
 TOP = "top"
 HALO_PAD = 7
 POSTER_MODULE = {"B1": "Constitution", "B2": "Judiciary", "B3": "Executive", "B4": "Government",
-                 "B5": "Elections", "B6": "SenateRules", "B7": "NPVIC", "B8": "GovernmentNorms"}
+                 "B5": "Elections", "B6": "SenateRules", "B7": "NPVIC", "B8": "GovernmentNorms",
+                 "B9": "OfficeRules", "C2": "SenateRulesToConstitution", "C3": "NPVICToElections",
+                 "C5": "OfficeRulesToGovernment"}
+# A diagram of several modules, each its own: C4, the three mappings into the kernel.
+POSTER_MODULES = {"C4": ("ConstitutionToOfficeRules", "ExecutiveToOfficeRules", "JudiciaryToOfficeRules")}
+# The other modules a diagram may link a name into, where only one of them has the name and the diagram's own do
+# not: the modules a mapping reads, and for C1, which has no module of its own, every module.
+POSTER_READS = {
+    "C1": ("Constitution", "Judiciary", "Executive", "Government", "Elections", "SenateRules", "NPVIC",
+           "GovernmentNorms", "OfficeRules", "SenateRulesToConstitution", "ConstitutionToOfficeRules",
+           "ExecutiveToOfficeRules", "JudiciaryToOfficeRules", "OfficeRulesToGovernment", "NPVICToElections"),
+    "C2": ("SenateRules", "Constitution"),
+    "C3": ("NPVIC", "Elections"),
+    "C4": ("OfficeRules", "Constitution", "Executive", "Judiciary"),
+    "C5": ("OfficeRules", "Government"),
+}
+# A diagram of no one module links a name to the one other diagram that anchors it. A1 looks among the module
+# diagrams of the README's summary table, as it did before there were others; C1 among all of them.
+POSTER_SCOPE = {"A1": ("B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8")}
+MODULE_POSTER = {**{m: k for k, m in POSTER_MODULE.items()},
+                 **{m: k for k, ms in POSTER_MODULES.items() for m in ms}}
 POSTERS, ANCHORS_OF = {}, {}          # from the manifest: poster id -> file; file -> its anchors
 _ANCHOR = re.compile(r"[A-Za-z_][\w.-]*")
 _KEY = re.compile(r"([A-Za-z_][\w.-]*)(?:\([^`]*\))?")
@@ -334,6 +357,8 @@ class Canvas:
         self.x0, self.x1 = pad, width - pad
         self.blocks = []   # (x0, y0, x1, y1, name) of cards and tables, for the overlap check
         self.module = POSTER_MODULE.get(ident)
+        self.own = POSTER_MODULES.get(ident, (self.module,) if self.module else ())   # the modules it is a diagram of
+        self.reads = POSTER_READS.get(ident)
         self.pin = pin      # the commit its links out open; None: corpus.PIN_COMMIT, the family's state of record
         self.anchors = []  # ids of anchored groups, in the order drawn: the manifest lists them
         self.links = self.links_out = self.links_ext = 0   # made by link(): on this poster, to another, out
@@ -352,6 +377,8 @@ class Canvas:
         label = (f'<text x="{p}" y="{p + 8}" font-family="{SANS}" font-size="13" letter-spacing="1.5" '
                  f'font-weight="bold" {fill("faint")}>GOV-TLA · {escape(self.ident)}</text>')
         back = poster_link("A1", f"{self.module}.tla") if self.module else None
+        if not back and self.ident != "C1" and (self.own or self.reads):   # a module A1 does not draw: C1's row
+            back = (poster_link("C1", f"{self.module}.tla") if self.module else None) or poster_link("C1")
         self.add(f'<a href="{escape(back)}">{label}</a>' if back else label)
         y = p + 44
         for ln in wrap(self.title, self.W - 2 * p, 30, bold=True):
@@ -702,10 +729,10 @@ class Canvas:
         import corpus
         pin = self.pin or corpus.PIN_COMMIT
         mod = re.fullmatch(r"(?:specs/)?(\w+?)(_proof)?\.(tla|cfg)", name)
-        if mod and mod.group(1) in POSTER_MODULE.values():
+        if mod and mod.group(1) in MODULE_POSTER:
             m, proof, ext = mod.groups()
-            pid = next(k for k, v in POSTER_MODULE.items() if v == m)
-            if proof or ext == "cfg" or m == self.module:
+            pid = MODULE_POSTER[m]
+            if proof or ext == "cfg" or m in self.own:
                 return corpus.file_url(f"specs/{name.split('/')[-1]}", pin), "ext"
             return poster_link(pid), "out"
         k = _KEY.fullmatch(name.strip())
@@ -718,10 +745,12 @@ class Canvas:
             # A module diagram links a name only to its own module: the modules are independent, and one name
             # declared in two (president, Senators, Elect) is two things. A diagram of no one module (A1) links a
             # name to the one other diagram that anchors it, or else to the one module that defines it.
-            if key in self._sources and self.module:
+            if key in self._sources and self.own:
                 return self._sources[key], "ext"
-            if not self.module:
-                homes = [f for f in sorted(ANCHORS_OF) if key in ANCHORS_OF[f] and f != POSTERS.get(self.ident)]
+            if not self.own:
+                scope = [POSTERS.get(p) for p in POSTER_SCOPE.get(self.ident, POSTERS)]
+                homes = [f for f in sorted(ANCHORS_OF) if key in ANCHORS_OF[f] and f != POSTERS.get(self.ident)
+                         and f in scope]
                 if len(homes) == 1:
                     return f"{homes[0]}#{key}", "out"
                 if key in self._sources:
@@ -737,7 +766,9 @@ class Canvas:
         a run naming the group it is drawn in, are left alone. Plain href, SVG's own <a> inside <text>; no glyph is
         added, so the measured widths and the overlap check are unchanged."""
         import corpus
-        self._sources = corpus.source_links(self.module, self.pin or corpus.PIN_COMMIT)
+        self._sources = corpus.source_links(self.module, self.pin or corpus.PIN_COMMIT,
+                                            own=self.own if (self.reads or len(self.own) > 1) else None,
+                                            reads=self.reads)
         text = "\n".join(self.out)
         stack, out, pos = [], [], 0
         for m in self._TOKEN.finditer(text):

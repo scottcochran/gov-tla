@@ -36,15 +36,19 @@ ci = ".github/workflows/diagrams.yml"   # regenerates under Python 3.9 and fails
 # reads. B1: INERT_SENTENCE, ASSESS_SENTENCE. B3: LIVE_OVERRIDES, TWO_AGENCIES, NOT_PROVED_ROWS. B4: README_SHAPE,
 # ACTIONS, CONFS, NODE_ORDER. B6: EARLIER, TWO_MEASURES. B7: README_SHAPE, STAGES, ACTIONS, CHECKS, WITNESS_SPLIT,
 # EARLIER. B8: README_SHAPE, HEADER_SHAPE, PROOF_HEADER_SHAPE, ACTIONS, ROW_SECTIONS, FAILS_WITHOUT_NORM, LIVENESS,
-# THEOREMS_WITH_NORM, THEOREMS_WITHOUT_NORM_NAMED, NOT_WITHOUT_NORM, NO_CLAIM.
+# THEOREMS_WITH_NORM, THEOREMS_WITHOUT_NORM_NAMED, NOT_WITHOUT_NORM, NO_CLAIM. B9 and C1 to C5 record many more,
+# listed in each module's docstring and in diagrams/README.md § What is checked; the ones named here are those that
+# say which modules join and how: C1's JOINS and KIND, corpus.py's MAPPINGS and SPIKES, C4's WITH, C5's HOLDING and
+# VIOLATED.
 expected_names = ["RESULTS", "MODULES", "README_HEAD", "README_SHAPE", "INERT_SENTENCE", "ASSESS_SENTENCE",
                   "ACTIONS", "CONFS", "NODE_ORDER", "EARLIER", "LIVE_OVERRIDES", "TWO_AGENCIES", "NOT_PROVED_ROWS",
                   "TWO_MEASURES", "STAGES", "CHECKS", "WITNESS_SPLIT", "HEADER_SHAPE", "PROOF_HEADER_SHAPE",
                   "ROW_SECTIONS", "FAILS_WITHOUT_NORM", "LIVENESS", "THEOREMS_WITH_NORM",
-                  "THEOREMS_WITHOUT_NORM_NAMED", "NOT_WITHOUT_NORM", "NO_CLAIM"]
+                  "THEOREMS_WITHOUT_NORM_NAMED", "NOT_WITHOUT_NORM", "NO_CLAIM", "MAPPINGS", "SPIKES", "JOINS",
+                  "KIND", "WITH", "HOLDING", "VIOLATED"]
 # The expected_names whose change makes a release MINOR: a diagram then reads another results file, or the family
 # another set of modules. A change to the others is reported, and is PATCH unless something else moved.
-minor_names = ["RESULTS", "MODULES"]
+minor_names = ["RESULTS", "MODULES", "MAPPINGS", "SPIKES"]
 
 [pins]
 file = "diagrams/gov-tla/src/corpus.py"
@@ -72,6 +76,11 @@ repo = "scottcochran/gov-tla"
 [[pins.commit]]
 name = "PIN_NORMS"
 what = "the commit B8 is drawn against, and A1 amended against (PR #36, GovernmentNorms.tla); their links out open it"
+repo = "scottcochran/gov-tla"
+
+[[pins.commit]]
+name = "PIN_COMPOSITION"
+what = "the commit B9 and C1 to C5 are drawn against (PR #40, the kernel, the mappings and the spike); their links out open it"
 repo = "scottcochran/gov-tla"
 
 [links]
