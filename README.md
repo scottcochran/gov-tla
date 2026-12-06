@@ -69,7 +69,6 @@ practice.
 | `Constitution.tla` | 302 | 19 | 14 | 1,092 |
 | `Judiciary.tla` | 451 | 23 | 12 | 2,150 |
 | `Executive.tla` | 209 | 14 | 19 | 814 |
-| `Executive_A1.tla` | 213 | 14 | 23 | 817 |
 | `Government.tla` | 566 | 14 | 15 | 1,563 |
 | `Elections.tla` | 579 | 24 | 24 | 1,145 |
 | `SenateRules.tla` | 53 | 4 | 8 | 201 |
@@ -83,7 +82,9 @@ obligations, all as expected and all proved.
 
 `Executive_A1.tla` is a successor to `Executive.tla`, which is frozen: an
 incumbent can be re-elected, a Vice President can leave office, and an
-impeachment does not wait for an earlier trial to end.
+impeachment does not wait for an earlier trial to end. It has 213 TLC rows,
+14 mutations, 23 witnesses and 817 proof obligations, all as expected and
+all proved.
 
 `Combined.tla` runs `Constitution.tla`, `Executive_A1.tla` and
 `Judiciary.tla` together over one President, one Vice President, one set
