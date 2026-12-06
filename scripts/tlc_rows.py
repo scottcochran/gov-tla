@@ -2,11 +2,11 @@
 """Run a module's TLC row list and write its dated results file.
 
 usage: scripts/tlc_rows.py rows/<Module>-rows.txt [-j N] [--only a,b] [--timeout S]
-                           [--dry-run | --out PATH]
+                           [--no-share] [--dry-run | --out PATH]
 
 The row list is the only input. Its header comments give the module, a title,
 the prose expectation, the default constants and any extra .cfg lines; each
-row names one TLC run and the verdict it must give:
+row names one check and the verdict it must give:
 
     # module: Constitution
     # title: Constitution.tla - the procedural core of Articles I, II and V
@@ -22,6 +22,15 @@ COUNTEREXAMPLE, DEADLOCK (DEADLOCK rows only) or NO-ERROR-SAMPLED (SIMULATE
 rows only). KEY=value pairs override a constant (Persons={p1,p2}, no spaces),
 or set states=N (assert the exact distinct-state count), depth=D, num=N,
 seed=S (SIMULATE rows), or constraint=Op (add CONSTRAINT Op for this row).
+
+Rows expected to hold that differ only in the property share one TLC run:
+INVARIANT or PROPERTY rows, of the same kind, with the same Mut, spec,
+constants and constraint. They reach the same states, so a run that finds no
+error gives each the verdict and the count it would get alone. A shared run
+that reports anything else is discarded and its rows are run one at a time.
+A row expected to be violated always runs alone, because TLC stops at the
+first violation. --no-share runs every row alone; the results file is the
+same either way.
 
 Every row runs with -workers 1 so a counterexample row's state count is
 reproducible; PROPERTY rows add -fp 0 for the same reason; INVARIANT and
@@ -191,7 +200,32 @@ def default_consts(meta):
     return out
 
 
-def run_row(module, meta, row, timeout=None):
+def share_key(row):
+    """Rows with the same key reach the same states and may share one TLC run; None for a row that runs alone.
+    Only rows expected to hold share: TLC stops at the first violation, so a violated row needs its own run.
+    INVARIANT and PROPERTY rows are kept apart, so each still runs with exactly the flags its kind has alone."""
+    if row["kind"] not in ("INVARIANT", "PROPERTY") or row["exp"] != "HOLDS":
+        return None
+    return (row["mut"], row["spec"], row["kind"], tuple(sorted(row["consts"].items())),
+            tuple(sorted((k, v) for k, v in row["opts"].items() if k != "states")))
+
+
+def run_shared(module, meta, group, timeout=None):
+    """One TLC run for a group of rows with the same share_key, checking every row's property at once.
+    A run with no error says each property holds, over the same states, so each row gets the verdict and the
+    count it would get alone. Anything else (a violation, an error) says nothing about the other rows, and the
+    whole group is run again one row at a time. Returns one run_row result per row."""
+    if len(group) > 1:
+        verdict, states, ok, out = run_row(module, meta, group[0], timeout, shared=group[1:])
+        if verdict == "TIMEOUT":
+            return [("TIMEOUT", "", False, "")] * len(group)
+        if verdict == "HOLDS":
+            return [(verdict, states, "states" not in r["opts"] or states == r["opts"]["states"], "")
+                    for r in group]
+    return [run_row(module, meta, r, timeout) for r in group]
+
+
+def run_row(module, meta, row, timeout=None, shared=()):
     tmp = tempfile.mkdtemp(prefix=f"tlc_{row['name']}_")
     try:
         consts = dict(default_consts(meta))
@@ -203,7 +237,8 @@ def run_row(module, meta, row, timeout=None):
         cfg += meta["cfg"]
         if "constraint" in row["opts"]:
             cfg.append(f"CONSTRAINT {row['opts']['constraint']}")
-        cfg.append(("PROPERTY " if row["kind"] == "PROPERTY" else "INVARIANT ") + row["prop"])
+        for r in [row] + list(shared):
+            cfg.append(("PROPERTY " if r["kind"] == "PROPERTY" else "INVARIANT ") + r["prop"])
         # TLC runs on a copy of the module chain in the temp directory, so the
         # trace files it writes after a counterexample never land in the tree.
         for m in module_chain(module):
@@ -280,6 +315,7 @@ def main(argv):
     timeout = None
     out_path = None
     dry = "--dry-run" in argv
+    no_share = "--no-share" in argv
     for i, a in enumerate(argv):
         if a == "-j":
             jobs = int(argv[i + 1]); args.remove(argv[i + 1])
@@ -307,17 +343,21 @@ def main(argv):
         raise SystemExit(f"{JAR} is sha256 {jar_sha}, not the pin in tools/TLC-PIN; "
                          "set TLC_UNPINNED=1 to run it anyway")
 
+    groups = {}
+    for i, r in enumerate(rows):
+        key = None if no_share else share_key(r)
+        groups.setdefault(("alone", i) if key is None else key, []).append(i)
     results = [None] * len(rows)
     with cf.ThreadPoolExecutor(max_workers=jobs) as ex:
-        futs = {ex.submit(run_row, module, meta, r, timeout): i for i, r in enumerate(rows)}
+        futs = {ex.submit(run_shared, module, meta, [rows[i] for i in idx], timeout): idx
+                for idx in groups.values()}
         for fut in cf.as_completed(futs):
-            i = futs[fut]
-            verdict, states, ok, out = fut.result()
-            results[i] = (verdict, states, ok)
-            print(format_row(rows[i], verdict, states, ok), flush=True)
-            if out:
-                tail = [l for l in out.rstrip().splitlines() if "JAVA_TOOL_OPTIONS" not in l]
-                print("\n".join(tail[-30:]), file=sys.stderr)
+            for i, (verdict, states, ok, out) in zip(futs[fut], fut.result()):
+                results[i] = (verdict, states, ok)
+                print(format_row(rows[i], verdict, states, ok), flush=True)
+                if out:
+                    tail = [l for l in out.rstrip().splitlines() if "JAVA_TOOL_OPTIONS" not in l]
+                    print("\n".join(tail[-30:]), file=sys.stderr)
 
     bad = [r["name"] for r, (v, s, ok) in zip(rows, results) if not ok]
     errors = [r["name"] for r, (v, s, ok) in zip(rows, results) if v == "ERROR"]
