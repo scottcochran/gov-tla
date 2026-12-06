@@ -58,3 +58,5 @@ w-twooffices    none          Spec  INVARIANT NeverTwoOffices    COUNTEREXAMPLE
 w-nomineebarred none          Spec  INVARIANT NeverNomineeBarred COUNTEREXAMPLE
 w-twotrials     none          Spec  INVARIANT NeverTwoTrials     COUNTEREXAMPLE
 w-triedafter    none          Spec  INVARIANT NeverTriedAfterLeaving COUNTEREXAMPLE
+w-impeachedin   none          Spec  INVARIANT NeverImpeachedInOffice COUNTEREXAMPLE
+w-convictedtwo  none          Spec  PROPERTY  NeverConvictedOfTwo COUNTEREXAMPLE

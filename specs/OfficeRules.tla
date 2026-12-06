@@ -58,6 +58,11 @@
 (*   NeverTriedAfterLeaving  someone awaits trial who holds no office (he  *)
 (*                       resigned after the House impeached: Belknap,      *)
 (*                       1876, is the nearest case).                       *)
+(*   NeverImpeachedInOffice  someone awaits trial and still holds an       *)
+(*                       office: impeachment alone removes no one.         *)
+(*   NeverConvictedOfTwo a step convicts someone who holds two offices at  *)
+(*                       once, the case in which "removed from Office" is  *)
+(*                       read as every office. An action property.         *)
 (*                                                                         *)
 (* ABSTRACTED. How an office is filled, and by whom (no President is       *)
 (* needed to nominate); votes; sessions and recess appointments (a recess  *)
@@ -195,6 +200,10 @@ NeverTwoOffices    == \A x, y \in holds : x[1] = y[1] => x[2] = y[2]
 NeverNomineeBarred == \A x \in pending : x[1] \notin disqualified
 NeverTwoTrials     == \A p, q \in impeached : p = q
 NeverTriedAfterLeaving == impeached \subseteq Holders
+NeverImpeachedInOffice == impeached \cap Holders = {}
+HoldsTwo(p) == \E x, y \in holds : x[1] = p /\ y[1] = p /\ x[2] # y[2]
+NeverConvictedOfTwo ==
+  [][\A p \in Persons, dq \in BOOLEAN : ~(Convict(p, dq) /\ HoldsTwo(p))]_vars
 
 \* TLC only: a nomination is made once, so the rows' state space is finite
 \* in practice (it is finite anyway; this cuts it).

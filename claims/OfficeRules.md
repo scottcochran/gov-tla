@@ -46,13 +46,13 @@ hypotheses the results files name. Neither says anything about whether the claim
 
 ### For the formal reviewer
 
-- Property: [`Incompatibility`](../specs/OfficeRules.tla#L181), a state predicate.
-- Guards: [`Compatible`](../specs/OfficeRules.tla#L112), [`MaySit`](../specs/OfficeRules.tla#L113). Steps they sit on: [`Move`](../specs/OfficeRules.tla#L123), [`Nominate`](../specs/OfficeRules.tla#L129), [`Consent`](../specs/OfficeRules.tla#L138), [`Convict`](../specs/OfficeRules.tla#L156).
+- Property: [`Incompatibility`](../specs/OfficeRules.tla#L186), a state predicate.
+- Guards: [`Compatible`](../specs/OfficeRules.tla#L117), [`MaySit`](../specs/OfficeRules.tla#L118). Steps they sit on: [`Move`](../specs/OfficeRules.tla#L128), [`Nominate`](../specs/OfficeRules.tla#L134), [`Consent`](../specs/OfficeRules.tla#L143), [`Convict`](../specs/OfficeRules.tla#L161).
 - Holds unmutated: row `k-incompat`.
 - Fails when its check is removed: `M_INCOMPAT` (row `inc-incompat`).
 - Witnesses TLC violates, so these states are reached: `NeverSeated` (row `w-seated`), `NeverNominated` (row `w-nominated`).
 - Proved: `IncompatibilityAlways`, assuming only that `M_INCOMPAT` is absent.
-- Evidence: [TLC](../results/OfficeRules-results-2026.12.04.txt), [TLAPS](../results/OfficeRules-proof-results-2026.12.04.txt), both made from `OfficeRules.tla` at sha256 `d61ea969efc6`.
+- Evidence: [TLC](../results/OfficeRules-results-2026.12.06.txt), [TLAPS](../results/OfficeRules-proof-results-2026.12.06.txt), both made from `OfficeRules.tla` at sha256 `bf103b4e0a1a`.
 
 **Cases no row checks**
 
@@ -94,13 +94,13 @@ None recorded.
 
 ### For the formal reviewer
 
-- Property: [`Disqualification`](../specs/OfficeRules.tla#L182), a state predicate.
-- Guards: [`Qualified`](../specs/OfficeRules.tla#L111), [`MaySit`](../specs/OfficeRules.tla#L113), [`StillQualified`](../specs/OfficeRules.tla#L114), [`Removed`](../specs/OfficeRules.tla#L116). Steps they sit on: [`Move`](../specs/OfficeRules.tla#L123), [`Nominate`](../specs/OfficeRules.tla#L129), [`Consent`](../specs/OfficeRules.tla#L138), [`Convict`](../specs/OfficeRules.tla#L156).
+- Property: [`Disqualification`](../specs/OfficeRules.tla#L187), a state predicate.
+- Guards: [`Qualified`](../specs/OfficeRules.tla#L116), [`MaySit`](../specs/OfficeRules.tla#L118), [`StillQualified`](../specs/OfficeRules.tla#L119), [`Removed`](../specs/OfficeRules.tla#L121). Steps they sit on: [`Move`](../specs/OfficeRules.tla#L128), [`Nominate`](../specs/OfficeRules.tla#L134), [`Consent`](../specs/OfficeRules.tla#L143), [`Convict`](../specs/OfficeRules.tla#L161).
 - Holds unmutated: row `k-disq`.
 - Fails when its check is removed: `M_DQ` (row `dq-disq`), `M_RECHECK` (row `re-disq`), `M_NO_REMOVAL` (row `nr-disq`).
 - Witnesses TLC violates, so these states are reached: `NeverDisqualified` (row `w-disqualified`), `NeverNomineeBarred` (row `w-nomineebarred`).
 - Proved: `DisqualificationAlways`, assuming only that `M_DQ` and `M_RECHECK` and `M_NO_REMOVAL` are absent.
-- Evidence: [TLC](../results/OfficeRules-results-2026.12.04.txt), [TLAPS](../results/OfficeRules-proof-results-2026.12.04.txt), both made from `OfficeRules.tla` at sha256 `d61ea969efc6`.
+- Evidence: [TLC](../results/OfficeRules-results-2026.12.06.txt), [TLAPS](../results/OfficeRules-proof-results-2026.12.06.txt), both made from `OfficeRules.tla` at sha256 `bf103b4e0a1a`.
 
 **Cases no row checks**
 
@@ -138,27 +138,27 @@ None recorded.
 - The votes are not modelled in this module: the House's vote to impeach and the two thirds of the Senate needed to convict (Art. I s.3 cl.6). Judiciary.tla models the Senate's vote (ConvictionVote, mutation M_CHASE).
 - Conviction alone does not keep the person out afterwards. Without disqualification the person may hold an office again by a later step (see OR-DISQ-01).
 - Nothing is said about who fills the vacancy.
+- Impeachment alone removes no one: a person may await trial and still hold an office (witness NeverImpeachedInOffice).
 
 **Where the model says more than the text quoted**
 
-- The convicted person is removed from every office held. Art. II s.4 says "removed from Office" and does not say which office when a person holds two. The model impeaches a person, not a person in an office, and reads removal as reaching all of that person's offices (module header: "Convict removes the convicted from every office"). One person holding two offices is reachable (witness NeverTwoOffices). The narrower reading is removal only from the office the impeachment concerned. This is a modelling choice, not a quoted rule.
+- The convicted person is removed from every office held. Art. II s.4 says "removed from Office" and does not say which office when a person holds two. The model impeaches a person, not a person in an office, and reads removal as reaching all of that person's offices (module header: "Convict removes the convicted from every office"). One person holding two offices is reachable (witness NeverTwoOffices), and so is the conviction of such a person (witness NeverConvictedOfTwo). The narrower reading is removal only from the office the impeachment concerned. This is a modelling choice, not a quoted rule.
 - A person who left office after being impeached may still be tried and convicted (witness NeverTriedAfterLeaving). The conviction then removes nothing and can only disqualify. Whether the Senate may try a former officer is contested (from memory; not looked up).
 - Every office the model follows is treated as a civil office. No military office is modelled.
 
 ### For the formal reviewer
 
-- Property: [`ConvictionRemoves`](../specs/OfficeRules.tla#L183), a flag raised by the violating step (keptOffice).
-- Guards: [`Removed`](../specs/OfficeRules.tla#L116). Steps they sit on: [`Convict`](../specs/OfficeRules.tla#L156).
+- Property: [`ConvictionRemoves`](../specs/OfficeRules.tla#L188), a flag raised by the violating step (keptOffice).
+- Guards: [`Removed`](../specs/OfficeRules.tla#L121). Steps they sit on: [`Convict`](../specs/OfficeRules.tla#L161).
 - Holds unmutated: row `k-removes`.
 - Fails when its check is removed: `M_NO_REMOVAL` (row `nr-removes`).
-- Witnesses TLC violates, so these states are reached: `NeverDisqualified` (row `w-disqualified`), `NeverTwoOffices` (row `w-twooffices`), `NeverTriedAfterLeaving` (row `w-triedafter`).
+- Witnesses TLC violates, so these states are reached: `NeverDisqualified` (row `w-disqualified`), `NeverTwoOffices` (row `w-twooffices`), `NeverTriedAfterLeaving` (row `w-triedafter`), `NeverImpeachedInOffice` (row `w-impeachedin`), `NeverConvictedOfTwo` (row `w-convictedtwo`).
 - Proved: `ConvictionRemovesAlways`, assuming only that `M_NO_REMOVAL` is absent.
-- Evidence: [TLC](../results/OfficeRules-results-2026.12.04.txt), [TLAPS](../results/OfficeRules-proof-results-2026.12.04.txt), both made from `OfficeRules.tla` at sha256 `d61ea969efc6`.
+- Evidence: [TLC](../results/OfficeRules-results-2026.12.06.txt), [TLAPS](../results/OfficeRules-proof-results-2026.12.06.txt), both made from `OfficeRules.tla` at sha256 `bf103b4e0a1a`.
 
 **Cases no row checks**
 
-- No row shows a person impeached and still in office, that is, that impeachment alone does not remove. It can be read off Impeach (the impeached must hold an office and the step leaves offices unchanged), but no witness checks it.
-- No row shows the conviction of a person who holds two offices at that moment. The two-office state and a conviction are each reached, by separate witnesses.
+None recorded.
 
 ### Review
 
@@ -201,13 +201,13 @@ None recorded.
 
 ### For the formal reviewer
 
-- Property: [`OnlyOfficersTried`](../specs/OfficeRules.tla#L184), a state predicate.
-- Guards: [`Impeachable`](../specs/OfficeRules.tla#L115). Steps they sit on: [`Impeach`](../specs/OfficeRules.tla#L147).
+- Property: [`OnlyOfficersTried`](../specs/OfficeRules.tla#L189), a state predicate.
+- Guards: [`Impeachable`](../specs/OfficeRules.tla#L120). Steps they sit on: [`Impeach`](../specs/OfficeRules.tla#L152).
 - Holds unmutated: row `k-tried`.
 - Fails when its check is removed: `M_INCOMPAT` (row `inc-tried`), `M_BLOUNT` (row `bl-tried`).
 - Witnesses TLC violates, so these states are reached: `NeverTwoTrials` (row `w-twotrials`), `NeverTriedAfterLeaving` (row `w-triedafter`).
 - Proved: `OnlyOfficersTriedAlways`, assuming only that `M_INCOMPAT` and `M_BLOUNT` are absent.
-- Evidence: [TLC](../results/OfficeRules-results-2026.12.04.txt), [TLAPS](../results/OfficeRules-proof-results-2026.12.04.txt), both made from `OfficeRules.tla` at sha256 `d61ea969efc6`.
+- Evidence: [TLC](../results/OfficeRules-results-2026.12.06.txt), [TLAPS](../results/OfficeRules-proof-results-2026.12.06.txt), both made from `OfficeRules.tla` at sha256 `bf103b4e0a1a`.
 
 **Cases no row checks**
 
