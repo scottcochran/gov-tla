@@ -35,7 +35,7 @@ are instantiated or copied and not edited
 | Module | TLC rows | Obligations | Flip tests |
 |---|---|---|---|
 | `Executive_A1.tla` | 213, all as expected | 817, all proved | 3, all as required |
-| `Combined.tla` | 55, all as expected | 1,692, all proved | running |
+| `Combined.tla` | 55, all as expected | 1,692, all proved | 3, all as required |
 
 The plan recommended against a successor module (its D7) and against
 proving the modules in company (its D8). Both were done, at the
@@ -250,7 +250,7 @@ are long.
 | `results/Combined-results-2026.12.06.txt` | 55 rows, all as expected |
 | `results/Combined-proof-results-2026.12.05.txt` | 1,692 obligations, all proved |
 | Flip tests, `Executive_A1_proof.tla` | 3 run, all as required |
-| Flip tests, `Combined_proof.tla` | **running** |
+| Flip tests, `Combined_proof.tla` | 3 run, all as required |
 
 **Rows of `Combined.tla`** (base constants: 468,276 states unmutated).
 
@@ -292,8 +292,12 @@ it.
 
 - `Executive_A1_proof.tla`: `M_SAMEPERSON`, `M_PLACEMEN` and `M_DISQUAL`,
   each as required.
-- `Combined_proof.tla`: `M_SEPARATE_TRIALS`, `M_INCOMPAT` and `M_DQ` are
-  running as this is written.
+- `Combined_proof.tla`: three run, each as required. `M_SEPARATE_TRIALS`
+  (94 hypotheses) fails in the three step lemmas `StepC`, `StepX` and
+  `StepJ`, on which everything else rests. `M_INCOMPAT` (8) fails in
+  `C_IncompatPW`, `C_CongressNotImpeachable` and `J_InvCongress`.
+  `M_DQ` (2) fails in `C_DisqPW`. Each also fails in the `Mut = "none"`
+  corollaries, as any flip does.
 
 Flip tests print a line and write no file, as for every module here.
 
