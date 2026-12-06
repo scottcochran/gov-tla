@@ -83,6 +83,11 @@ name = "PIN_COMPOSITION"
 what = "the commit B9 and C1 to C5 are drawn against, and A1 amended against (the kernel, the mappings and the spike, with the records corrected); their links out open it"
 repo = "scottcochran/gov-tla"
 
+[[pins.commit]]
+name = "PIN_KERNEL_WITNESSES"
+what = "the commit B9, C1, C4 and C5 are amended against (two witnesses in OfficeRules.tla, and the results files of 2026.12.06); their links out open it"
+repo = "scottcochran/gov-tla"
+
 [links]
 # Every link to another diagram names an anchor; every anchored card, list and header carries a halo (class
 # rd-target), and every anchored row is class rd-row, each shown by the style while it is the target. Every link out

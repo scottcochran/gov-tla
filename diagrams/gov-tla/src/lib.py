@@ -81,6 +81,10 @@ ACCENTS = {
 # B9 and C1 to C5, drawn against the commit that corrects the records (corpus.PIN_COMPOSITION): the kernel, the
 # mappings and the spike.
 STATE_COMPOSITION = "State of record: gov-tla at 3679df4 (2026.12.05), tracked files only"
+STATE_KERNEL_WITNESSES = "State of record: gov-tla at 07b7d9c (2026.12.06), tracked files only"
+AMENDED_KERNEL_WITNESSES = ("amended 2026.12.06: OfficeRules.tla has two more witnesses, NeverImpeachedInOffice and "
+                            "NeverConvictedOfTwo, so 40 rows and 9 witnesses; the kernel and the four modules that "
+                            "instantiate it have results files of 2026.12.06")
 
 STATUS = {
     # key: (label, accent, dash). The words are the README's (How the specs are written and checked):

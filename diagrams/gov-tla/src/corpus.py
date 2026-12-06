@@ -38,17 +38,17 @@ RESULTS = {
     "GovernmentNorms": ("results/GovernmentNorms-results-2026.12.04b.txt",
                         "results/GovernmentNorms-proof-results-2026.12.04c.txt"),
     # The kernel, the mappings and the spike (README, below its summary table). A spike has no proof results file.
-    "OfficeRules": ("results/OfficeRules-results-2026.12.04.txt", "results/OfficeRules-proof-results-2026.12.04.txt"),
+    "OfficeRules": ("results/OfficeRules-results-2026.12.06.txt", "results/OfficeRules-proof-results-2026.12.06.txt"),
     "SenateRulesToConstitution": ("results/SenateRulesToConstitution-results-2026.12.05.txt",
                                   "results/SenateRulesToConstitution-proof-results-2026.12.05.txt"),
-    "ConstitutionToOfficeRules": ("results/ConstitutionToOfficeRules-results-2026.12.04.txt",
-                                  "results/ConstitutionToOfficeRules-proof-results-2026.12.04.txt"),
-    "ExecutiveToOfficeRules": ("results/ExecutiveToOfficeRules-results-2026.12.04.txt",
-                               "results/ExecutiveToOfficeRules-proof-results-2026.12.04.txt"),
-    "JudiciaryToOfficeRules": ("results/JudiciaryToOfficeRules-results-2026.12.04.txt",
-                               "results/JudiciaryToOfficeRules-proof-results-2026.12.04.txt"),
-    "OfficeRulesToGovernment": ("results/OfficeRulesToGovernment-results-2026.12.05.txt",
-                                "results/OfficeRulesToGovernment-proof-results-2026.12.05.txt"),
+    "ConstitutionToOfficeRules": ("results/ConstitutionToOfficeRules-results-2026.12.06.txt",
+                                  "results/ConstitutionToOfficeRules-proof-results-2026.12.06.txt"),
+    "ExecutiveToOfficeRules": ("results/ExecutiveToOfficeRules-results-2026.12.06.txt",
+                               "results/ExecutiveToOfficeRules-proof-results-2026.12.06.txt"),
+    "JudiciaryToOfficeRules": ("results/JudiciaryToOfficeRules-results-2026.12.06.txt",
+                               "results/JudiciaryToOfficeRules-proof-results-2026.12.06.txt"),
+    "OfficeRulesToGovernment": ("results/OfficeRulesToGovernment-results-2026.12.06.txt",
+                                "results/OfficeRulesToGovernment-proof-results-2026.12.06.txt"),
     "NPVICToElections": ("results/NPVICToElections-results-2026.12.05b.txt", None),
 }
 
@@ -76,6 +76,11 @@ PIN_NORMS = "c11baa12473b38e404ec8092bc7cc20fc4fb538d"
 # row lists, newest results files (2026.12.04 and 2026.12.05), README sections and findings. They were first drawn
 # against 67e83a1, the merge of PR #40, and no release holds that drawing. It descends from PIN_NORMS.
 PIN_COMPOSITION = "3679df4202f07a4b7669bdf1d45691011afe117d"
+# B9, C1, C4 and C5 are amended against the commit that adds two witnesses to OfficeRules.tla (NeverImpeachedInOffice
+# and NeverConvictedOfTwo): it holds the module, its row list of 40 rows, and the results files of 2026.12.06 for the
+# kernel and the four modules that instantiate it, whose digest lines name the module as it now is. It descends from
+# PIN_COMPOSITION.
+PIN_KERNEL_WITNESSES = "07b7d9ca4178ca19c4b365aa3b55fe353c87d329"
 
 
 def blob(pin=PIN_COMMIT):
