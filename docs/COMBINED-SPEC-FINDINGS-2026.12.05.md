@@ -248,7 +248,7 @@ are long.
 | `results/Executive_A1-results-2026.12.05.txt` | 213 rows, all as expected |
 | `results/Executive_A1-proof-results-2026.12.05.txt` | 817 obligations, all proved |
 | `results/Combined-results-2026.12.06.txt` | 55 rows, all as expected |
-| `results/Combined-proof-results-2026.12.05.txt` | 1,692 obligations, all proved |
+| `results/Combined-proof-results-2026.12.06.txt` | 1,692 obligations, all proved |
 | Flip tests, `Executive_A1_proof.tla` | 3 run, all as required |
 | Flip tests, `Combined_proof.tla` | 3 run, all as required |
 
