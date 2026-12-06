@@ -34,8 +34,8 @@ are instantiated or copied and not edited
 
 | Module | TLC rows | Obligations | Flip tests |
 |---|---|---|---|
-| `Executive_A1.tla` | 213, all as expected | 817, all proved | see §10 |
-| `Combined.tla` | see §10 | 1,692, all proved | see §10 |
+| `Executive_A1.tla` | 213, all as expected | 817, all proved | 3, all as required |
+| `Combined.tla` | 55, all as expected | 1,692, all proved | running |
 
 The plan recommended against a successor module (its D7) and against
 proving the modules in company (its D8). Both were done, at the
@@ -210,8 +210,10 @@ it here:
 Neither is a fault. Both say the combined model is stricter than each
 part, and that a mutation row in one module is not evidence about the
 combination. The first is at the base constants, which give
-`Constitution.tla` no appointed office of its own; a row with one office
-(`o-noremoval`) is in the list to see whether it then shows (§10).
+`Constitution.tla` no appointed office of its own; with one office
+(row `o-noremoval`) `M_NO_REMOVAL` does break `KRefines`, because the
+convicted officer then stays in an office only `Constitution.tla` holds.
+`M_NOIMPEACH` has no such row.
 
 ---
 
@@ -245,33 +247,55 @@ are long.
 |---|---|
 | `results/Executive_A1-results-2026.12.05.txt` | 213 rows, all as expected |
 | `results/Executive_A1-proof-results-2026.12.05.txt` | 817 obligations, all proved |
+| `results/Combined-results-2026.12.06.txt` | 55 rows, all as expected |
 | `results/Combined-proof-results-2026.12.05.txt` | 1,692 obligations, all proved |
-| `results/Combined-results-2026.12.05.txt` | **not yet written**; see below |
-| Flip tests | **not yet complete**; see below |
+| Flip tests, `Executive_A1_proof.tla` | 3 run, all as required |
+| Flip tests, `Combined_proof.tla` | **running** |
 
-**Rows of `Combined.tla`.** The row list has 55 rows. A dry run has
-observed 27 of them; the other 28 are running as this is written. No
-results file exists until one run covers all 55, so every verdict below
-is an observation, not yet a committed result.
+**Rows of `Combined.tla`** (base constants: 468,276 states unmutated).
 
-- Observed and as expected: `KRefines`, `KSafety`, `CSafety`, `XSafety`
-  and `JSafety` hold unmutated (468,276 states); the three `...Refines`
-  rows are violated; `M_INCOMPAT` and `M_DQ` break `KSafety` and
-  `KRefines`; `M_SAME_PERSON` keeps both and breaks `XSafety` and
-  `CSafety`; `M_VP_RECHECK` and `M_BLOUNT` break `KRefines`; `M_XXII` and
-  `M_CONVICT_VOTE` keep it.
-- Observed and not as first written (the list is corrected): `CSafety`
-  under `M_SEPARATE_TRIALS` (§7), `M_NO_REMOVAL` and `M_NOIMPEACH` (§8).
-- Not yet observed: six more single-module mutations, the four rows with
-  one appointed office, all fifteen witnesses, and the two
-  `NeverConvictsBoth` rows (the plan's F6: one person convicted in both
-  elected offices). The plan's F6, F7 and F8 therefore rest on the
-  scratch runs the plan reported, not on a row.
+- `KRefines`, `KSafety`, `CSafety`, `XSafety` and `JSafety` hold
+  unmutated. `CRefines`, `XRefines` and `JRefines` are violated.
+- `M_SEPARATE_TRIALS` breaks all four safeties and `KRefines` (§7).
+  `M_INCOMPAT` and `M_DQ` break `KSafety` and `KRefines`.
+  `M_SAME_PERSON` keeps both and breaks `XSafety` and `CSafety`.
+- Of the twelve single-module mutations run against `KRefines`,
+  `M_VP_RECHECK` and `M_BLOUNT` break it and ten keep it. Eight of the
+  ten mutate a rule the kernel does not have; `M_NO_REMOVAL` and
+  `M_NOIMPEACH` are the two of §8.
+- With one appointed office and no agency (214,074 states): `KRefines`
+  and `KSafety` hold; `M_CONSENT_RECHECK` and `M_NO_REMOVAL` break
+  `KRefines`; `M_PRO_FORMA` keeps it.
+- All fifteen witnesses are reached, among them a person in two branches,
+  a judge who is President, an agency head who is Vice President, two
+  trials open at once, and trials of officers of different modules open
+  together.
+- `NeverConvictsBoth` holds, unmutated and under `M_SAME_PERSON`: one
+  person holding both elected offices is never convicted. The two
+  modules disagree on who succeeds, so the joint step is never enabled.
+  This is the plan's F6, now a row. It is a gap in the model, not a rule.
 
-**Flip tests.** Three on `Executive_A1_proof.tla` are running. None has
-been run on `Combined_proof.tla`; each is a full clean run of the prover.
+Three expectations in the row list were wrong when first written and
+were corrected from a dry run before the results file was generated:
+`CSafety` under `M_SEPARATE_TRIALS` (§7), and `M_NO_REMOVAL` and
+`M_NOIMPEACH` at the base constants (§8).
 
-This section will be replaced by the counts when the runs finish.
+The one-office rows were first written with the agency kept. Each then
+explored about five million states (`KSafety` held there, 5,059,572
+states, in a dry run), and the list could not finish in one run. They
+now drop the agency. No committed row has an appointed office and an
+agency together.
+
+**Flip tests.** A flip turns one `Mut # "M_X"` hypothesis into
+`Mut = "M_X"` and requires the proof to fail in a statement that carried
+it.
+
+- `Executive_A1_proof.tla`: `M_SAMEPERSON`, `M_PLACEMEN` and `M_DISQUAL`,
+  each as required.
+- `Combined_proof.tla`: `M_SEPARATE_TRIALS`, `M_INCOMPAT` and `M_DQ` are
+  running as this is written.
+
+Flip tests print a line and write no file, as for every module here.
 
 ---
 
@@ -293,5 +317,7 @@ This section will be replaced by the counts when the runs finish.
   eligible persons, one agency, one court of one seat, and no bills,
   amendments, treaties or cases. The proofs do not depend on them; the
   refinement check and the witnesses do.
-- **`README.md`'s module tables** still describe `Executive.tla` and do
-  not yet list the two new modules.
+- **`README.md` lists the two modules but has no section for either**,
+  as it has for the others.
+- **Most mutations of the three modules have no flip test here**, and
+  the one-office rows have no agency (§10).
