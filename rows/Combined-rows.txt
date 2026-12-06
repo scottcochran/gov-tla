@@ -13,7 +13,7 @@
 #
 # Constants: one Representative, one Senator, two persons eligible to be President; one agency under one charter
 # (an executive department); one court of one seat; no bills, amendments, treaties, cases or Constitution.tla offices
-# (the o- rows add one office). CONSTRAINT QuietBound: Constitution.tla's bound on elections, and no war or pardon,
+# (the o- rows add one office and drop the agency, to keep them small). CONSTRAINT QuietBound: Constitution.tla's bound on elections, and no war or pardon,
 # which have no constant to switch them off.
 # const: Persons = {h1, s1, p1, p2}
 # const: House = {h1}
@@ -76,7 +76,7 @@ x-actwhilefilled M_ACTWHILEFILLED   Spec  PROPERTY  KRefines  HOLDS
 j-chase          M_CHASE            Spec  PROPERTY  KRefines  HOLDS
 j-confirmrecheck M_CONFIRM_RECHECK  Spec  PROPERTY  KRefines  HOLDS
 j-chiefrecheck   M_CHIEF_RECHECK    Spec  PROPERTY  KRefines  HOLDS
-# --- with one Constitution.tla office
+# --- with one Constitution.tla office and no agency (with the agency each row is about five million states)
 o-refines        none               Spec  PROPERTY  KRefines  HOLDS           Offices={o1} Agencies={}
 o-safety         none               Spec  INVARIANT KSafety   HOLDS           Offices={o1} Agencies={}
 o-consentrecheck M_CONSENT_RECHECK  Spec  PROPERTY  KRefines  COUNTEREXAMPLE  Offices={o1} Agencies={}

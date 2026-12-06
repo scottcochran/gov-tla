@@ -5,6 +5,12 @@ it is done · follows `docs/COMPOSITION-PLAN-2026.12.04.md` §10.3 and
 `docs/ASSESSMENT.md` ("What would settle it", item 2) · drafted by Claude
 against commit `d582acd` on `main`
 
+**What was done (2026.12.06).** Stages 1 and 2 were carried out, and so
+were two things this plan recommended against (D7, a successor of
+`Executive.tla`; D8, proving the modules in company). The outcome is in
+[`COMBINED-SPEC-FINDINGS-2026.12.05.md`](COMBINED-SPEC-FINDINGS-2026.12.05.md).
+The plan below is as first written.
+
 ---
 
 ## 1. Goal
