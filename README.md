@@ -1113,7 +1113,9 @@ python3 scripts/proof_sync.py                               # IN SYNC / STALE fo
   hold that differ only in the property share one TLC run, since they
   reach the same states; a row expected to be violated runs alone, and so
   does every row of a shared run that reports anything but no error.
-  `--no-share` runs every row alone, and the results file is the same. The script writes
+  `--no-share` runs every row alone, and the results file is the same. The measurements are in
+  [`docs/SHARED-RUNS-FINDINGS-2026.12.06.md`](docs/SHARED-RUNS-FINDINGS-2026.12.06.md).
+  The script writes
   the dated results file only if every row is as expected, and never
   overwrites one. A rerun that reproduces a file says so; one that
   differs is written beside it with a letter suffix. `--timeout S` stops
