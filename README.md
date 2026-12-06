@@ -80,6 +80,22 @@ states once the office rules three of the others each state for
 themselves. It has 38 TLC rows, 5 mutations, 7 witnesses and 217 proof
 obligations, all as expected and all proved.
 
+`Executive_A1.tla` is a successor to `Executive.tla`, which is frozen: an
+incumbent can be re-elected, a Vice President can leave office, and an
+impeachment does not wait for an earlier trial to end. It has 213 TLC rows,
+14 mutations, 23 witnesses and 817 proof obligations, all as expected and
+all proved.
+
+`Combined.tla` runs `Constitution.tla`, `Executive_A1.tla` and
+`Judiciary.tla` together over one President, one Vice President, one set
+of impeached and disqualified persons and one session of Congress. It has
+55 TLC rows, all as expected, and 1,692 proof obligations, all proved:
+every safety property of the three modules, proved of the combined
+behaviour, and the kernel's office rules over every office of all three.
+That the combination refines `OfficeRules.tla` is checked and not proved.
+The findings are in
+[`docs/COMBINED-SPEC-FINDINGS-2026.12.05.md`](docs/COMBINED-SPEC-FINDINGS-2026.12.05.md).
+
 A mapping relates two modules and has no mutations of its own: its rows
 run the mapped module's.
 

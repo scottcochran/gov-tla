@@ -45,6 +45,8 @@ JOINS = {
 }
 # The one module that extends another and instantiates none (A1 and B8 draw it; here it is one grey arrow).
 EXTENDS_ONLY = {"GovernmentNorms": "Government"}
+# A module the diagram does not draw yet, with what it instantiates, so that the read below still fails when it moves.
+NOT_DRAWN = {"Combined": ([], ["Constitution", "Executive_A1", "Judiciary", "OfficeRules"])}
 KIND = {"SenateRulesToConstitution": "refinement", "ConstitutionToOfficeRules": "refinement",
         "ExecutiveToOfficeRules": "refinement", "JudiciaryToOfficeRules": "refinement",
         "OfficeRulesToGovernment": "table", "NPVICToElections": "spike"}
@@ -170,7 +172,7 @@ def read_joins():
         out[p.stem] = (names, sorted(set(re.findall(r"\bINSTANCE\s+(\w+)", code))))
     for m, (ext, inst) in out.items():
         want = ([JOINS[m][0]], [JOINS[m][1]]) if m in JOINS else \
-            ([EXTENDS_ONLY[m]], []) if m in EXTENDS_ONLY else ([], [])
+            ([EXTENDS_ONLY[m]], []) if m in EXTENDS_ONLY else NOT_DRAWN.get(m, ([], []))
         if (ext, inst) != want:
             raise C.CorpusError(f"specs/{m}.tla: EXTENDS {ext} and INSTANCE {inst}, where the diagram records "
                                 f"{want}")
