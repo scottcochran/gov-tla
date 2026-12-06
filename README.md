@@ -132,6 +132,16 @@ What is **not** proved, and why:
 For a self-assessment by Claude of what these specs and proofs are, and
 are not, good for, see [`docs/ASSESSMENT.md`](docs/ASSESSMENT.md).
 
+[`claims/`](claims/README.md) is a pilot claim register. For each of
+`OfficeRules.tla`'s four properties it states the legal proposition the
+property stands for as one sentence, quotes the text relied on from a
+pinned print, and says where the claim stops and where the model says
+more than the text. It then names the rows and the theorem that check the
+property. [`claims/OfficeRules.md`](claims/OfficeRules.md) is the page a
+legal reviewer reads. No lawyer has read any record: each one's legal
+review is `none`, and the legal fields are a modeller's reading.
+`scripts/claims_check.py` fails when the module changes under a record.
+
 ## Modules
 
 The modules, their `.cfg` files and the proof modules are in

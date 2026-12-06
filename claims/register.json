@@ -1,0 +1,290 @@
+{
+ "drafted": "2026-12-06",
+ "drafting": "Drafted by Claude (Claude Code, model claude-fable-5-2) at the maintainer's request. Every quote was matched against the pinned file by scripts/claims_check.py --fetch. Everything else in a record's legal fields (scope, reasoning, stops, beyond_the_text) is a modeller's reading. Where a statement about practice, precedent or scholarship says \"from memory\", it was not looked up. No lawyer has read any record.",
+ "sources": [
+  {
+   "id": "const-hdoc-110-50",
+   "title": "The Constitution of the United States of America, As Amended",
+   "citation": "H. Doc. 110-50 (2007)",
+   "note": "The same file, at the same sha256, that norms/sources.json pins as const-amend-22.",
+   "files": [
+    {
+     "key": "pdf",
+     "url": "https://www.govinfo.gov/content/pkg/CDOC-110hdoc50/pdf/CDOC-110hdoc50.pdf",
+     "pin": "bytes",
+     "retrieved": "2026-12-06",
+     "sha256": "7f29c4a79e310cc7bcee5f3fd07fb1367e463bd4530fa5d854ebdd4fd4402e57",
+     "bytes": 4020598
+    }
+   ]
+  },
+  {
+   "id": "blount-1799",
+   "title": "The Senate's dismissal of the articles of impeachment against Senator William Blount (1799)",
+   "citation": "As OfficeRules.tla's header cites it; no document is named",
+   "note": "Not located and not read for this register. A reviewer should name the document relied on (the Annals of Congress, or Hinds' Precedents, which norms/sources.json names by govinfo package).",
+   "files": [
+    {
+     "key": "record",
+     "url": null,
+     "pin": "identifier",
+     "retrieved": null,
+     "sha256": null,
+     "bytes": null
+    }
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "OR-INCOMPAT-01",
+   "claim": "No one sits in either House of Congress while holding an office under the United States.",
+   "scope": "One person at one moment: at no time is the same person both a member and an office-holder. \"Office\" is every office the model follows. In the detailed modules mapped onto this one these are the Presidency, the Vice Presidency, the offices filled by nomination and consent, and the federal judgeships with the Chief Justiceship.",
+   "authority": [
+    {
+     "source": "const-hdoc-110-50",
+     "file": "pdf",
+     "cite": "U.S. Const. art. I, s.6, cl.2 (second half)",
+     "pdf_page": 10,
+     "quote": "no Person holding any Office under the United States, shall be a Member of either House during his Continuance in Office.",
+     "quote_check": "exact",
+     "supports": "The claim, in terms."
+    }
+   ],
+   "reasoning": "The second half of the clause states the bar directly. In the model who sits in Congress is fixed, so the bar can only be broken from the office side. It is therefore enforced where someone comes to hold an office or is nominated to one: that person must not be a member.",
+   "stops": [
+    "The first half of the clause is not modelled: that no member is appointed to a civil office created, or given higher pay, during the term the member was elected for.",
+    "Nothing is said about which position gives way. The model does not say a member loses the seat by taking an office, or the office by taking a seat.",
+    "Nobody enters Congress in this model (its membership is a constant), so an office-holder being elected to Congress is not expressed (module header, ABSTRACTED).",
+    "One person may hold two offices. The claim is only about office and membership together (witness NeverTwoOffices)."
+   ],
+   "beyond_the_text": [
+    "The Presidency and Vice Presidency are treated as offices \"under the United States\" for this clause. The text does not say so in terms. Whether elected positions fall within that phrase is argued about (from memory; not looked up).",
+    "A sitting member cannot even be nominated (Nominate requires MaySit). The clause speaks of holding an office, not of being nominated to one, and in practice a member may be nominated and leave the seat before taking the office. The model forbids the nomination because a member can never leave Congress in it."
+   ],
+   "model": {
+    "module": "OfficeRules",
+    "module_sha256": "d61ea969efc6811f11b4c7a9c96489a8d32ef978db7d8d83ea138d6811e51a54",
+    "property": "Incompatibility",
+    "kind": "state predicate",
+    "definition": "Incompatibility   == Holders \\cap Legislators = {}",
+    "guards": ["Compatible", "MaySit"],
+    "actions": ["Move", "Nominate", "Consent", "Convict"],
+    "mutations": ["M_INCOMPAT"],
+    "theorem": "IncompatibilityAlways"
+   },
+   "cases": {
+    "holds": ["k-incompat"],
+    "breaks": ["inc-incompat"],
+    "witnesses": ["w-seated", "w-nominated"],
+    "missing": []
+   },
+   "evidence": {
+    "tlc": "results/OfficeRules-results-2026.12.04.txt",
+    "proof": "results/OfficeRules-proof-results-2026.12.04.txt"
+   },
+   "legal_review": {
+    "status": "none",
+    "reviewer": null,
+    "date": null,
+    "read_at_module_sha256": null,
+    "note": null
+   }
+  },
+  {
+   "id": "OR-DISQ-01",
+   "claim": "A person the Senate has disqualified on conviction holds no office under the United States afterwards.",
+   "scope": "Disqualification is imposed only at a conviction on impeachment, and only if the Senate chooses to impose it. From that step on the person holds no office the model follows, is not seated in one, and cannot be nominated or confirmed to one.",
+   "authority": [
+    {
+     "source": "const-hdoc-110-50",
+     "file": "pdf",
+     "cite": "U.S. Const. art. I, s.3, cl.7",
+     "pdf_page": 9,
+     "quote": "Judgment in Cases of Impeachment shall not extend further than to removal from Office, and disqualification to hold and enjoy any Office of honor, Trust or Profit under the United States",
+     "quote_check": "exact",
+     "supports": "That the judgment may include disqualification from office. The clause sets a ceiling on the judgment; it does not say disqualification follows every conviction."
+    }
+   ],
+   "reasoning": "The clause allows a judgment of disqualification \"to hold and enjoy\" office, so a disqualified person may neither take an office nor keep one. The model enforces this at three places: whoever newly holds or is nominated to an office is not disqualified; a nominee is asked again at consent, because the nominee may have been convicted while the nomination was pending; and the conviction that disqualifies also removes.",
+   "stops": [
+    "Conviction does not always disqualify. The model takes it as the Senate's choice at each conviction.",
+    "The vote that imposes disqualification is not modelled. That it is a separate vote, taken by simple majority, is Senate practice and not text (from memory; not looked up).",
+    "Nothing is said about Congress. Whether a disqualified person may be elected to either House is not expressed, because membership is a constant.",
+    "This is not the disability of Amend. XIV s.3, which Congress may remove. Elections.tla follows that one and is not mapped onto this module (module header)."
+   ],
+   "beyond_the_text": [
+    "Every office the model follows, the Presidency and Vice Presidency included, is treated as an \"Office of honor, Trust or Profit under the United States\". Whether the elected offices fall within that phrase is argued about (from memory; not looked up).",
+    "Disqualification is permanent: no step of the model lifts it. The clause gives no way to lift it and does not say there is none."
+   ],
+   "model": {
+    "module": "OfficeRules",
+    "module_sha256": "d61ea969efc6811f11b4c7a9c96489a8d32ef978db7d8d83ea138d6811e51a54",
+    "property": "Disqualification",
+    "kind": "state predicate",
+    "definition": "Disqualification  == Holders \\cap disqualified = {}",
+    "guards": ["Qualified", "MaySit", "StillQualified", "Removed"],
+    "actions": ["Move", "Nominate", "Consent", "Convict"],
+    "mutations": ["M_DQ", "M_RECHECK", "M_NO_REMOVAL"],
+    "theorem": "DisqualificationAlways"
+   },
+   "cases": {
+    "holds": ["k-disq"],
+    "breaks": ["dq-disq", "re-disq", "nr-disq"],
+    "witnesses": ["w-disqualified", "w-nomineebarred"],
+    "missing": []
+   },
+   "evidence": {
+    "tlc": "results/OfficeRules-results-2026.12.04.txt",
+    "proof": "results/OfficeRules-proof-results-2026.12.04.txt"
+   },
+   "legal_review": {
+    "status": "none",
+    "reviewer": null,
+    "date": null,
+    "read_at_module_sha256": null,
+    "note": null
+   }
+  },
+  {
+   "id": "OR-REMOVAL-01",
+   "claim": "A person the Senate convicts on impeachment holds no office under the United States immediately after the conviction.",
+   "scope": "The effect of a conviction, not whether a particular impeachment or trial was valid. It covers every office the person holds at that moment, not only the office the impeachment concerned.",
+   "authority": [
+    {
+     "source": "const-hdoc-110-50",
+     "file": "pdf",
+     "cite": "U.S. Const. art. II, s.4",
+     "pdf_page": 14,
+     "quote": "The President, Vice President and all civil Officers of the United States, shall be removed from Office on Impeachment for, and Conviction of, Treason, Bribery, or other high Crimes and Misdemeanors.",
+     "quote_check": "exact",
+     "supports": "That removal on conviction is mandatory (\"shall be removed from Office\")."
+    },
+    {
+     "source": "const-hdoc-110-50",
+     "file": "pdf",
+     "cite": "U.S. Const. art. I, s.3, cl.7",
+     "pdf_page": 9,
+     "quote": "Judgment in Cases of Impeachment shall not extend further than to removal from Office, and disqualification to hold and enjoy any Office of honor, Trust or Profit under the United States",
+     "quote_check": "exact",
+     "supports": "That removal from office is part of the judgment."
+    }
+   ],
+   "reasoning": "Art. II s.4 makes removal the necessary consequence of conviction. The model has one step for conviction, and that step may not leave the convicted person in an office. Other people may take office in the same step, because the text itself makes one step of a President's removal and the Vice President's succession.",
+   "stops": [
+    "The grounds are not modelled. Any impeached person may be convicted; \"Treason, Bribery, or other high Crimes and Misdemeanors\" appears nowhere in the model.",
+    "The votes are not modelled in this module: the House's vote to impeach and the two thirds of the Senate needed to convict (Art. I s.3 cl.6). Judiciary.tla models the Senate's vote (ConvictionVote, mutation M_CHASE).",
+    "Conviction alone does not keep the person out afterwards. Without disqualification the person may hold an office again by a later step (see OR-DISQ-01).",
+    "Nothing is said about who fills the vacancy."
+   ],
+   "beyond_the_text": [
+    "The convicted person is removed from every office held. Art. II s.4 says \"removed from Office\" and does not say which office when a person holds two. The model impeaches a person, not a person in an office, and reads removal as reaching all of that person's offices (module header: \"Convict removes the convicted from every office\"). One person holding two offices is reachable (witness NeverTwoOffices). The narrower reading is removal only from the office the impeachment concerned. This is a modelling choice, not a quoted rule.",
+    "A person who left office after being impeached may still be tried and convicted (witness NeverTriedAfterLeaving). The conviction then removes nothing and can only disqualify. Whether the Senate may try a former officer is contested (from memory; not looked up).",
+    "Every office the model follows is treated as a civil office. No military office is modelled."
+   ],
+   "model": {
+    "module": "OfficeRules",
+    "module_sha256": "d61ea969efc6811f11b4c7a9c96489a8d32ef978db7d8d83ea138d6811e51a54",
+    "property": "ConvictionRemoves",
+    "kind": "flag raised by the violating step (keptOffice)",
+    "definition": "ConvictionRemoves == ~keptOffice",
+    "guards": ["Removed"],
+    "actions": ["Convict"],
+    "mutations": ["M_NO_REMOVAL"],
+    "theorem": "ConvictionRemovesAlways"
+   },
+   "cases": {
+    "holds": ["k-removes"],
+    "breaks": ["nr-removes"],
+    "witnesses": ["w-disqualified", "w-twooffices", "w-triedafter"],
+    "missing": [
+     "No row shows a person impeached and still in office, that is, that impeachment alone does not remove. It can be read off Impeach (the impeached must hold an office and the step leaves offices unchanged), but no witness checks it.",
+     "No row shows the conviction of a person who holds two offices at that moment. The two-office state and a conviction are each reached, by separate witnesses."
+    ]
+   },
+   "evidence": {
+    "tlc": "results/OfficeRules-results-2026.12.04.txt",
+    "proof": "results/OfficeRules-proof-results-2026.12.04.txt"
+   },
+   "legal_review": {
+    "status": "none",
+    "reviewer": null,
+    "date": null,
+    "read_at_module_sha256": null,
+    "note": null
+   }
+  },
+  {
+   "id": "OR-OFFICERS-01",
+   "claim": "No member of either House of Congress is impeached.",
+   "scope": "Who may be put on trial by impeachment. Members of Congress are not among \"the President, Vice President and all civil Officers of the United States\".",
+   "authority": [
+    {
+     "source": "const-hdoc-110-50",
+     "file": "pdf",
+     "cite": "U.S. Const. art. II, s.4",
+     "pdf_page": 14,
+     "quote": "The President, Vice President and all civil Officers of the United States, shall be removed from Office on Impeachment for, and Conviction of, Treason, Bribery, or other high Crimes and Misdemeanors.",
+     "quote_check": "exact",
+     "supports": "Who is removed on impeachment. It does not say in terms that a member of Congress is not a civil officer."
+    },
+    {
+     "source": "const-hdoc-110-50",
+     "file": "pdf",
+     "cite": "U.S. Const. art. I, s.2, cl.5",
+     "pdf_page": 8,
+     "quote": "shall have the sole Power of Impeachment.",
+     "quote_check": "exact",
+     "supports": "That impeachment is the House's act. It sets no limit on whom the House may impeach."
+    },
+    {
+     "source": "blount-1799",
+     "file": "record",
+     "cite": "The Senate's dismissal of the Blount articles (1799)",
+     "pdf_page": null,
+     "quote": null,
+     "quote_check": "none",
+     "supports": "That a member of Congress is not a civil officer subject to impeachment. This is the step the text does not supply, and the source for it is not pinned or read."
+    }
+   ],
+   "reasoning": "The text lists who is removed on impeachment and does not list members of Congress. That the list is exclusive, and that a member is not a \"civil Officer\", rests on the Blount precedent as the module cites it. In the model only a person holding an office may be impeached, and no member holds an office (OR-INCOMPAT-01), so no member is impeached.",
+   "stops": [
+    "Nothing is said about what the House may impeach for.",
+    "How each House deals with its own members (expulsion) is not modelled."
+   ],
+   "beyond_the_text": [
+    "The model's guard is stronger than the claim: only a person who holds an office when the House acts may be impeached. So a former officer cannot be impeached, and nor can a private person. Whether a former officer may be impeached is contested (from memory; not looked up). Compare OR-REMOVAL-01, where a person who leaves after being impeached may still be tried.",
+    "Blount is read as settling that members are not impeachable. The Senate's vote has been read more than one way: that a Senator is not a civil officer, or that Blount had already been expelled (from memory; not looked up).",
+    "The claim holds only through OR-INCOMPAT-01. The guard asks that the person hold an office, and what keeps a member out is that no member holds one. This is why removing the incompatibility check breaks this claim too."
+   ],
+   "model": {
+    "module": "OfficeRules",
+    "module_sha256": "d61ea969efc6811f11b4c7a9c96489a8d32ef978db7d8d83ea138d6811e51a54",
+    "property": "OnlyOfficersTried",
+    "kind": "state predicate",
+    "definition": "OnlyOfficersTried == impeached \\cap Legislators = {}",
+    "guards": ["Impeachable"],
+    "actions": ["Impeach"],
+    "mutations": ["M_INCOMPAT", "M_BLOUNT"],
+    "theorem": "OnlyOfficersTriedAlways"
+   },
+   "cases": {
+    "holds": ["k-tried"],
+    "breaks": ["inc-tried", "bl-tried"],
+    "witnesses": ["w-twotrials", "w-triedafter"],
+    "missing": []
+   },
+   "evidence": {
+    "tlc": "results/OfficeRules-results-2026.12.04.txt",
+    "proof": "results/OfficeRules-proof-results-2026.12.04.txt"
+   },
+   "legal_review": {
+    "status": "none",
+    "reviewer": null,
+    "date": null,
+    "read_at_module_sha256": null,
+    "note": null
+   }
+  }
+ ]
+}
