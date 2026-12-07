@@ -38,7 +38,7 @@ Build-time reads and checks (each raises corpus.CorpusError, so the generator pr
 import re
 
 import lib
-from lib import Canvas, STATUS, text_width, STATE_COMPOSITION, linked, poster_link
+from lib import Canvas, STATUS, text_width, STATE_KERNEL_WITNESSES, AMENDED_KERNEL_WITNESSES, linked, poster_link
 import corpus as C
 
 ID, SLUG = "C4", "office-rules-refinements"
@@ -658,7 +658,7 @@ def build():
                "disqualified; two lines of Convict); "
                + ", ".join(C.RESULTS[d["det"]][0] for d in M) + " (each detailed module's mutations, compared); "
                + FINDINGS + " (§§ 1, 3, 4, 6, 7); specs/ and rows/ digests compared at build time",
-               state=STATE_COMPOSITION, pin=C.PIN_COMPOSITION)
+               state=STATE_KERNEL_WITNESSES, note=AMENDED_KERNEL_WITNESSES, pin=C.PIN_KERNEL_WITNESSES)
     c.group_rules = False   # column rules stop at group rows, whose labels run across
     X0, X1 = c.x0, c.x1
     WW = X1 - X0

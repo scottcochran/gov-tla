@@ -64,7 +64,7 @@
    ],
    "model": {
     "module": "OfficeRules",
-    "module_sha256": "d61ea969efc6811f11b4c7a9c96489a8d32ef978db7d8d83ea138d6811e51a54",
+    "module_sha256": "bf103b4e0a1a65bdf1d61f0ac595746228f4160fe746bc4fd8eff0252b6008af",
     "property": "Incompatibility",
     "kind": "state predicate",
     "definition": "Incompatibility   == Holders \\cap Legislators = {}",
@@ -80,8 +80,8 @@
     "missing": []
    },
    "evidence": {
-    "tlc": "results/OfficeRules-results-2026.12.04.txt",
-    "proof": "results/OfficeRules-proof-results-2026.12.04.txt"
+    "tlc": "results/OfficeRules-results-2026.12.06.txt",
+    "proof": "results/OfficeRules-proof-results-2026.12.06.txt"
    },
    "legal_review": {
     "status": "none",
@@ -119,7 +119,7 @@
    ],
    "model": {
     "module": "OfficeRules",
-    "module_sha256": "d61ea969efc6811f11b4c7a9c96489a8d32ef978db7d8d83ea138d6811e51a54",
+    "module_sha256": "bf103b4e0a1a65bdf1d61f0ac595746228f4160fe746bc4fd8eff0252b6008af",
     "property": "Disqualification",
     "kind": "state predicate",
     "definition": "Disqualification  == Holders \\cap disqualified = {}",
@@ -135,8 +135,8 @@
     "missing": []
    },
    "evidence": {
-    "tlc": "results/OfficeRules-results-2026.12.04.txt",
-    "proof": "results/OfficeRules-proof-results-2026.12.04.txt"
+    "tlc": "results/OfficeRules-results-2026.12.06.txt",
+    "proof": "results/OfficeRules-proof-results-2026.12.06.txt"
    },
    "legal_review": {
     "status": "none",
@@ -175,16 +175,17 @@
     "The grounds are not modelled. Any impeached person may be convicted; \"Treason, Bribery, or other high Crimes and Misdemeanors\" appears nowhere in the model.",
     "The votes are not modelled in this module: the House's vote to impeach and the two thirds of the Senate needed to convict (Art. I s.3 cl.6). Judiciary.tla models the Senate's vote (ConvictionVote, mutation M_CHASE).",
     "Conviction alone does not keep the person out afterwards. Without disqualification the person may hold an office again by a later step (see OR-DISQ-01).",
-    "Nothing is said about who fills the vacancy."
+    "Nothing is said about who fills the vacancy.",
+    "Impeachment alone removes no one: a person may await trial and still hold an office (witness NeverImpeachedInOffice)."
    ],
    "beyond_the_text": [
-    "The convicted person is removed from every office held. Art. II s.4 says \"removed from Office\" and does not say which office when a person holds two. The model impeaches a person, not a person in an office, and reads removal as reaching all of that person's offices (module header: \"Convict removes the convicted from every office\"). One person holding two offices is reachable (witness NeverTwoOffices). The narrower reading is removal only from the office the impeachment concerned. This is a modelling choice, not a quoted rule.",
+    "The convicted person is removed from every office held. Art. II s.4 says \"removed from Office\" and does not say which office when a person holds two. The model impeaches a person, not a person in an office, and reads removal as reaching all of that person's offices (module header: \"Convict removes the convicted from every office\"). One person holding two offices is reachable (witness NeverTwoOffices), and so is the conviction of such a person (witness NeverConvictedOfTwo). The narrower reading is removal only from the office the impeachment concerned. This is a modelling choice, not a quoted rule.",
     "A person who left office after being impeached may still be tried and convicted (witness NeverTriedAfterLeaving). The conviction then removes nothing and can only disqualify. Whether the Senate may try a former officer is contested (from memory; not looked up).",
     "Every office the model follows is treated as a civil office. No military office is modelled."
    ],
    "model": {
     "module": "OfficeRules",
-    "module_sha256": "d61ea969efc6811f11b4c7a9c96489a8d32ef978db7d8d83ea138d6811e51a54",
+    "module_sha256": "bf103b4e0a1a65bdf1d61f0ac595746228f4160fe746bc4fd8eff0252b6008af",
     "property": "ConvictionRemoves",
     "kind": "flag raised by the violating step (keptOffice)",
     "definition": "ConvictionRemoves == ~keptOffice",
@@ -196,15 +197,12 @@
    "cases": {
     "holds": ["k-removes"],
     "breaks": ["nr-removes"],
-    "witnesses": ["w-disqualified", "w-twooffices", "w-triedafter"],
-    "missing": [
-     "No row shows a person impeached and still in office, that is, that impeachment alone does not remove. It can be read off Impeach (the impeached must hold an office and the step leaves offices unchanged), but no witness checks it.",
-     "No row shows the conviction of a person who holds two offices at that moment. The two-office state and a conviction are each reached, by separate witnesses."
-    ]
+    "witnesses": ["w-disqualified", "w-twooffices", "w-triedafter", "w-impeachedin", "w-convictedtwo"],
+    "missing": []
    },
    "evidence": {
-    "tlc": "results/OfficeRules-results-2026.12.04.txt",
-    "proof": "results/OfficeRules-proof-results-2026.12.04.txt"
+    "tlc": "results/OfficeRules-results-2026.12.06.txt",
+    "proof": "results/OfficeRules-proof-results-2026.12.06.txt"
    },
    "legal_review": {
     "status": "none",
@@ -259,7 +257,7 @@
    ],
    "model": {
     "module": "OfficeRules",
-    "module_sha256": "d61ea969efc6811f11b4c7a9c96489a8d32ef978db7d8d83ea138d6811e51a54",
+    "module_sha256": "bf103b4e0a1a65bdf1d61f0ac595746228f4160fe746bc4fd8eff0252b6008af",
     "property": "OnlyOfficersTried",
     "kind": "state predicate",
     "definition": "OnlyOfficersTried == impeached \\cap Legislators = {}",
@@ -275,8 +273,8 @@
     "missing": []
    },
    "evidence": {
-    "tlc": "results/OfficeRules-results-2026.12.04.txt",
-    "proof": "results/OfficeRules-proof-results-2026.12.04.txt"
+    "tlc": "results/OfficeRules-results-2026.12.06.txt",
+    "proof": "results/OfficeRules-proof-results-2026.12.06.txt"
    },
    "legal_review": {
     "status": "none",

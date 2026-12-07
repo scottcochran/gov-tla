@@ -24,14 +24,14 @@ Build-time checks (each raises, so the generator prints ERROR, like a gate):
 """
 import re
 
-from lib import Canvas, STATUS, text_width, linked, poster_link, MODULE_POSTER, STATE_COMPOSITION
+from lib import Canvas, STATUS, text_width, linked, poster_link, MODULE_POSTER, STATE_KERNEL_WITNESSES, AMENDED_KERNEL_WITNESSES
 import corpus as C
 
 ID, SLUG = "C1", "how-the-modules-join"
 
 W = 3400
 S = 14
-PIN = C.PIN_COMPOSITION
+PIN = C.PIN_KERNEL_WITNESSES
 
 # ---------------------------------------------------------------------------------------------- what the records say
 # module -> (the module it EXTENDS, the module it INSTANCEs). Compared with specs/ in both directions.
@@ -349,7 +349,7 @@ def build():
                + "; ".join(FINDINGS.values()) + "; "
                + "; ".join(", ".join(x for x in (d["tf"], d["pf"]) if x) for d in D.values())
                + "; specs/*.tla and rows/*.txt digests compared at build time",
-               state=STATE_COMPOSITION, pin=PIN)
+               state=STATE_KERNEL_WITNESSES, note=AMENDED_KERNEL_WITNESSES, pin=PIN)
     c.group_rules = False   # column rules stop at group rows, whose labels run across
     X0, X1 = c.x0, c.x1
     WW = X1 - X0

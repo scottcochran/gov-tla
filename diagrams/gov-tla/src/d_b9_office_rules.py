@@ -5,12 +5,13 @@ with numbered arrows; every action as the module writes it beside the findings' 
 leaves open, with the guards it names and the mutation that removes each; the README's property table whole beside
 the module header, the definitions and the theorems; the five mutations beside the guard each removes and its
 lemma; the mutation x property matrix and every TLC row with verdicts and distinct states read from the named
-results file; the seven witnesses; the six theorems with their hypotheses, the mutation lemmas and the two points
+results file; the nine witnesses; the six theorems with their hypotheses, the mutation lemmas and the two points
 of the proof; the README's mapping table and findings, what is abstracted, and where the mappings are drawn.
 
 Build-time reads and checks (each raises corpus.CorpusError, so the generator prints ERROR):
   - corpus.RESULTS["OfficeRules"]: both files parse; every row is as expected; no row is sampled, and every row is
-    an INVARIANT row of Spec with no override;
+    a row of Spec with no override, an INVARIANT row but for the witnesses ACTION_WITNESSES records, which are
+    action properties and so PROPERTY rows with no state count;
   - the README's sentence on the kernel gives the four counts read from the results files;
   - every digest on the results files' Modules: and Rows: lines equals the file in the tree now, and the proof
     results file names the TLC results file by its current sha256;
@@ -25,7 +26,7 @@ Build-time reads and checks (each raises corpus.CorpusError, so the generator pr
   - the mutations of Muts, the module header, the README's table, the row list's sections and the results file
     are the same five, and the header, Muts and the results file give them in one order;
   - the properties of the header, the README's table and Safety's conjuncts are PROPS; the witnesses of the
-    header, the module and the results file are the same seven, each violated;
+    header, the module and the results file are the same nine, each violated;
   - the row list's sections are ROW_SECTIONS and its rows are the results file's, in order, with the verdict each
     expects; under each value of Mut every HOLDS row records one count;
   - every theorem is Spec => []P (safety), the proof header lists the theorems of the results file with their
@@ -37,7 +38,7 @@ what a mutation breaks, the row is drawn red, not failed: it is a disagreement b
 """
 import re
 
-from lib import Canvas, STATUS, text_width, STATE_COMPOSITION, linked, poster_link
+from lib import Canvas, STATUS, text_width, STATE_KERNEL_WITNESSES, AMENDED_KERNEL_WITNESSES, linked, poster_link
 import corpus as C
 
 ID, SLUG = "B9", "office-rules"
@@ -96,6 +97,7 @@ WAY_OUT = ("`OfficeRulesToGovernment.tla` is the way out to the authority graph,
            "Presidency. It is a table, not a refinement: `Government.tla` has no persons, seats one office a step, "
            "tries one office at a time, creates every other office by a bill, and records the edge an act fired.")
 WAY_OUT_ENDS = "Ten witnesses show each named act is some step of the kernel's."   # the paragraph's last sentence
+ACTION_WITNESSES = ["NeverConvictedOfTwo"]   # the witnesses that are action properties: PROPERTY rows, no count
 IMPEACH_REQUIRES = "`p` holds an office and is not already impeached"              # findings §2's table
 IMPEACH_GUARDS = ["  /\\ Impeachable(p)", "  /\\ p \\notin impeached"]              # the module's two, as written
 POSTERS = ("**Posters.** None drew these modules when this was written; B9 and C1 to C5 do since "
@@ -389,8 +391,9 @@ def read_rows(T, tf):
     for f, r in zip(flat, T["rows"]):
         need(f == [r["name"], r["mut"], r["spec"], r["kind"], r["prop"], r["verdict"]], tf,
              f"{r['name']}: not the row list's row {f}")
-        need(r["spec"] == "Spec" and r["kind"] == "INVARIANT" and not r["overrides"], tf,
-             f"{r['name']}: not an INVARIANT row of Spec at the default constants")
+        kind = "PROPERTY" if r["prop"] in ACTION_WITNESSES else "INVARIANT"
+        need(r["spec"] == "Spec" and r["kind"] == kind and not r["overrides"], tf,
+             f"{r['name']}: not {kind} row of Spec at the default constants")
     for (title, fs_), mut in zip(sections, ["none"] + list(GUARD_OF) + ["none"]):
         need(all(f[1] == mut for f in fs_), ROWS, f"section {title!r} has a row whose Mut is not {mut}")
     head = {k: [ln[len(k) + 4:] for ln in text if ln.startswith(f"# {k}: ")] for k in ("expected", "const", "cfg")}
@@ -609,7 +612,7 @@ def build():
                f"the invariants, the Mut...Admits lemmas, what each theorem's proof cites); {ROWS} (header, "
                f"sections, rows); {tf}; {pf}; {FIND} (§1: the table; §2, whole; §7, whole); the results files the "
                "findings' table counts, for its other rows; specs/ and rows/ digests compared at build time",
-               state=STATE_COMPOSITION, pin=C.PIN_COMPOSITION)
+               state=STATE_KERNEL_WITNESSES, note=AMENDED_KERNEL_WITNESSES, pin=C.PIN_KERNEL_WITNESSES)
     c.group_rules = False   # column rules stop at group rows, whose labels run across
     X0, X1 = c.x0, c.x1
     WW = X1 - X0
@@ -914,6 +917,8 @@ def build():
             "A violated `Never…` row shows that the model, unmutated, reaches a state where the thing happens: "
             "someone seated, two offices in one person, a nominee disqualified while pending. It is a fact about "
             "the model's reachable states at these constants, [[amber|checked and never proved]].",
+            "".join(f"`{w}` is an action property: what its row shows is a step the model takes, and TLC "
+                    "records no state count for it." for w in ACTION_WITNESSES),
             q(EXISTENTIAL.replace("**", "")) + " (README § What is not proved)",
             f"Proof module header: {q(PH[4]['whole'])}"], "green", {"status": "checked"}),
         ("What must hold and what must fail (row list header, quoted whole)",

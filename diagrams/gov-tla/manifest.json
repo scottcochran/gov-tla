@@ -751,7 +751,9 @@
    "MutIncompatAdmits",
    "MutNoRemovalAdmits",
    "MutRecheckAdmits",
+   "NeverConvictedOfTwo",
    "NeverDisqualified",
+   "NeverImpeachedInOffice",
    "NeverNominated",
    "NeverNomineeBarred",
    "NeverSeated",
@@ -806,7 +808,9 @@
    "re-type",
    "rows",
    "theorems",
+   "w-convictedtwo",
    "w-disqualified",
+   "w-impeachedin",
    "w-nominated",
    "w-nomineebarred",
    "w-seated",
@@ -815,7 +819,7 @@
    "w-twotrials",
    "witnesses"
   ],
-  "links": 223,
+  "links": 230,
   "links_out": 30,
   "links_ext": 106
  },

@@ -77,7 +77,7 @@ practice.
 
 `OfficeRules.tla` is a ninth module of a different kind: a kernel that
 states once the office rules three of the others each state for
-themselves. It has 38 TLC rows, 5 mutations, 7 witnesses and 217 proof
+themselves. It has 40 TLC rows, 5 mutations, 9 witnesses and 217 proof
 obligations, all as expected and all proved.
 
 `Executive_A1.tla` is a successor to `Executive.tla`, which is frozen: an

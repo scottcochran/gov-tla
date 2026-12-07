@@ -31,7 +31,7 @@ extended and not edited
 
 | Module | TLC rows | Obligations | Flip tests |
 |---|---|---|---|
-| `OfficeRules.tla` | 38 | 217 | 5, all as required |
+| `OfficeRules.tla` | 40 | 217 | 5, all as required |
 | `ConstitutionToOfficeRules.tla` | 14 | 339 | 6, all as required |
 | `ExecutiveToOfficeRules.tla` | 8 | 253 | 3, all as required |
 | `JudiciaryToOfficeRules.tla` | 9 | 329 | 3, all as required |

@@ -31,7 +31,7 @@ its witness, as the module header, the README and findings § 5 say.
 """
 import re
 
-from lib import Canvas, STATUS, text_width, STATE_COMPOSITION
+from lib import Canvas, STATUS, text_width, STATE_KERNEL_WITNESSES, AMENDED_KERNEL_WITNESSES
 import corpus as C
 
 ID, SLUG = "C5", "office-rules-to-government"
@@ -680,7 +680,7 @@ def build():
                f"every theorem and lemma); {ROWS} (header, rows, section); {tf}; {pf}; {FINDINGS} (§ 1: the "
                "bullet and the summary table's row; § 5, whole; § 6: the last bullet); specs/Government.tla (its "
                "declarations, the acts named, ImpeachEdge, NoEdge); specs/ and rows/ digests compared at build "
-               "time", state=STATE_COMPOSITION, pin=C.PIN_COMPOSITION)
+               "time", state=STATE_KERNEL_WITNESSES, note=AMENDED_KERNEL_WITNESSES, pin=C.PIN_KERNEL_WITNESSES)
     c.group_rules = False   # column rules stop at group rows, whose labels run across
     X0, X1 = c.x0, c.x1
     WW = X1 - X0
